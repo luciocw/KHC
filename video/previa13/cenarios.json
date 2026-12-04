@@ -1,0 +1,1279 @@
+{
+ "elite": {
+  "vagas": 4,
+  "caem": 0,
+  "jogos_restantes": 2,
+  "teams": [
+   {
+    "name": "GORDINHAS AJEITADAS",
+    "w": 10,
+    "l": 2,
+    "pf": 1998.88,
+    "pc": 1647.92,
+    "jogos": [
+     {
+      "vs": "Diogoashura",
+      "w": 6,
+      "l": 6
+     },
+     {
+      "vs": "Quack Attack",
+      "w": 4,
+      "l": 8
+     }
+    ],
+    "playoffs": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    },
+    "queda": null
+   },
+   {
+    "name": "Los Pollos Hermanos",
+    "w": 9,
+    "l": 3,
+    "pf": 2033.14,
+    "pc": 1701.78,
+    "jogos": [
+     {
+      "vs": "Timbatível",
+      "w": 2,
+      "l": 10
+     },
+     {
+      "vs": "Poker do Neymar",
+      "w": 7,
+      "l": 5
+     }
+    ],
+    "playoffs": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    },
+    "queda": null
+   },
+   {
+    "name": "Poker do Neymar",
+    "w": 7,
+    "l": 5,
+    "pf": 1792.34,
+    "pc": 1714.0,
+    "jogos": [
+     {
+      "vs": "Fofura e Fé",
+      "w": 5,
+      "l": 7
+     },
+     {
+      "vs": "Los Pollos Hermanos",
+      "w": 9,
+      "l": 3
+     }
+    ],
+    "playoffs": {
+     "garante_com": 1,
+     "vivo_a_partir_de": 0
+    },
+    "queda": null
+   },
+   {
+    "name": "Diogoashura",
+    "w": 6,
+    "l": 6,
+    "pf": 1640.88,
+    "pc": 1756.38,
+    "jogos": [
+     {
+      "vs": "GORDINHAS AJEITADAS",
+      "w": 10,
+      "l": 2
+     },
+     {
+      "vs": "Public Enemy #1",
+      "w": 5,
+      "l": 7
+     }
+    ],
+    "playoffs": {
+     "garante_com": 2,
+     "vivo_a_partir_de": 0
+    },
+    "queda": null
+   },
+   {
+    "name": "Public Enemy #1",
+    "w": 5,
+    "l": 7,
+    "pf": 1782.04,
+    "pc": 1836.24,
+    "jogos": [
+     {
+      "vs": "Quack Attack",
+      "w": 4,
+      "l": 8
+     },
+     {
+      "vs": "Diogoashura",
+      "w": 6,
+      "l": 6
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": 1
+    },
+    "queda": null
+   },
+   {
+    "name": "Fofura e Fé",
+    "w": 5,
+    "l": 7,
+    "pf": 1746.58,
+    "pc": 1792.26,
+    "jogos": [
+     {
+      "vs": "Poker do Neymar",
+      "w": 7,
+      "l": 5
+     },
+     {
+      "vs": "Timbatível",
+      "w": 2,
+      "l": 10
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": 1
+    },
+    "queda": null
+   },
+   {
+    "name": "Quack Attack",
+    "w": 4,
+    "l": 8,
+    "pf": 1618.96,
+    "pc": 1701.66,
+    "jogos": [
+     {
+      "vs": "Public Enemy #1",
+      "w": 5,
+      "l": 7
+     },
+     {
+      "vs": "GORDINHAS AJEITADAS",
+      "w": 10,
+      "l": 2
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": 2
+    },
+    "queda": null
+   },
+   {
+    "name": "Timbatível",
+    "w": 2,
+    "l": 10,
+    "pf": 1380.99,
+    "pc": 1843.58,
+    "jogos": [
+     {
+      "vs": "Los Pollos Hermanos",
+      "w": 9,
+      "l": 3
+     },
+     {
+      "vs": "Fofura e Fé",
+      "w": 5,
+      "l": 7
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": null
+    },
+    "queda": null
+   }
+  ]
+ },
+ "serie-a": {
+  "vagas": 6,
+  "caem": 3,
+  "jogos_restantes": 2,
+  "teams": [
+   {
+    "name": "VoliBEARS",
+    "w": 9,
+    "l": 3,
+    "pf": 1735.14,
+    "pc": 1557.66,
+    "jogos": [
+     {
+      "vs": "Public Enemy #1",
+      "w": 8,
+      "l": 4
+     },
+     {
+      "vs": "Cruzeiro do Neymar SFC",
+      "w": 4,
+      "l": 8
+     }
+    ],
+    "playoffs": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "Public Enemy #1",
+    "w": 8,
+    "l": 4,
+    "pf": 2091.74,
+    "pc": 1600.44,
+    "jogos": [
+     {
+      "vs": "VoliBEARS",
+      "w": 9,
+      "l": 3
+     },
+     {
+      "vs": "Los Pollos Hermanos",
+      "w": 5,
+      "l": 7
+     }
+    ],
+    "playoffs": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "Timbatível",
+    "w": 7,
+    "l": 5,
+    "pf": 1655.04,
+    "pc": 1677.5,
+    "jogos": [
+     {
+      "vs": "Los Pollos Hermanos",
+      "w": 5,
+      "l": 7
+     },
+     {
+      "vs": "Imperius Rex FC",
+      "w": 7,
+      "l": 5
+     }
+    ],
+    "playoffs": {
+     "garante_com": 1,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "Imperius Rex FC",
+    "w": 7,
+    "l": 5,
+    "pf": 1640.46,
+    "pc": 1722.92,
+    "jogos": [
+     {
+      "vs": "Fofura e Fé",
+      "w": 6,
+      "l": 6
+     },
+     {
+      "vs": "Timbatível",
+      "w": 7,
+      "l": 5
+     }
+    ],
+    "playoffs": {
+     "garante_com": 1,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "Fofura e Fé",
+    "w": 6,
+    "l": 6,
+    "pf": 1699.66,
+    "pc": 1674.86,
+    "jogos": [
+     {
+      "vs": "Imperius Rex FC",
+      "w": 7,
+      "l": 5
+     },
+     {
+      "vs": "Diogoashura",
+      "w": 4,
+      "l": 8
+     }
+    ],
+    "playoffs": {
+     "garante_com": 2,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 1,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "سانتا کروز",
+    "w": 6,
+    "l": 6,
+    "pf": 1488.06,
+    "pc": 1603.94,
+    "jogos": [
+     {
+      "vs": "Diogoashura",
+      "w": 4,
+      "l": 8
+     },
+     {
+      "vs": "Caipiracicaba",
+      "w": 4,
+      "l": 8
+     }
+    ],
+    "playoffs": {
+     "garante_com": 2,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 1,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "Los Pollos Hermanos",
+    "w": 5,
+    "l": 7,
+    "pf": 1790.68,
+    "pc": 1815.52,
+    "jogos": [
+     {
+      "vs": "Timbatível",
+      "w": 7,
+      "l": 5
+     },
+     {
+      "vs": "Public Enemy #1",
+      "w": 8,
+      "l": 4
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": 1
+    },
+    "queda": {
+     "garante_com": 2,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "Caipiracicaba",
+    "w": 4,
+    "l": 8,
+    "pf": 1555.72,
+    "pc": 1737.5,
+    "jogos": [
+     {
+      "vs": "Cruzeiro do Neymar SFC",
+      "w": 4,
+      "l": 8
+     },
+     {
+      "vs": "سانتا کروز",
+      "w": 6,
+      "l": 6
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": 2
+    },
+    "queda": {
+     "garante_com": null,
+     "vivo_a_partir_de": 1
+    }
+   },
+   {
+    "name": "Diogoashura",
+    "w": 4,
+    "l": 8,
+    "pf": 1463.7,
+    "pc": 1651.58,
+    "jogos": [
+     {
+      "vs": "سانتا کروز",
+      "w": 6,
+      "l": 6
+     },
+     {
+      "vs": "Fofura e Fé",
+      "w": 6,
+      "l": 6
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": 2
+    },
+    "queda": {
+     "garante_com": null,
+     "vivo_a_partir_de": 1
+    }
+   },
+   {
+    "name": "Cruzeiro do Neymar SFC",
+    "w": 4,
+    "l": 8,
+    "pf": 1431.54,
+    "pc": 1509.82,
+    "jogos": [
+     {
+      "vs": "Caipiracicaba",
+      "w": 4,
+      "l": 8
+     },
+     {
+      "vs": "VoliBEARS",
+      "w": 9,
+      "l": 3
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": 2
+    },
+    "queda": {
+     "garante_com": null,
+     "vivo_a_partir_de": 1
+    }
+   }
+  ]
+ },
+ "serie-b": {
+  "vagas": 6,
+  "caem": 3,
+  "jogos_restantes": 2,
+  "teams": [
+   {
+    "name": "RegisCarrara",
+    "w": 10,
+    "l": 2,
+    "pf": 1800.34,
+    "pc": 1569.28,
+    "jogos": [
+     {
+      "vs": "wladspfc",
+      "w": 3,
+      "l": 9
+     },
+     {
+      "vs": "BigFieldMS",
+      "w": 6,
+      "l": 6
+     }
+    ],
+    "playoffs": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "GORDINHAS AJEITADAS",
+    "w": 9,
+    "l": 3,
+    "pf": 2014.54,
+    "pc": 1740.8,
+    "jogos": [
+     {
+      "vs": "alb2106",
+      "w": 5,
+      "l": 7
+     },
+     {
+      "vs": "Gumagol971",
+      "w": 2,
+      "l": 10
+     }
+    ],
+    "playoffs": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "Quack Attack",
+    "w": 8,
+    "l": 4,
+    "pf": 1799.54,
+    "pc": 1612.42,
+    "jogos": [
+     {
+      "vs": "Gumagol971",
+      "w": 2,
+      "l": 10
+     },
+     {
+      "vs": "wladspfc",
+      "w": 3,
+      "l": 9
+     }
+    ],
+    "playoffs": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "Explosion Raiders",
+    "w": 8,
+    "l": 4,
+    "pf": 1761.92,
+    "pc": 1495.64,
+    "jogos": [
+     {
+      "vs": "BigFieldMS",
+      "w": 6,
+      "l": 6
+     },
+     {
+      "vs": "SiaraBigheads",
+      "w": 6,
+      "l": 6
+     }
+    ],
+    "playoffs": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "BigFieldMS",
+    "w": 6,
+    "l": 6,
+    "pf": 1710.22,
+    "pc": 1723.44,
+    "jogos": [
+     {
+      "vs": "Explosion Raiders",
+      "w": 8,
+      "l": 4
+     },
+     {
+      "vs": "RegisCarrara",
+      "w": 10,
+      "l": 2
+     }
+    ],
+    "playoffs": {
+     "garante_com": 2,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "SiaraBigheads",
+    "w": 6,
+    "l": 6,
+    "pf": 1698.12,
+    "pc": 1737.86,
+    "jogos": [
+     {
+      "vs": "Ceará Dolphins",
+      "w": 3,
+      "l": 9
+     },
+     {
+      "vs": "Explosion Raiders",
+      "w": 8,
+      "l": 4
+     }
+    ],
+    "playoffs": {
+     "garante_com": 2,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "alb2106",
+    "w": 5,
+    "l": 7,
+    "pf": 1772.14,
+    "pc": 1797.99,
+    "jogos": [
+     {
+      "vs": "GORDINHAS AJEITADAS",
+      "w": 9,
+      "l": 3
+     },
+     {
+      "vs": "Ceará Dolphins",
+      "w": 3,
+      "l": 9
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": 1
+    },
+    "queda": {
+     "garante_com": 1,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "Ceará Dolphins",
+    "w": 3,
+    "l": 9,
+    "pf": 1515.26,
+    "pc": 1753.82,
+    "jogos": [
+     {
+      "vs": "SiaraBigheads",
+      "w": 6,
+      "l": 6
+     },
+     {
+      "vs": "alb2106",
+      "w": 5,
+      "l": 7
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": null
+    },
+    "queda": {
+     "garante_com": null,
+     "vivo_a_partir_de": 2
+    }
+   },
+   {
+    "name": "wladspfc",
+    "w": 3,
+    "l": 9,
+    "pf": 1482.82,
+    "pc": 1832.9,
+    "jogos": [
+     {
+      "vs": "RegisCarrara",
+      "w": 10,
+      "l": 2
+     },
+     {
+      "vs": "Quack Attack",
+      "w": 8,
+      "l": 4
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": null
+    },
+    "queda": {
+     "garante_com": null,
+     "vivo_a_partir_de": 2
+    }
+   },
+   {
+    "name": "Gumagol971",
+    "w": 2,
+    "l": 10,
+    "pf": 1531.3,
+    "pc": 1822.04,
+    "jogos": [
+     {
+      "vs": "Quack Attack",
+      "w": 8,
+      "l": 4
+     },
+     {
+      "vs": "GORDINHAS AJEITADAS",
+      "w": 9,
+      "l": 3
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": null
+    },
+    "queda": {
+     "garante_com": null,
+     "vivo_a_partir_de": null
+    }
+   }
+  ]
+ },
+ "serie-c": {
+  "vagas": 6,
+  "caem": 3,
+  "jogos_restantes": 2,
+  "teams": [
+   {
+    "name": "San Andreas Chiefs",
+    "w": 9,
+    "l": 3,
+    "pf": 1958.1,
+    "pc": 1621.78,
+    "jogos": [
+     {
+      "vs": "Pandemônio FC",
+      "w": 6,
+      "l": 6
+     },
+     {
+      "vs": "086 Football",
+      "w": 7,
+      "l": 5
+     }
+    ],
+    "playoffs": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "joaoW7",
+    "w": 9,
+    "l": 3,
+    "pf": 1887.3,
+    "pc": 1587.2,
+    "jogos": [
+     {
+      "vs": "086 Football",
+      "w": 7,
+      "l": 5
+     },
+     {
+      "vs": "romanerinha",
+      "w": 3,
+      "l": 9
+     }
+    ],
+    "playoffs": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "Fogo na Bomba",
+    "w": 7,
+    "l": 5,
+    "pf": 1713.68,
+    "pc": 1601.36,
+    "jogos": [
+     {
+      "vs": "Mangue Chiefs 🦀",
+      "w": 7,
+      "l": 5
+     },
+     {
+      "vs": "WI Redentor",
+      "w": 4,
+      "l": 8
+     }
+    ],
+    "playoffs": {
+     "garante_com": 1,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "Mangue Chiefs 🦀",
+    "w": 7,
+    "l": 5,
+    "pf": 1701.76,
+    "pc": 1723.58,
+    "jogos": [
+     {
+      "vs": "Fogo na Bomba",
+      "w": 7,
+      "l": 5
+     },
+     {
+      "vs": "Kelce Gremista",
+      "w": 2,
+      "l": 10
+     }
+    ],
+    "playoffs": {
+     "garante_com": 1,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "086 Football",
+    "w": 7,
+    "l": 5,
+    "pf": 1635.9,
+    "pc": 1739.2,
+    "jogos": [
+     {
+      "vs": "joaoW7",
+      "w": 9,
+      "l": 3
+     },
+     {
+      "vs": "San Andreas Chiefs",
+      "w": 9,
+      "l": 3
+     }
+    ],
+    "playoffs": {
+     "garante_com": 1,
+     "vivo_a_partir_de": 0
+    },
+    "queda": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "DMK Steel Curtain",
+    "w": 6,
+    "l": 6,
+    "pf": 1782.72,
+    "pc": 1584.64,
+    "jogos": [
+     {
+      "vs": "Kelce Gremista",
+      "w": 2,
+      "l": 10
+     },
+     {
+      "vs": "Pandemônio FC",
+      "w": 6,
+      "l": 6
+     }
+    ],
+    "playoffs": {
+     "garante_com": 2,
+     "vivo_a_partir_de": 1
+    },
+    "queda": {
+     "garante_com": 1,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "Pandemônio FC",
+    "w": 6,
+    "l": 6,
+    "pf": 1773.86,
+    "pc": 1747.56,
+    "jogos": [
+     {
+      "vs": "San Andreas Chiefs",
+      "w": 9,
+      "l": 3
+     },
+     {
+      "vs": "DMK Steel Curtain",
+      "w": 6,
+      "l": 6
+     }
+    ],
+    "playoffs": {
+     "garante_com": 2,
+     "vivo_a_partir_de": 1
+    },
+    "queda": {
+     "garante_com": 1,
+     "vivo_a_partir_de": 0
+    }
+   },
+   {
+    "name": "WI Redentor",
+    "w": 4,
+    "l": 8,
+    "pf": 1640.96,
+    "pc": 1762.22,
+    "jogos": [
+     {
+      "vs": "romanerinha",
+      "w": 3,
+      "l": 9
+     },
+     {
+      "vs": "Fogo na Bomba",
+      "w": 7,
+      "l": 5
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": null
+    },
+    "queda": {
+     "garante_com": null,
+     "vivo_a_partir_de": 2
+    }
+   },
+   {
+    "name": "romanerinha",
+    "w": 3,
+    "l": 9,
+    "pf": 1298.14,
+    "pc": 1601.84,
+    "jogos": [
+     {
+      "vs": "WI Redentor",
+      "w": 4,
+      "l": 8
+     },
+     {
+      "vs": "joaoW7",
+      "w": 9,
+      "l": 3
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": null
+    },
+    "queda": {
+     "garante_com": null,
+     "vivo_a_partir_de": null
+    }
+   },
+   {
+    "name": "Kelce Gremista",
+    "w": 2,
+    "l": 10,
+    "pf": 1210.62,
+    "pc": 1633.66,
+    "jogos": [
+     {
+      "vs": "DMK Steel Curtain",
+      "w": 6,
+      "l": 6
+     },
+     {
+      "vs": "Mangue Chiefs 🦀",
+      "w": 7,
+      "l": 5
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": null
+    },
+    "queda": {
+     "garante_com": null,
+     "vivo_a_partir_de": null
+    }
+   }
+  ]
+ },
+ "serie-d": {
+  "vagas": 6,
+  "caem": 0,
+  "jogos_restantes": 2,
+  "teams": [
+   {
+    "name": "VitorM05",
+    "w": 9,
+    "l": 3,
+    "pf": 1828.12,
+    "pc": 1606.6,
+    "jogos": [
+     {
+      "vs": "LeandroGaucho",
+      "w": 8,
+      "l": 4
+     },
+     {
+      "vs": "Claudianosilva",
+      "w": 6,
+      "l": 6
+     }
+    ],
+    "playoffs": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    },
+    "queda": null
+   },
+   {
+    "name": "New England Patriotas",
+    "w": 9,
+    "l": 3,
+    "pf": 1737.38,
+    "pc": 1422.0,
+    "jogos": [
+     {
+      "vs": "Just Maried",
+      "w": 5,
+      "l": 7
+     },
+     {
+      "vs": "LeandroGaucho",
+      "w": 8,
+      "l": 4
+     }
+    ],
+    "playoffs": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    },
+    "queda": null
+   },
+   {
+    "name": "LeandroGaucho",
+    "w": 8,
+    "l": 4,
+    "pf": 1794.28,
+    "pc": 1692.32,
+    "jogos": [
+     {
+      "vs": "VitorM05",
+      "w": 9,
+      "l": 3
+     },
+     {
+      "vs": "New England Patriotas",
+      "w": 9,
+      "l": 3
+     }
+    ],
+    "playoffs": {
+     "garante_com": 0,
+     "vivo_a_partir_de": 0
+    },
+    "queda": null
+   },
+   {
+    "name": "Green N Gold",
+    "w": 7,
+    "l": 5,
+    "pf": 1937.56,
+    "pc": 1671.62,
+    "jogos": [
+     {
+      "vs": "polvorje",
+      "w": 5,
+      "l": 7
+     },
+     {
+      "vs": "Correia49 KHC",
+      "w": 3,
+      "l": 9
+     }
+    ],
+    "playoffs": {
+     "garante_com": 1,
+     "vivo_a_partir_de": 0
+    },
+    "queda": null
+   },
+   {
+    "name": "Claudianosilva",
+    "w": 6,
+    "l": 6,
+    "pf": 1592.44,
+    "pc": 1753.66,
+    "jogos": [
+     {
+      "vs": "DH8 Red&Gold",
+      "w": 3,
+      "l": 9
+     },
+     {
+      "vs": "VitorM05",
+      "w": 9,
+      "l": 3
+     }
+    ],
+    "playoffs": {
+     "garante_com": 2,
+     "vivo_a_partir_de": 0
+    },
+    "queda": null
+   },
+   {
+    "name": "Elieser",
+    "w": 5,
+    "l": 7,
+    "pf": 1696.74,
+    "pc": 1836.54,
+    "jogos": [
+     {
+      "vs": "Correia49 KHC",
+      "w": 3,
+      "l": 9
+     },
+     {
+      "vs": "polvorje",
+      "w": 5,
+      "l": 7
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": 1
+    },
+    "queda": null
+   },
+   {
+    "name": "Just Maried",
+    "w": 5,
+    "l": 7,
+    "pf": 1664.9,
+    "pc": 1725.2,
+    "jogos": [
+     {
+      "vs": "New England Patriotas",
+      "w": 9,
+      "l": 3
+     },
+     {
+      "vs": "DH8 Red&Gold",
+      "w": 3,
+      "l": 9
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": 1
+    },
+    "queda": null
+   },
+   {
+    "name": "polvorje",
+    "w": 5,
+    "l": 7,
+    "pf": 1610.26,
+    "pc": 1718.7,
+    "jogos": [
+     {
+      "vs": "Green N Gold",
+      "w": 7,
+      "l": 5
+     },
+     {
+      "vs": "Elieser",
+      "w": 5,
+      "l": 7
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": 1
+    },
+    "queda": null
+   },
+   {
+    "name": "DH8 Red&Gold",
+    "w": 3,
+    "l": 9,
+    "pf": 1595.42,
+    "pc": 1846.02,
+    "jogos": [
+     {
+      "vs": "Claudianosilva",
+      "w": 6,
+      "l": 6
+     },
+     {
+      "vs": "Just Maried",
+      "w": 5,
+      "l": 7
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": null
+    },
+    "queda": null
+   },
+   {
+    "name": "Correia49 KHC",
+    "w": 3,
+    "l": 9,
+    "pf": 1594.96,
+    "pc": 1779.4,
+    "jogos": [
+     {
+      "vs": "Elieser",
+      "w": 5,
+      "l": 7
+     },
+     {
+      "vs": "Green N Gold",
+      "w": 7,
+      "l": 5
+     }
+    ],
+    "playoffs": {
+     "garante_com": null,
+     "vivo_a_partir_de": null
+    },
+    "queda": null
+   }
+  ]
+ }
+}
