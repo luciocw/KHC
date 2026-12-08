@@ -44,6 +44,7 @@ Cada pasta tem as cenas (`index.html`) e os dados daquela semana, guardados como
 | 24/11 | `chances/` | Especiais "faltam 3": Corrida aos Playoffs (`playoffs.html`) e Luta contra a Queda (`rebaixamento.html`), com o que cada time precisa (`cenarios.py`) | — | `chances_playoffs.py`, `chances_queda.py` |
 | 01/12 | `awards12/` | KHC Awards · Semana 12: garantidos, os primeiros rebaixados e as brigas de playoffs e queda (faltam 2) | `BRIEFING.md` | `awards12.py` |
 | 04/12 | `previa13/` | KHC Prévia · Semana 13: os jogos que decidem playoffs e queda (placar pós-TNF), Vaquito × Satanás | `BRIEFING.md` | `previa13.py` |
+| 08/12 | `awards13/` | KHC Awards · Semana 13: garantidos, rebaixados, tabelas de todas as ligas e os jogos da última rodada com a conta de PF (falta 1) | `BRIEFING.md` | `awards13.py` |
 
 Os vídeos sem `BRIEFING.md` foram combinados direto na conversa. A ideia de cada cena está no `index.html` e nas mensagens de commit (`git log -- video/<pasta>`). Daqui em diante, salve o roteiro em `video/<pasta>/BRIEFING.md` junto com o vídeo e acrescente uma linha nesta tabela.
 

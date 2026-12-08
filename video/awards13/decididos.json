@@ -1,0 +1,163 @@
+{
+ "elite": {
+  "games_left": 4,
+  "classificados": [
+   "GORDINHAS AJEITADAS",
+   "Los Pollos Hermanos",
+   "Poker do Neymar"
+  ],
+  "fora_dos_playoffs": [
+   "Fofura e Fé",
+   "Quack Attack",
+   "Timbatível"
+  ],
+  "rebaixados": [],
+  "salvos": [],
+  "vd": {
+   "Los Pollos Hermanos": 10,
+   "Diogoashura": 6,
+   "Quack Attack": 4,
+   "Public Enemy #1": 6,
+   "Poker do Neymar": 8,
+   "Timbatível": 2,
+   "Fofura e Fé": 5,
+   "GORDINHAS AJEITADAS": 11
+  }
+ },
+ "serie-a": {
+  "games_left": 5,
+  "classificados": [
+   "Public Enemy #1",
+   "VoliBEARS"
+  ],
+  "fora_dos_playoffs": [
+   "Cruzeiro do Neymar SFC"
+  ],
+  "rebaixados": [
+   "Cruzeiro do Neymar SFC"
+  ],
+  "salvos": [
+   "Fofura e Fé",
+   "Imperius Rex FC",
+   "Public Enemy #1",
+   "Timbatível",
+   "VoliBEARS"
+  ],
+  "vd": {
+   "Imperius Rex FC": 7,
+   "Los Pollos Hermanos": 6,
+   "Caipiracicaba": 5,
+   "Diogoashura": 5,
+   "Public Enemy #1": 9,
+   "سانتا کروز": 6,
+   "Cruzeiro do Neymar SFC": 4,
+   "VoliBEARS": 9,
+   "Timbatível": 7,
+   "Fofura e Fé": 7
+  }
+ },
+ "serie-b": {
+  "games_left": 5,
+  "classificados": [
+   "Explosion Raiders",
+   "GORDINHAS AJEITADAS",
+   "Quack Attack",
+   "RegisCarrara"
+  ],
+  "fora_dos_playoffs": [
+   "Ceará Dolphins",
+   "Gumagol971",
+   "wladspfc"
+  ],
+  "rebaixados": [
+   "Ceará Dolphins",
+   "Gumagol971",
+   "wladspfc"
+  ],
+  "salvos": [
+   "BigFieldMS",
+   "Explosion Raiders",
+   "GORDINHAS AJEITADAS",
+   "Quack Attack",
+   "RegisCarrara",
+   "SiaraBigheads",
+   "alb2106"
+  ],
+  "vd": {
+   "Ceará Dolphins": 3,
+   "Gumagol971": 2,
+   "wladspfc": 3,
+   "Quack Attack": 9,
+   "BigFieldMS": 7,
+   "Explosion Raiders": 8,
+   "RegisCarrara": 11,
+   "SiaraBigheads": 7,
+   "GORDINHAS AJEITADAS": 9,
+   "alb2106": 6
+  }
+ },
+ "serie-c": {
+  "games_left": 5,
+  "classificados": [
+   "Mangue Chiefs 🦀",
+   "San Andreas Chiefs",
+   "joaoW7"
+  ],
+  "fora_dos_playoffs": [
+   "Kelce Gremista",
+   "WI Redentor",
+   "romanerinha"
+  ],
+  "rebaixados": [
+   "Kelce Gremista",
+   "romanerinha"
+  ],
+  "salvos": [
+   "086 Football",
+   "DMK Steel Curtain",
+   "Fogo na Bomba",
+   "Mangue Chiefs 🦀",
+   "San Andreas Chiefs",
+   "joaoW7"
+  ],
+  "vd": {
+   "romanerinha": 3,
+   "San Andreas Chiefs": 10,
+   "DMK Steel Curtain": 7,
+   "Mangue Chiefs 🦀": 8,
+   "Kelce Gremista": 2,
+   "086 Football": 7,
+   "WI Redentor": 5,
+   "Pandemônio FC": 6,
+   "Fogo na Bomba": 7,
+   "joaoW7": 10
+  }
+ },
+ "serie-d": {
+  "games_left": 5,
+  "classificados": [
+   "Green N Gold",
+   "LeandroGaucho",
+   "New England Patriotas",
+   "VitorM05"
+  ],
+  "fora_dos_playoffs": [
+   "Correia49 KHC",
+   "DH8 Red&Gold"
+  ],
+  "rebaixados": [],
+  "salvos": [],
+  "vd": {
+   "New England Patriotas": 10,
+   "Correia49 KHC": 4,
+   "Claudianosilva": 6,
+   "Green N Gold": 8,
+   "VitorM05": 9,
+   "DH8 Red&Gold": 4,
+   "Elieser": 5,
+   "LeandroGaucho": 9,
+   "Just Maried": 5,
+   "polvorje": 5
+  }
+ }
+}
