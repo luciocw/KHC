@@ -24,6 +24,7 @@ Este repositório tem duas coisas:
 | `scripts/derive-season.mjs` | Fecha a temporada e gera o `data/<ano>.json` |
 | `video/` | Motor dos vídeos e uma pasta por vídeo. **Índice dos vídeos de 2026 em [`video/README.md`](video/README.md)** |
 | `scripts/trilha/` | Trilhas 8-bit, uma por vídeo ([`scripts/trilha/README.md`](scripts/trilha/README.md)) |
+| `scripts/banner/` | Banners do GitHub (README e prévia do link): edite `banner.html` e rode `node scripts/banner/render.js` |
 | `tests/contas.test.mjs` | Testes das contas, sem rede |
 | `docs/` | Documentação detalhada: funcionalidades, Copa, Lendas, dados, arquitetura |
 | `CLAUDE.md` | Regras da casa (valem para pessoas também) |
