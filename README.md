@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banners/github-readme-1280x420.png" alt="Ultimate League KHC: Elite, Séries A–D, Copa, Champions e Guilhotina" width="100%"></p>
+
 # Ultimate League KHC — Hub Oficial
 
 Hub das ligas KHC de Fantasy Football no Sleeper: **Elite**, **Séries A–D** (com acesso e rebaixamento), **KHC Guilhotina** e **Champions KHC**, além da Cocoricó Premier League e da KHC NBA em "Também na KHC".

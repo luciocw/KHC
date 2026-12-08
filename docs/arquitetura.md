@@ -35,12 +35,13 @@ scripts/
   derive-season.mjs         fecha a temporada
   snapshot-chances.mjs      registro semanal das chances (GitHub Actions)
   trilha/                   trilhas 8-bit dos vídeos
+  banner/                   banners do GitHub (HTML + render.js)
 video/                      vídeos curtos (ver video/README.md)
 tests/contas.test.mjs       testes das contas, sem rede
 assets/
-  logo/svg/                 escudos oficiais em vetor (KHC, Elite, Séries A–F, Copa)
+  logo/svg/                 escudos oficiais em vetor (KHC, Elite, Séries A–F, Copa, Champions, Guilhotina)
   logo/png/                 escudos por série (+ ui/ 160px, favicon)
-  banners/                  og-image 1200×630, hero, header
+  banners/                  og-image 1200×630, hero, header, banners do GitHub
   app/                      ícones do app
 ```
 
@@ -51,7 +52,8 @@ Os scripts em `scripts/` e os testes carregam `js/config.js` e `js/derivations.j
 - As cores (ligas, zonas, medalhas, tiers), a tipografia e os espaçamentos ficam no topo de `styles.css`, vindos do guia da marca.
 - Fonte **Archivo** variável (eixo de largura: 125% nos títulos, 75% nos rótulos, 62% nos números).
 - `data-league="a|b|c|d|e|f|elite"` num container reaponta `--accent` para a cor da série.
-- Escudos por série em `assets/logo/png/` (PNG 160px em `ui/` para a interface) e vetores oficiais em `assets/logo/svg/`. O cabeçalho e o favicon usam o SVG. Banners em `assets/banners/` (`og-image` é a usada no compartilhamento).
+- Escudos por série em `assets/logo/png/` (PNG 160px em `ui/` para a interface) e vetores oficiais em `assets/logo/svg/`. O cabeçalho e o favicon usam o SVG. Banners em `assets/banners/` (`og-image` é a usada no compartilhamento do site).
+- **Banners do GitHub:** `github-readme-1280x420.png` (topo do README) e `github-social-1280x640.png` (prévia ao compartilhar o link do repositório; vai em Settings → General → Social preview, envio manual). Os dois saem de `scripts/banner/banner.html`: edite o HTML e rode `node scripts/banner/render.js` para regerar.
 
 ## Decisões
 
