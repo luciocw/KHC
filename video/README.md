@@ -43,6 +43,8 @@ Cada pasta tem as cenas (`index.html`) e os dados daquela semana, guardados como
 | 24/11 | `awards11/` | KHC Awards · Semana 11: quem já está decidido (100% de certeza, `decididos.py`), especial "Parabéns, Ditador!" | `BRIEFING.md` | `awards11.py` |
 | 24/11 | `chances/` | Especiais "faltam 3": Corrida aos Playoffs (`playoffs.html`) e Luta contra a Queda (`rebaixamento.html`), com o que cada time precisa (`cenarios.py`) | — | `chances_playoffs.py`, `chances_queda.py` |
 | 01/12 | `awards12/` | KHC Awards · Semana 12: garantidos, os primeiros rebaixados e as brigas de playoffs e queda (faltam 2) | `BRIEFING.md` | `awards12.py` |
+| 04/12 | `previa13/` | KHC Prévia · Semana 13: os jogos que decidem playoffs e queda (placar pós-TNF), Vaquito × Satanás | `BRIEFING.md` | `previa13.py` |
+| 08/12 | `awards13/` | KHC Awards · Semana 13: garantidos, rebaixados, tabelas de todas as ligas e os jogos da última rodada com a conta de PF (falta 1) | `BRIEFING.md` | `awards13.py` |
 
 Os vídeos sem `BRIEFING.md` foram combinados direto na conversa. A ideia de cada cena está no `index.html` e nas mensagens de commit (`git log -- video/<pasta>`). Daqui em diante, salve o roteiro em `video/<pasta>/BRIEFING.md` junto com o vídeo e acrescente uma linha nesta tabela.
 
@@ -75,6 +77,9 @@ Os avatares não vão para o git (`.gitignore`). O `fetch_rodada.py` baixa de no
 
 - **Imperius Rex FC** e **Public Enemy #1** são os donos das ligas KHC. Todo vídeo deve zoar os dois de alguma forma (um selo, uma legenda, o fim…), mesmo quando eles não são o assunto da semana.
 - O dono do **Imperius Rex FC** (RiqueSantos) tem o apelido de **"Ditador Rique Infantinno"**. Na Cocoricó Premier League, o time dele é o "North London Dictator" (torce pro Tottenham). É comissário da NBA (National Burgundy Association), mas não tem time lá nesta temporada. Isso já foi zoado: não precisa citar em todo vídeo.
+- **Public Enemy #1** (Khrstxn), o outro dono da KHC, é **"o Satanás"**: o próprio Ditador o chama assim. Usar quando ele aparecer.
+- **Rodolfo92** (Cruise Basketball, Cruise Sport Club e New England Patriotas) é **"o Vaquito"**, nunca "a vaca" (pedido do dono). A piada continua: "o Vaquito segue em cima da árvore" enquanto estiver invicto na NBA.
+- **Elenco de apelidos:** o Ditador, o Satanás, o Vigarista e o Vaquito.
 - **Caipiracicaba** tem o apelido de **"o Vigarista"** (inspirado no Dick Vigarista da Corrida Maluca). Use o apelido quando ele aparecer. **Menos ênfase nele:** só ganha cena ou prêmio próprio se houver algo marcante (derrota muito grande, vitória relevante). Fora isso, não citar sozinho.
 - **Toda Prévia e todo Awards falam de todas as ligas**: Elite, A, B, C, D, Guilhotina e, quando houver assunto, KHC NBA (Burgundy) e Cocoricó Premier League (`video/fetch_tambem.py`).
 - **Nos vídeos, cite sempre o nome do time, nunca o nome da pessoa** (os cards e prints trazem nomes; no vídeo vai o time: "Los Pollos Hermanos", não "Lucio").
