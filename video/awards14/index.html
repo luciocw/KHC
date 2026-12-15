@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>KHC Awards · Semana 14</title>
+<link rel="stylesheet" href="../engine.css">
+<style>
+:root { --blood: #B3121B; --gold: #F2B705; --ok: #3DD68C; }
+.boot { position: absolute; inset: 0; background: #fff; transform-origin: center; }
+.big-logo { position: absolute; left: 50%; top: 210px; width: 360px; height: 360px; margin-left: -180px; object-fit: contain;
+    filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
+.awards-px { position: absolute; left: 0; right: 0; top: 620px; text-align: center; font-family: Pixel; font-size: 46px; color: var(--gold); text-shadow: 5px 5px 0 #000; }
+.open-l { position: absolute; left: 60px; right: 60px; font-weight: 900; font-size: 104px; line-height: .95; letter-spacing: -2px; text-transform: uppercase; }
+.open-l.o { color: var(--orange); }
+.week-chip { position: absolute; left: 60px; top: 1250px; font-family: Mono; font-size: 46px; letter-spacing: 4px; background: var(--orange);
+    color: #120a05; padding: 14px 26px; border-radius: 10px; }
+.open-sub { position: absolute; left: 60px; right: 60px; top: 1390px; font-weight: 800; font-size: 56px; line-height: 1.15; color: #fff; }
+.open-sub b { color: var(--danger); } .open-sub i { font-style: normal; color: var(--ok); }
+
+.award { position: absolute; left: 60px; right: 60px; top: 230px; }
+.award .n { font-weight: 800; font-size: 32px; letter-spacing: 6px; color: var(--text-2); display: flex; align-items: center; gap: 18px; }
+.award .n::before { content: ''; width: 60px; height: 5px; background: var(--orange); }
+.award .t { font-weight: 900; font-size: 88px; line-height: .98; letter-spacing: -1px; color: var(--orange); margin-top: 14px; text-transform: uppercase; font-stretch: 108%; }
+.award .px { font-family: Mono; font-size: 32px; letter-spacing: 3px; color: var(--gold); margin-top: 18px; }
+.award.red .t { color: #ff3b30; } .award.red .n::before { background: var(--blood); }
+.award .crest { position: absolute; right: 0; top: -6px; width: 170px; height: 170px; object-fit: contain; }
+.group { position: absolute; left: 50px; right: 50px; display: flex; flex-direction: column; gap: 18px; }
+.glabel { font-family: Mono; font-size: 30px; letter-spacing: 2px; margin: 0 0 6px 6px; }
+.good { color: var(--success); } .bad { color: var(--danger); } .gold { color: var(--gold); }
+.trow.win { border-color: var(--success); box-shadow: 0 0 40px rgba(61,214,140,.25); }
+.trow.lose { border-color: var(--danger); background: rgba(60,14,14,.92); }
+.trow.lose .av img { filter: grayscale(.85); }
+.trow.hot { border-color: var(--orange); }
+.trow .tag { position: absolute; right: 22px; top: -38px; font-weight: 900; font-size: 32px; color: #fff; background: var(--danger);
+    border: 4px solid #fff; padding: 4px 14px; border-radius: 10px; letter-spacing: 2px; opacity: 0; z-index: 3; }
+.trow .who { overflow: hidden; } .trow .tsub { font-size: 25px; } .trow .tname { font-stretch: 80%; } .trow .tsub { overflow: hidden; text-overflow: ellipsis; }
+.redbg { position: absolute; inset: 0; background: radial-gradient(1100px 700px at 50% -5%, rgba(179,18,27,.35), transparent 65%); }
+.flash { position: absolute; inset: 0; background: var(--blood); opacity: 0; pointer-events: none; z-index: 20; mix-blend-mode: screen; }
+.roast { font-weight: 800; font-size: 42px; color: var(--orange); text-align: center; margin: 10px 0 0; opacity: 0; }
+
+/* especial Vigarista: lâmina (mesmo componente do awards13) */
+.vg-bg { position: absolute; inset: 0; background: radial-gradient(1100px 800px at 50% 20%, rgba(179,18,27,.45), #0b0505 75%); }
+.slot { position: relative; height: 150px; }
+.half { position: absolute; inset: 0; }
+.half.top { clip-path: polygon(-5% -50%, 105% -50%, 105% 44%, -5% 62%); }
+.half.bot { clip-path: polygon(-5% 62%, 105% 44%, 105% 150%, -5% 150%); }
+.half .trow { position: absolute; inset: 0; height: 150px; }
+.half .trow .av { width: 104px; height: 104px; }
+.half .trow .tname { font-size: 54px; } .half .trow .tval { font-size: 72px; color: #ff6b5e; }
+.cutl { position: absolute; left: -20px; right: -20px; top: 52%; height: 8px; margin-top: -4px; background: #fff;
+    box-shadow: 0 0 22px #ff3b3b, 0 0 50px var(--blood); transform-origin: left center; opacity: 0; z-index: 4; }
+.blade { position: absolute; left: 0; width: 980px; height: 190px; top: -130px; z-index: 10; pointer-events: none; }
+.blade svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 18px 30px rgba(0,0,0,.6)); }
+.rip { position: absolute; left: 6px; top: -18px; z-index: 6; font-family: Pixel; font-size: 22px; color: #fff; background: var(--blood); padding: 8px 12px; border-radius: 4px; opacity: 0; }
+
+/* classificados: linhas compactas com seed */
+.seeds { position: absolute; left: 50px; right: 50px; top: 540px; display: flex; flex-direction: column; gap: 12px; }
+.srow { position: relative; display: flex; align-items: center; gap: 20px; height: 104px; padding: 0 24px;
+    background: rgba(22,19,17,.94); border: 2px solid var(--border); border-radius: 20px; opacity: 0; }
+.srow .seed { font-family: Mono; font-size: 44px; width: 74px; text-align: center; color: var(--c); flex: none; }
+.srow .av { width: 78px; height: 78px; border-radius: 16px; }
+.srow .tname { font-size: 44px; }
+.srow .tsub { font-size: 27px; }
+.srow .tval { font-size: 52px; min-width: 130px; }
+.srow.bye { border-color: var(--gold); box-shadow: 0 0 34px rgba(242,183,5,.22); }
+.srow.out { border-style: dashed; border-color: #5a4f46; opacity: 0; }
+.srow.out .tname { color: var(--text-2); }
+
+/* calendário */
+.cal { position: absolute; left: 44px; right: 44px; top: 500px; display: flex; flex-direction: column; gap: 14px; }
+.cal-g { opacity: 0; }
+.cal-g .hd { display: flex; align-items: center; gap: 12px; font-family: Mono; font-size: 29px; letter-spacing: 3px; margin: 0 0 8px 4px; }
+.cal-g .hd img { width: 50px; height: 50px; object-fit: contain; }
+.cal-g .hd span { margin-left: auto; font-size: 24px; color: var(--text-3); }
+.cal-r { display: grid; grid-template-columns: 1fr 56px 1fr; gap: 10px; align-items: center; height: 96px; padding: 0 18px;
+    border-radius: 16px; background: rgba(22,19,17,.94); border: 2px solid #2a2420; margin-bottom: 10px; }
+.cal-t { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.cal-t.r { flex-direction: row-reverse; text-align: right; }
+.cal-t img { width: 66px; height: 66px; border-radius: 13px; object-fit: cover; flex: none; }
+.cal-t b { font-weight: 800; font-size: 40px; font-stretch: 82%; line-height: 1.02; }
+.cal-t i { display: block; font-style: normal; font-family: Mono; font-size: 24px; color: var(--gold); }
+.cal-vs { text-align: center; font-family: Pixel; font-size: 30px; color: var(--orange); }
+.path { position: absolute; left: 50px; right: 50px; top: 540px; display: flex; flex-direction: column; gap: 20px; }
+.path-r { display: flex; align-items: center; gap: 24px; min-height: 150px; padding: 20px 28px; border-radius: 22px;
+    background: rgba(22,19,17,.94); border: 3px solid var(--border); opacity: 0; }
+.path-r .wk { font-family: Pixel; font-size: 34px; color: var(--orange); width: 255px; flex: none; line-height: 1.25; }
+.path-r .tx { font-weight: 800; font-size: 46px; line-height: 1.12; }
+.path-r .tx small { display: block; font-family: Mono; font-weight: 400; font-size: 28px; color: var(--text-3); margin-top: 8px; }
+.path-r.gold { border-color: var(--gold); } .path-r.gold .wk { color: var(--gold); }
+
+.end-k { position: absolute; left: 60px; top: 500px; font-family: Pixel; font-size: 40px; color: var(--orange); }
+.end-1 { position: absolute; left: 60px; right: 60px; top: 600px; font-weight: 900; font-size: 128px; line-height: .95; letter-spacing: -2px; }
+.end-2 { position: absolute; left: 60px; right: 60px; top: 1020px; font-weight: 900; font-size: 108px; line-height: .95; letter-spacing: -2px; color: var(--orange); }
+.end-logo { position: absolute; left: 50%; top: 1500px; width: 220px; height: 220px; margin-left: -110px; object-fit: contain; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="fx"></div>
+<script src="../engine.js"></script>
+<script>
+(async () => {
+const data = await (await fetch('data.json')).json();
+const { el, set, prog, lerp, ease, enter, blink, shake, LEAGUE } = KHC;
+const ALL = data.leagues.flatMap(l => l.matchups.flat().map(t => ({ ...t, tier: l.tier })));
+const T = (name, tier) => ALL.find(t => t.name.trim() === name && (!tier || t.tier === tier)) || {};
+const br = v => v.toFixed(2).replace('.', ',');
+const LBL = { elite: 'Elite', 'serie-a': 'Série A', 'serie-b': 'Série B', 'serie-c': 'Série C', 'serie-d': 'Série D' };
+const TIERS = ['elite', 'serie-a', 'serie-b', 'serie-c', 'serie-d'];
+
+function hudFor(root, tier) {
+    const h = KHC.hud(root, 'KHC AWARDS · S14', TIERS);
+    const i = TIERS.indexOf(tier);
+    h.segs.forEach((s, k) => { if (k < i) s.classList.add('on'); if (k === i) s.classList.add('now'); });
+}
+function head(root, kick, title, px, cls = '', tier = null) {
+    if (tier) hudFor(root, tier); else KHC.hud(root, 'KHC AWARDS · S14', []);
+    const a = el('div', 'award ' + cls, root);
+    el('div', 'n', a, kick);
+    const t = el('div', 't', a, title);
+    const p = el('div', 'px', a, px);
+    if (tier) { const cr = el('img', 'crest', a); cr.src = LEAGUE[tier].crest; a.cr = cr; }
+    return { a, t, p };
+}
+function drawHead(h, lt) {
+    const p = enter(lt, .1, .45, ease.back);
+    set(h.t, { o: Math.min(1, p * 2), x: (1 - p) * -200 });
+    set(h.p, { o: lt > .4 ? (lt < 1.2 ? blink(lt, .15) : 1) : 0 });
+    if (h.a.cr) set(h.a.cr, { s: p, r: (1 - p) * -30 });
+}
+function row(parent, name, tier, sub, value, cls = '') {
+    const r = KHC.teamRow(parent, { name, avatar: T(name, tier).avatar, sub, value });
+    if (cls) r.row.classList.add(...cls.split(' '));
+    return r;
+}
+function slideIn(r, t, a, from = 1100) { const p = enter(t, a, .35); set(r.row || r, { o: Math.min(1, p * 1.6), x: (1 - p) * from }); }
+function count(elm, t, a, b, v) { elm.textContent = br(v * ease.out(prog(t, a, b))); }
+
+/** Cena de rebaixados: linhas com placar da Semana 14, tag REBAIXADO e selo. */
+function relegatedScene(a, D, tier, title, px, rows, cfg) {
+    KHC.scene(a, a + D, root => {
+        const s = root.s = {};
+        el('div', 'redbg', root);
+        s.h = head(root, `REBAIXADOS · ${LBL[tier].toUpperCase()}`, title, px, 'red', tier);
+        const g = el('div', 'group', root); g.style.top = '640px'; g.style.gap = '46px';
+        s.rows = rows.map(([name, sub, value, cls]) => {
+            const r = row(g, name, tier, sub, '0,00', cls || 'lose');
+            r.tag = el('div', 'tag', r.row, 'REBAIXADO');
+            r.value = value;
+            return r;
+        });
+        s.st = KHC.stamp(root, cfg.stamp, { top: 1240, right: 60, rot: -3 }); s.st.style.fontSize = '40px';
+        s.cap = KHC.caption(root, cfg.caption[0], cfg.caption[1]);
+    }, (lt, t, root) => {
+        const s = root.s;
+        drawHead(s.h, lt);
+        s.rows.forEach((r, i) => {
+            slideIn(r, t, a + .4 + i * .3, i % 2 ? -1100 : 1100);
+            count(r.val, t, a + .5 + i * .3, a + 1.3 + i * .3, r.value);
+            const q = enter(t, a + 1.5 + i * .3, .2, ease.back);
+            set(r.tag, { o: q, s: lerp(2.4, 1, q), r: -6 });
+        });
+        KHC.drawStamp(s.st, t, a + 2.7);
+        KHC.drawCaption(s.cap, t, a + 3.2);
+    });
+}
+
+// ================================================================ CENAS
+// 0–4 · Abertura
+KHC.scene(0, 4, root => {
+    const s = root.s = {};
+    s.logo = el('img', 'big-logo', root); s.logo.src = LEAGUE.khc.crest;
+    s.px = el('div', 'awards-px', root, 'KHC AWARDS');
+    s.l1 = el('div', 'open-l', root, 'Acabou a'); s.l1.style.top = '760px';
+    s.l2 = el('div', 'open-l', root, 'temporada'); s.l2.style.top = '865px';
+    s.l3 = el('div', 'open-l o', root, 'regular.'); s.l3.style.top = '970px';
+    s.chip = el('div', 'week-chip', root, 'SEMANA 14');
+    s.sub = el('div', 'open-sub', root, '<b>9 rebaixados</b> · <i>28 vagas</i> de playoffs');
+    s.boot = el('div', 'boot', root);
+}, (lt, t, root) => {
+    const s = root.s;
+    const b = prog(lt, 0, .16);
+    set(s.boot, { o: 1 - b, sy: lerp(.004, 1, ease.out(b)) });
+    const lp = enter(lt, .05, .6, ease.elastic); set(s.logo, { s: lp, r: (1 - lp) * 20 });
+    set(s.px, { o: lt < 1.2 ? blink(lt, .15) : 1 });
+    [s.l1, s.l2, s.l3].forEach((e, i) => { const p = enter(lt, .25 + i * .16, .35, ease.back); set(e, { o: Math.min(1, p * 2), y: (1 - p) * 80 }); });
+    const c = enter(lt, 1.2, .3, ease.back); set(s.chip, { o: c, s: lerp(1.6, 1, c) });
+    const sb = enter(lt, 1.7, .4); set(s.sub, { o: sb, y: (1 - sb) * 30 });
+});
+
+// 4–10 · Série B: os já condenados
+relegatedScene(4, 6, 'serie-b', 'Os já<br>condenados', 'SÉRIE B · OS 3 JÁ TINHAM CAÍDO', [
+    ['wladspfc', '8º · 4–10 · venceu o Quack (121,48)', 173.10],
+    ['Gumagol971', '9º · 3–11 · derrubou as Gordinhas', 131.92],
+    ['Ceará Dolphins', '10º · 3–11 · lanterna da Série B', 148.14],
+], { stamp: 'Acordaram tarde', caption: ['Dois venceram na despedida.', 'A Série C recebe os três.'] });
+
+// 10–16 · Série C
+relegatedScene(10, 6, 'serie-c', 'Ganhou.<br>Caiu.', 'SÉRIE C · WI REDENTOR FEZ 183,22', [
+    ['WI Redentor', '8º · 6–8 · 183,22 x 182,90 no Fogo', 183.22],
+    ['romanerinha', '9º · 3–11 · já estava caído', 98.38],
+    ['Kelce Gremista', '10º · 3–11 · menor PF: 1.425,84', 126.02],
+], { stamp: 'Ganhou por 0,32. Caiu.', caption: ['O WI Redentor caiu no PF', 'pro Pandemônio FC. Por 103,66.'] });
+
+// 16–22 · Série A: os outros dois
+KHC.scene(16, 22, root => {
+    const s = root.s = {};
+    el('div', 'redbg', root);
+    s.h = head(root, 'REBAIXADOS · SÉRIE A', 'Dupla<br>jornada', 'CRUZEIRO LANTERNA · DIOGOASHURA', 'red', 'serie-a');
+    const g = el('div', 'group', root); g.style.top = '640px'; g.style.gap = '46px';
+    s.a = row(g, 'Cruzeiro do Neymar SFC', 'serie-a', '10º · 4–10 · já caído · lanterna', '0,00', 'lose');
+    s.a.tag = el('div', 'tag', s.a.row, 'REBAIXADO');
+    s.b = row(g, 'Diogoashura', 'serie-a', '8º · 6–8 · venceu e caiu', '0,00', 'lose');
+    s.b.tag = el('div', 'tag', s.b.row, 'REBAIXADO');
+    s.c = row(g, 'Diogoashura', 'elite', 'Elite: 179,76 x 113,02 no Satanás', '0,00', 'win');
+    s.c.tag = el('div', 'tag', s.c.row, 'PLAYOFFS'); s.c.tag.style.background = 'var(--success)'; s.c.tag.style.color = '#05210f';
+    s.st = KHC.stamp(root, 'Caiu e classificou', { top: 1240, right: 60, rot: -3 }); s.st.style.fontSize = '40px';
+    s.cap = KHC.caption(root, 'Rebaixado na Série A.', 'Classificado na Elite. Mesmo domingo.');
+}, (lt, t, root) => {
+    const s = root.s;
+    drawHead(s.h, lt);
+    [[s.a, 115.74], [s.b, 163.94], [s.c, 179.76]].forEach(([r, v], i) => {
+        slideIn(r, t, 16.4 + i * .3, i % 2 ? -1100 : 1100);
+        count(r.val, t, 16.5 + i * .3, 17.3 + i * .3, v);
+        const q = enter(t, 17.5 + i * .3, .2, ease.back);
+        set(r.tag, { o: q, s: lerp(2.4, 1, q), r: -6 });
+    });
+    KHC.drawStamp(s.st, t, 18.7);
+    KHC.drawCaption(s.cap, t, 19.2);
+});
+
+// ------------------------------------------------ especial Vigarista
+const BLADE = `<svg viewBox="0 0 1000 200" preserveAspectRatio="none"><rect x="470" y="0" width="60" height="40" fill="#2b2724"/>
+  <polygon points="0,30 1000,30 1000,110 0,200" fill="#6d6762"/><polygon points="0,182 1000,96 1000,110 0,200" fill="#B3121B"/></svg>`;
+// 22–26 · Especial 1/3: a Guilhotina da Semana 9
+KHC.scene(22, 26, root => {
+    const s = root.s = {};
+    el('div', 'vg-bg', root);
+    s.h = head(root, 'ESPECIAL · O VIGARISTA', 'Cortado', 'GUILHOTINA · SEMANA 9', 'red');
+    const g = el('div', 'group', root); g.style.top = '680px'; g.style.gap = '30px';
+    s.slot = el('div', 'slot', g);
+    const top = el('div', 'half top', s.slot), bot = el('div', 'half bot', s.slot);
+    [top, bot].forEach(h => {
+        const r = KHC.teamRow(h, { name: 'Caipiracicaba', avatar: T('Caipiracicaba', 'serie-a').avatar, sub: 'o Vigarista · o menor placar', value: '36,32' });
+        r.row.classList.add('lose');
+    });
+    s.line = el('div', 'cutl', s.slot);
+    s.bl = el('div', 'blade', s.slot, BLADE);
+    s.rip = el('div', 'rip', s.slot, 'CORTADO');
+    s.roast = el('div', 'roast', g, 'A temporada do Vigarista em 3 atos.');
+    s.fl = el('div', 'flash', root);
+    s.cap = KHC.caption(root, 'Ato 1: a lâmina da Guilhotina.', '36,32 pontos. Sem defesa.');
+}, (lt, t, root) => {
+    const s = root.s;
+    drawHead(s.h, lt);
+    const e = enter(t, 22.4, .35); set(s.slot, { o: Math.min(1, e * 1.6), x: (1 - e) * -1100 });
+    const a = 23.4, p = enter(t, a, .3, ease.back), gq = prog(t, a, a + .3);
+    const f = `grayscale(${gq}) brightness(${1 - .18 * gq})`;
+    const halves = s.slot.querySelectorAll('.half');
+    set(halves[0], { x: -p * 8, y: -p * 6, r: -p * .8, f });
+    set(halves[1], { x: p * 8, y: p * 6, r: p * .9, f });
+    s.line.style.opacity = t < a - .08 ? 0 : 1 - prog(t, a + .05, a + .45);
+    s.line.style.transform = `rotate(-1.4deg) scaleX(${prog(t, a - .08, a)})`;
+    const d = ease.inOut(prog(t, a - .2, a)), up = prog(t, a + .1, a + .45);
+    set(s.bl, { o: t < a - .2 || t > a + .45 ? 0 : 1 - up, y: lerp(-800, 0, d) - up * 60 });
+    const q = enter(t, a + .05, .2); set(s.rip, { o: q, s: lerp(2, 1, q), r: -6 });
+    const r = enter(t, 23.9, .35, ease.back); set(s.roast, { o: r, s: lerp(1.4, 1, r) });
+    s.fl.style.opacity = t >= a ? .55 * (1 - prog(t, a, a + .3)) : 0;
+    const [x, y] = shake(t, a, .3, 16); root.style.transform = `translate(${x}px, ${y}px)`;
+    KHC.drawCaption(s.cap, t, 24.3);
+});
+
+// 26–30 · Especial 2/3: o massacre do Satanás (Semana 12)
+KHC.scene(26, 30, root => {
+    const s = root.s = {};
+    el('div', 'vg-bg', root);
+    s.h = head(root, 'ESPECIAL · O VIGARISTA', 'Massacre<br>do Satanás', 'SÉRIE A · SEMANA 12', 'red', 'serie-a');
+    const g = el('div', 'group', root); g.style.top = '700px'; g.style.gap = '40px';
+    s.a = row(g, 'Public Enemy #1', 'serie-a', 'o Satanás', '0,00', 'hot');
+    s.b = row(g, 'Caipiracicaba', 'serie-a', 'o Vigarista', '0,00', 'lose');
+    s.st = KHC.stamp(s.b.row, 'Diferença de 135,88', { top: -56, right: 24, rot: -3 });
+    s.cap = KHC.caption(root, 'Ato 2: o Satanás passou por cima.', '135,88 de diferença.');
+}, (lt, t, root) => {
+    const s = root.s;
+    drawHead(s.h, lt);
+    slideIn(s.a, t, 26.35); slideIn(s.b, t, 26.5, -1100);
+    count(s.a.val, t, 26.4, 27.2, 226.56); count(s.b.val, t, 26.4, 27.2, 90.68);
+    KHC.drawStamp(s.st, t, 27.4);
+    KHC.drawCaption(s.cap, t, 27.8);
+});
+
+// 30–35 · Especial 3/3: quem perder, cai
+KHC.scene(30, 35, root => {
+    const s = root.s = {};
+    el('div', 'vg-bg', root);
+    s.h = head(root, 'ESPECIAL · O VIGARISTA', 'Quem perder,<br>cai', 'SÉRIE A · SEMANA 14 · CONFRONTO DIRETO', 'red', 'serie-a');
+    const g = el('div', 'group', root); g.style.top = '700px'; g.style.gap = '40px';
+    s.a = row(g, 'سانتا کروز', 'serie-a', 'Santa Cruz · 6º · última vaga', '0,00', 'win');
+    s.b = row(g, 'Caipiracicaba', 'serie-a', 'o Vigarista · 9º · Série B em 2027', '0,00', 'lose');
+    s.b.tag = el('div', 'tag', s.b.row, 'REBAIXADO');
+    s.st = KHC.stamp(root, 'O plano era perfeito. Faltaram 2,18.', { top: 1220, right: 50, rot: -3 }); s.st.style.fontSize = '38px';
+    s.cap = KHC.caption(root, 'Ato 3: perdeu por 2,18.', 'Caipiracicaba na Série B.');
+}, (lt, t, root) => {
+    const s = root.s;
+    drawHead(s.h, lt);
+    slideIn(s.a, t, 30.35); slideIn(s.b, t, 30.5, -1100);
+    count(s.a.val, t, 30.4, 31.2, 116.30); count(s.b.val, t, 30.4, 31.2, 114.12);
+    const q = enter(t, 31.4, .2, ease.back); set(s.b.tag, { o: q, s: lerp(2.4, 1, q), r: -6 });
+    KHC.drawStamp(s.st, t, 32.0);
+    KHC.drawCaption(s.cap, t, 32.5);
+});
+
+// ------------------------------------------------ classificados
+const SEEDS = {
+    elite: [['GORDINHAS AJEITADAS', '12–2', '1º · melhor campanha da Elite'], ['Los Pollos Hermanos', '11–3', '2º · PF 2.369,34'], ['Poker do Neymar', '8–6', '3º'], ['Diogoashura', '7–7', '4º · tirou a vaga do Satanás']],
+    'serie-a': [['Public Enemy #1', '10–4', '1º · o Satanás · maior PF'], ['VoliBEARS', '10–4', '2º · folga nas quartas'], ['Imperius Rex FC', '8–6', '3º · o Ditador'], ['Timbatível', '7–7', '4º'], ['Fofura e Fé', '7–7', '5º'], ['سانتا کروز', '7–7', '6º · Santa Cruz · a última vaga']],
+    'serie-b': [['RegisCarrara', '12–2', '1º · folga nas quartas'], ['GORDINHAS AJEITADAS', '9–5', '2º · folga nas quartas'], ['Quack Attack', '9–5', '3º'], ['SiaraBigheads', '8–6', '4º'], ['Explosion Raiders', '8–6', '5º'], ['alb2106', '7–7', '6º · a última vaga']],
+    'serie-c': [['San Andreas Chiefs', '11–3', '1º · folga nas quartas'], ['joaoW7', '11–3', '2º · folga nas quartas'], ['DMK Steel Curtain', '8–6', '3º'], ['Mangue Chiefs 🦀', '8–6', '4º'], ['Fogo na Bomba', '7–7', '5º · perdeu por 0,32 e entrou'], ['086 Football', '7–7', '6º · a última vaga']],
+    'serie-d': [['New England Patriotas', '11–3', '1º · o Vaquito · 238,72 na rodada'], ['VitorM05', '10–4', '2º · folga nas quartas'], ['Green N Gold', '9–5', '3º'], ['LeandroGaucho', '9–5', '4º'], ['Elieser', '6–8', '5º'], ['Claudianosilva', '6–8', '6º · a última vaga']],
+};
+const SEED_CAP = {
+    elite: ['O Satanás ficou fora da Elite.', 'Perdeu a vaga pro Diogoashura.'],
+    'serie-a': ['O Satanás manda na A. O Ditador é o 3º.', 'Los Pollos: 7º, PF de playoffs, sem vaga.'],
+    'serie-b': ['RegisCarrara: 12–2 e folga.', 'As Gordinhas folgam também.'],
+    'serie-c': ['San Andreas e joaoW7: 11–3.', 'Folga merecida nas quartas.'],
+    'serie-d': ['O Vaquito fez 238,72.', '1º da D, sem discussão.'],
+};
+function seedsScene(a, tier) {
+    KHC.scene(a, a + 4, root => {
+        const s = root.s = {};
+        root.style.setProperty('--c', LEAGUE[tier].color);
+        s.h = head(root, 'CLASSIFICADOS AOS PLAYOFFS', LBL[tier], tier === 'elite' ? 'TOP 4 · SEMIFINAIS NA SEMANA 15' : 'TOP 6 · 1º E 2º DE FOLGA NAS QUARTAS', '', tier);
+        s.h.t.style.color = LEAGUE[tier].color;
+        const box = el('div', 'seeds', root);
+        s.rows = SEEDS[tier].map(([name, rec, sub], i) => {
+            const r = el('div', 'srow' + (tier !== 'elite' && i < 2 ? ' bye' : ''), box);
+            el('div', 'seed', r, `${i + 1}º`);
+            const av = el('div', 'av', r); const tm = T(name, tier);
+            if (tm.avatar) el('img', '', av).src = tm.avatar; else av.textContent = name.slice(0, 1);
+            const who = el('div', 'who', r);
+            el('div', 'tname', who, KHC.esc(name));
+            el('div', 'tsub', who, KHC.esc(sub));
+            el('div', 'tval', r, rec);
+            return r;
+        });
+        s.cap = KHC.caption(root, SEED_CAP[tier][0], SEED_CAP[tier][1]);
+        s.cap.c.style.top = '1520px';
+        if (SEED_CAP[tier][0].length > 30) s.cap.a.style.fontSize = s.cap.b.style.fontSize = '56px';
+    }, (lt, t, root) => {
+        const s = root.s;
+        drawHead(s.h, lt);
+        s.rows.forEach((r, i) => { const e = enter(t, a + .4 + i * .16, .32); set(r, { o: Math.min(1, e * 1.6), x: (1 - e) * (i % 2 ? 900 : -900) }); });
+        KHC.drawCaption(s.cap, t, a + 1.9);
+    });
+}
+seedsScene(35, 'elite');
+seedsScene(39, 'serie-a');
+seedsScene(43, 'serie-b');
+seedsScene(47, 'serie-c');
+seedsScene(51, 'serie-d');
+
+// ------------------------------------------------ calendário
+function calScene(a, D, title, px, groups, caption) {
+    KHC.scene(a, a + D, root => {
+        const s = root.s = {};
+        s.h = head(root, 'CALENDÁRIO DOS PLAYOFFS', title, px);
+        const box = el('div', 'cal', root);
+        s.g = groups.map(([tier, label, games]) => {
+            const g = el('div', 'cal-g', box);
+            g.innerHTML = `<div class="hd" style="color:${LEAGUE[tier].color}"><img src="${LEAGUE[tier].crest}">${label}</div>`;
+            games.forEach(([x, sx, y, sy]) => {
+                const side = (n, seed, cls) => `<div class="cal-t ${cls}"><img src="${T(n, tier).avatar}"><div><b>${KHC.esc(n)}</b><i>${seed}</i></div></div>`;
+                el('div', 'cal-r', g, side(x, sx, '') + '<div class="cal-vs">×</div>' + side(y, sy, 'r'));
+            });
+            return g;
+        });
+        s.cap = KHC.caption(root, caption[0], caption[1]);
+        s.cap.c.style.top = '1560px';
+        if (caption[0].length > 30) s.cap.a.style.fontSize = s.cap.b.style.fontSize = '56px';
+    }, (lt, t, root) => {
+        const s = root.s;
+        drawHead(s.h, lt);
+        s.g.forEach((g, i) => { const e = enter(t, a + .45 + i * .3, .35); set(g, { o: e, x: (1 - e) * (i % 2 ? 900 : -900) }); });
+        KHC.drawCaption(s.cap, t, a + 1.9);
+    });
+}
+// 55–59,5 · Semana 15: semis da Elite + quartas da A
+calScene(55, 4.5, 'Semana 15', 'SEMIFINAIS DA ELITE · QUARTAS DA SÉRIE A', [
+    ['elite', 'ELITE · SEMIFINAIS', [['GORDINHAS AJEITADAS', '1º', 'Diogoashura', '4º'], ['Los Pollos Hermanos', '2º', 'Poker do Neymar', '3º']]],
+    ['serie-a', 'SÉRIE A · QUARTAS', [['Timbatível', '4º', 'Fofura e Fé', '5º'], ['Imperius Rex FC', '3º · o Ditador', 'سانتا کروز', '6º · Santa Cruz']]],
+], ['Revanche na Elite: Los Pollos × Poker.', 'O Ditador pega o Santa Cruz.']);
+// 59,5–64 · Semana 15: quartas de B, C e D
+calScene(59.5, 4.5, 'Semana 15', 'QUARTAS DAS SÉRIES B, C E D', [
+    ['serie-b', 'SÉRIE B · QUARTAS', [['SiaraBigheads', '4º', 'Explosion Raiders', '5º'], ['Quack Attack', '3º', 'alb2106', '6º']]],
+    ['serie-c', 'SÉRIE C · QUARTAS', [['Mangue Chiefs 🦀', '4º', 'Fogo na Bomba', '5º'], ['DMK Steel Curtain', '3º', '086 Football', '6º']]],
+    ['serie-d', 'SÉRIE D · QUARTAS', [['LeandroGaucho', '4º', 'Elieser', '5º'], ['Green N Gold', '3º', 'Claudianosilva', '6º']]],
+], ['Seis jogos, seis sobreviventes.', 'Os 1º e 2º esperam nas semis.']);
+
+// 64–68,5 · O caminho até a final
+KHC.scene(64, 68.5, root => {
+    const s = root.s = {};
+    s.h = head(root, 'CALENDÁRIO DOS PLAYOFFS', 'O caminho', 'SEMIS · FINAIS · PROMOÇÃO');
+    const box = el('div', 'path', root);
+    s.rows = [
+        ['SEMANA<br>16', 'Semifinais das séries', 'entram os 1º e 2º · disputa do 5º lugar', ''],
+        ['SEMANA<br>16', 'Final da Elite', 'e a disputa do 3º lugar', 'gold'],
+        ['SEMANA<br>17', 'Finais das séries A, B, C e D', 'campeão, vice e 3º de B, C e D sobem de série', ''],
+    ].map(([wk, tx, sub, cls]) => el('div', 'path-r ' + cls, box, `<div class="wk">${wk}</div><div class="tx">${tx}<small>${sub}</small></div>`));
+    s.cap = KHC.caption(root, 'O pódio sobe de série.', 'Quem cai, já caiu. Quem sobe, decide agora.');
+    s.cap.c.style.top = '1520px'; s.cap.b.style.fontSize = '52px';
+}, (lt, t, root) => {
+    const s = root.s;
+    drawHead(s.h, lt);
+    s.rows.forEach((r, i) => { const e = enter(t, 64.45 + i * .3, .35); set(r, { o: e, x: (1 - e) * (i % 2 ? 900 : -900) }); });
+    KHC.drawCaption(s.cap, t, 65.9);
+});
+
+// 68,5–72 · Fim: gancho
+KHC.scene(68.5, 72, root => {
+    const s = root.s = {};
+    KHC.hud(root, 'KHC AWARDS · S14', []);
+    s.k = el('div', 'end-k', root, 'PLAYOFFS · SEMANA 15');
+    s.l1 = el('div', 'end-1', root, 'Quem<br>sobrevive');
+    s.l2 = el('div', 'end-2', root, 'às quartas?');
+    s.logo = el('img', 'end-logo', root); s.logo.src = LEAGUE.khc.crest;
+}, (lt, t, root) => {
+    const s = root.s;
+    set(s.k, { o: enter(t, 68.6, .3) });
+    const a = enter(t, 68.8, .4, ease.back); set(s.l1, { o: Math.min(1, a * 2), y: (1 - a) * 80 });
+    const b = enter(t, 69.4, .3, ease.back); set(s.l2, { o: b > 0 ? 1 : 0, s: lerp(1.8, 1, b), r: (1 - b) * -8 });
+    const l = enter(t, 70.1, .5, ease.elastic); set(s.logo, { s: l });
+});
+
+[[4, 'serie-b'], [10, 'serie-c'], [16, 'serie-a'], [22, 'guilhotina'], [26, 'serie-a'], [30, 'serie-a'],
+ [35, 'elite'], [39, 'serie-a'], [43, 'serie-b'], [47, 'serie-c'], [51, 'serie-d'],
+ [55, 'elite'], [59.5, 'serie-b'], [64, 'khc'], [68.5, 'khc']].forEach(([p, lg]) => KHC.wipe(p, lg));
+KHC.fadeOut(71.55, 72);
+
+// Pausas de leitura (tempo da timeline, duração). A mesma lista está em
+// scripts/trilha/awards14.py.
+KHC.hold([[9.2, 1.6], [15.2, 1.6], [21.2, 1.6], [25.2, 1.0], [29.2, 1.0], [34.2, 2.0],
+    [38.4, 1.2], [42.4, 1.2], [46.4, 1.2], [50.4, 1.2], [54.4, 1.2],
+    [58.8, 1.6], [63.3, 1.6], [67.8, 1.6], [71.4, 0.6]]);
+
+KHC.start(72);
+await window.ready();
+window.loaded = true;
+})();
+</script>
+</body>
+</html>
