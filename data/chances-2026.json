@@ -7289,6 +7289,570 @@
    ]
   }
  ],
- "results": {},
- "updatedAt": "2026-12-09T00:04:50.957Z"
+ "results": {
+  "elite": {
+   "afterWeek": 14,
+   "spots": 4,
+   "relegate": 0,
+   "teams": [
+    {
+     "rosterId": 8,
+     "user": "Dedi",
+     "team": "GORDINHAS AJEITADAS",
+     "rank": 1,
+     "w": 12,
+     "l": 2,
+     "pf": 2271.2,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 1,
+     "user": "LucioWagner",
+     "team": "Los Pollos Hermanos",
+     "rank": 2,
+     "w": 11,
+     "l": 3,
+     "pf": 2369.3,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 5,
+     "user": "markinhosfc11",
+     "team": "Poker do Neymar",
+     "rank": 3,
+     "w": 8,
+     "l": 6,
+     "pf": 2095.4,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 2,
+     "user": "Diogoashura",
+     "team": "Diogoashura",
+     "rank": 4,
+     "w": 7,
+     "l": 7,
+     "pf": 1936.8,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 7,
+     "user": "RobsonF90",
+     "team": "Fofura e Fé ",
+     "rank": 5,
+     "w": 6,
+     "l": 8,
+     "pf": 2042.8,
+     "playoffs": false,
+     "releg": false
+    },
+    {
+     "rosterId": 4,
+     "user": "Khrstxn",
+     "team": "Public Enemy #1",
+     "rank": 6,
+     "w": 6,
+     "l": 8,
+     "pf": 2028.3,
+     "playoffs": false,
+     "releg": false
+    },
+    {
+     "rosterId": 3,
+     "user": "Caofarejador",
+     "team": "Quack Attack",
+     "rank": 7,
+     "w": 4,
+     "l": 10,
+     "pf": 1847.3,
+     "playoffs": false,
+     "releg": false
+    },
+    {
+     "rosterId": 6,
+     "user": "timbu2001",
+     "team": "Timbatível",
+     "rank": 8,
+     "w": 2,
+     "l": 12,
+     "pf": 1618,
+     "playoffs": false,
+     "releg": false
+    }
+   ]
+  },
+  "serie-a": {
+   "afterWeek": 14,
+   "spots": 6,
+   "relegate": 3,
+   "teams": [
+    {
+     "rosterId": 5,
+     "user": "Khrstxn",
+     "team": "Public Enemy #1 ",
+     "rank": 1,
+     "w": 10,
+     "l": 4,
+     "pf": 2354.1,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 8,
+     "user": "VoliBEARS",
+     "team": "VoliBEARS",
+     "rank": 2,
+     "w": 10,
+     "l": 4,
+     "pf": 1990.9,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 1,
+     "user": "RiqueSantos",
+     "team": "Imperius Rex FC",
+     "rank": 3,
+     "w": 8,
+     "l": 6,
+     "pf": 1928.2,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 9,
+     "user": "timbu2001",
+     "team": "Timbatível",
+     "rank": 4,
+     "w": 7,
+     "l": 7,
+     "pf": 1951.4,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 10,
+     "user": "RobsonF90",
+     "team": "Fofura e Fé ",
+     "rank": 5,
+     "w": 7,
+     "l": 7,
+     "pf": 1949.8,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 6,
+     "user": "ACosta13",
+     "team": "سانتا کروز",
+     "rank": 6,
+     "w": 7,
+     "l": 7,
+     "pf": 1721.4,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 2,
+     "user": "LucioWagner",
+     "team": "Los Pollos Hermanos",
+     "rank": 7,
+     "w": 6,
+     "l": 8,
+     "pf": 2065,
+     "playoffs": false,
+     "releg": false
+    },
+    {
+     "rosterId": 4,
+     "user": "Diogoashura",
+     "team": "Diogoashura",
+     "rank": 8,
+     "w": 6,
+     "l": 8,
+     "pf": 1752.2,
+     "playoffs": false,
+     "releg": true
+    },
+    {
+     "rosterId": 3,
+     "user": "Caipiracicaba",
+     "team": "Caipiracicaba",
+     "rank": 9,
+     "w": 5,
+     "l": 9,
+     "pf": 1833.8,
+     "playoffs": false,
+     "releg": true
+    },
+    {
+     "rosterId": 7,
+     "user": "markinhosfc11",
+     "team": "Cruzeiro do Neymar SFC",
+     "rank": 10,
+     "w": 4,
+     "l": 10,
+     "pf": 1625.7,
+     "playoffs": false,
+     "releg": true
+    }
+   ]
+  },
+  "serie-b": {
+   "afterWeek": 14,
+   "spots": 6,
+   "relegate": 3,
+   "teams": [
+    {
+     "rosterId": 7,
+     "user": "RegisCarrara",
+     "team": "RegisCarrara",
+     "rank": 1,
+     "w": 12,
+     "l": 2,
+     "pf": 2177.7,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 9,
+     "user": "Dedi",
+     "team": "GORDINHAS AJEITADAS",
+     "rank": 2,
+     "w": 9,
+     "l": 5,
+     "pf": 2240.3,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 4,
+     "user": "Caofarejador",
+     "team": "Quack Attack",
+     "rank": 3,
+     "w": 9,
+     "l": 5,
+     "pf": 2067.6,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 8,
+     "user": "SiaraBigheads",
+     "team": "SiaraBigheads",
+     "rank": 4,
+     "w": 8,
+     "l": 6,
+     "pf": 2010.3,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 6,
+     "user": "Genys",
+     "team": "Explosion Raiders ",
+     "rank": 5,
+     "w": 8,
+     "l": 6,
+     "pf": 1970.5,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 10,
+     "user": "alb2106",
+     "team": "alb2106",
+     "rank": 6,
+     "w": 7,
+     "l": 7,
+     "pf": 2077.4,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 5,
+     "user": "BigFieldMS",
+     "team": "BigFieldMS",
+     "rank": 7,
+     "w": 7,
+     "l": 7,
+     "pf": 1960.2,
+     "playoffs": false,
+     "releg": false
+    },
+    {
+     "rosterId": 3,
+     "user": "wladspfc",
+     "team": "wladspfc",
+     "rank": 8,
+     "w": 4,
+     "l": 10,
+     "pf": 1713.2,
+     "playoffs": false,
+     "releg": true
+    },
+    {
+     "rosterId": 2,
+     "user": "Gumagol971",
+     "team": "Gumagol971",
+     "rank": 9,
+     "w": 3,
+     "l": 11,
+     "pf": 1797,
+     "playoffs": false,
+     "releg": true
+    },
+    {
+     "rosterId": 1,
+     "user": "Ceara16",
+     "team": "Ceará Dolphins ",
+     "rank": 10,
+     "w": 3,
+     "l": 11,
+     "pf": 1786.7,
+     "playoffs": false,
+     "releg": true
+    }
+   ]
+  },
+  "serie-c": {
+   "afterWeek": 14,
+   "spots": 6,
+   "relegate": 3,
+   "teams": [
+    {
+     "rosterId": 2,
+     "user": "ferpetucco",
+     "team": "San Andreas Chiefs",
+     "rank": 1,
+     "w": 11,
+     "l": 3,
+     "pf": 2305.2,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 10,
+     "user": "joaoW7",
+     "team": "joaoW7",
+     "rank": 2,
+     "w": 11,
+     "l": 3,
+     "pf": 2145.3,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 3,
+     "user": "rdomok",
+     "team": "DMK Steel Curtain",
+     "rank": 3,
+     "w": 8,
+     "l": 6,
+     "pf": 2069.9,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 4,
+     "user": "DCMShow",
+     "team": "Mangue Chiefs 🦀",
+     "rank": 4,
+     "w": 8,
+     "l": 6,
+     "pf": 1943.3,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 9,
+     "user": "ThiagoTTBNO",
+     "team": "Fogo na Bomba",
+     "rank": 5,
+     "w": 7,
+     "l": 7,
+     "pf": 2011.8,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 6,
+     "user": "6U6U",
+     "team": "086 Football",
+     "rank": 6,
+     "w": 7,
+     "l": 7,
+     "pf": 1818.9,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 8,
+     "user": "HadesX",
+     "team": "Pandemônio FC ",
+     "rank": 7,
+     "w": 6,
+     "l": 8,
+     "pf": 2053.1,
+     "playoffs": false,
+     "releg": false
+    },
+    {
+     "rosterId": 7,
+     "user": "Buzzuh",
+     "team": "WI Redentor",
+     "rank": 8,
+     "w": 6,
+     "l": 8,
+     "pf": 1949.5,
+     "playoffs": false,
+     "releg": true
+    },
+    {
+     "rosterId": 1,
+     "user": "romanerinha",
+     "team": "romanerinha",
+     "rank": 9,
+     "w": 3,
+     "l": 11,
+     "pf": 1490.8,
+     "playoffs": false,
+     "releg": true
+    },
+    {
+     "rosterId": 5,
+     "user": "Inaciombn18",
+     "team": "Kelce Gremista ",
+     "rank": 10,
+     "w": 3,
+     "l": 11,
+     "pf": 1425.8,
+     "playoffs": false,
+     "releg": true
+    }
+   ]
+  },
+  "serie-d": {
+   "afterWeek": 14,
+   "spots": 6,
+   "relegate": 0,
+   "teams": [
+    {
+     "rosterId": 1,
+     "user": "Rodolfo92",
+     "team": "New England Patriotas",
+     "rank": 1,
+     "w": 11,
+     "l": 3,
+     "pf": 2103.3,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 5,
+     "user": "VitorM05",
+     "team": "VitorM05",
+     "rank": 2,
+     "w": 10,
+     "l": 4,
+     "pf": 2099.9,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 4,
+     "user": "pedrocestaro",
+     "team": "Green N Gold",
+     "rank": 3,
+     "w": 9,
+     "l": 5,
+     "pf": 2205.6,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 8,
+     "user": "LeandroGaucho",
+     "team": "LeandroGaucho",
+     "rank": 4,
+     "w": 9,
+     "l": 5,
+     "pf": 2140.9,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 7,
+     "user": "Elieser",
+     "team": "Elieser",
+     "rank": 5,
+     "w": 6,
+     "l": 8,
+     "pf": 1914.9,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 3,
+     "user": "Claudianosilva",
+     "team": "Claudianosilva",
+     "rank": 6,
+     "w": 6,
+     "l": 8,
+     "pf": 1865.6,
+     "playoffs": true,
+     "releg": false
+    },
+    {
+     "rosterId": 9,
+     "user": "YuriSpethmann",
+     "team": "Just Maried",
+     "rank": 7,
+     "w": 5,
+     "l": 9,
+     "pf": 1890.8,
+     "playoffs": false,
+     "releg": false
+    },
+    {
+     "rosterId": 6,
+     "user": "DouglasHeinz",
+     "team": "DH8 Red&Gold",
+     "rank": 8,
+     "w": 5,
+     "l": 9,
+     "pf": 1883.8,
+     "playoffs": false,
+     "releg": false
+    },
+    {
+     "rosterId": 10,
+     "user": "polvorje",
+     "team": "polvorje",
+     "rank": 9,
+     "w": 5,
+     "l": 9,
+     "pf": 1850.4,
+     "playoffs": false,
+     "releg": false
+    },
+    {
+     "rosterId": 2,
+     "user": "RafaCorreia49",
+     "team": "Correia49 KHC",
+     "rank": 10,
+     "w": 4,
+     "l": 10,
+     "pf": 1856.9,
+     "playoffs": false,
+     "releg": false
+    }
+   ]
+  }
+ },
+ "updatedAt": "2026-12-16T06:32:28.025Z"
 }
