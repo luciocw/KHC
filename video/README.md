@@ -47,6 +47,7 @@ Cada pasta tem as cenas (`index.html`) e os dados daquela semana, guardados como
 | 08/12 | `awards13/` | KHC Awards · Semana 13: garantidos, rebaixados, tabelas de todas as ligas e os jogos da última rodada com a conta de PF (falta 1) | `BRIEFING.md` | `awards13.py` |
 | 15/12 | `awards14/` | KHC Awards · Semana 14: zoeira com os rebaixados de A, B e C (especial Vigarista), classificados de Elite, A, B, C e D e o calendário dos playoffs | `BRIEFING.md` | `awards14.py` |
 | 15/12 | `cataratas/` | Especial Cataratas do Rebaixamento: os 9 rebaixados de A, B e C despencando de barril pela cascata (clímax do Vigarista), fecho "Agora a disputa é pelo Toilet Bowl" | `BRIEFING.md` | `cataratas.py` |
+| 16/12 | `previa15/` | KHC Prévia · Semana 15: playoffs (semis da Elite, quartas de A, B, C e D), pacto do Satanás em revisão, Guilhotina com dois eliminados por vez, aviso de logo, NBA e Cocoricó | `BRIEFING.md` | `previa15.py` |
 
 Os vídeos sem `BRIEFING.md` foram combinados direto na conversa. A ideia de cada cena está no `index.html` e nas mensagens de commit (`git log -- video/<pasta>`). Daqui em diante, salve o roteiro em `video/<pasta>/BRIEFING.md` junto com o vídeo e acrescente uma linha nesta tabela.
 
