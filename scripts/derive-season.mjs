@@ -12,7 +12,8 @@
 //     temporada regular; 'playoff' = perdedores da 1ª rodada do mata-mata da
 //     queda (losers_bracket do Sleeper, como em 2025).
 //   - Guilhotina (kind: 'guillotine'): o último sobrevivente em 1º, depois
-//     quem caiu mais tarde (settings.eliminated). Sem troféu nem Pontos KHC
+//     quem caiu mais tarde (settings.eliminated). Se a final tem mais de um
+//     vivo, a maior pontuação da semana final vence (guillotineRanking). Sem troféu nem Pontos KHC
 //     (liga avulsa); sem V–D; `cut` = rodada do corte (0 = sobrevivente).
 //     Premier League e NBA não entram aqui.
 //   - Champions KHC (kind: 'cup', quando KHC_CONFIG[ano].copa não é teste):
@@ -47,8 +48,8 @@ const API = 'https://api.sleeper.app/v1/league';
 const ctx = vm.createContext({ console });
 vm.runInContext((await readFile(resolve(ROOT, 'js/config.js'), 'utf8'))
     + '\n' + (await readFile(resolve(ROOT, 'js/derivations.js'), 'utf8'))
-    + '\n;globalThis.__khc = { KHC_CONFIG, SERIES_META, TIER_ORDER, isGuillotine, isRegularSeries, VALIDATION, resolveCup, cupPhases, resolveUcl, REGULAR_SEASON_WEEKS, archivedCopaScores };', ctx);
-const { KHC_CONFIG, SERIES_META, TIER_ORDER, isGuillotine, isRegularSeries, VALIDATION, resolveCup, cupPhases, resolveUcl, REGULAR_SEASON_WEEKS, archivedCopaScores } = ctx.__khc;
+    + '\n;globalThis.__khc = { KHC_CONFIG, SERIES_META, TIER_ORDER, isGuillotine, isRegularSeries, VALIDATION, resolveCup, cupPhases, resolveUcl, REGULAR_SEASON_WEEKS, archivedCopaScores, relegatedRosters, guillotineRanking };', ctx);
+const { KHC_CONFIG, SERIES_META, TIER_ORDER, isGuillotine, isRegularSeries, VALIDATION, resolveCup, cupPhases, resolveUcl, REGULAR_SEASON_WEEKS, archivedCopaScores, relegatedRosters, guillotineRanking } = ctx.__khc;
 
 // última semana de fantasy (final dos playoffs das séries)
 const LAST_WEEK = REGULAR_SEASON_WEEKS + 3;
@@ -123,14 +124,22 @@ async function deriveLeague(league, cfg) {
     const clean = ({ eliminated, ...rest }) => rest;
 
     if (isGuillotine(league.tier)) {
-        const alive = rows.filter(r => !r.eliminated);
-        if (alive.length !== 1) throw new Error(`${league.name}: ${alive.length} times vivos (esperado 1 sobrevivente)`);
-        const ranked = rows.slice().sort((a, b) => ((b.eliminated || 99) - (a.eliminated || 99)) || (b.pts - a.pts));
+        // mais de um vivo: final entre finalistas, decidida pelos pontos da semana final
+        const finalWeek = (league.guillotine && league.guillotine.finalWeek) || LAST_WEEK;
+        const alive = rows.filter(r => !r.eliminated).length;
+        let finalPts = {};
+        if (alive > 1) {
+            const info = await fetchJson(base);
+            if ((info.settings?.last_scored_leg ?? 0) < finalWeek) throw new Error(`${league.name}: ${alive} times vivos e a semana ${finalWeek} (final) ainda não terminou`);
+            const raw = await fetchJson(`${base}/matchups/${finalWeek}`);
+            finalPts = Object.fromEntries(raw.map(m => [m.roster_id, Number(m.points) || 0]));
+        }
+        const ranked = guillotineRanking(rows, finalWeek, finalPts);
         return {
             id: meta.id, name: league.name, kind: 'guillotine',
             teams: ranked.map((r, i) => {
-                const { w, l, t, ...rest } = clean(r);
-                return { rank: i + 1, ...rest, cut: r.eliminated || 0 };
+                const { w, l, t, cut, ...rest } = clean(r);
+                return { rank: i + 1, ...rest, cut };
             })
         };
     }

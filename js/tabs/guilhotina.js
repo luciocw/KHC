@@ -2,10 +2,12 @@
 // TAB / GUILHOTINA — "KHC Guilhotina", na página Também na KHC (#/guilhotina).
 //
 //   - Regra (Sleeper, liga tipo 3): a cada rodada, quem faz menos pontos
-//     entre os vivos é cortado e o elenco vai para o waiver.
+//     entre os vivos é cortado e o elenco vai para o waiver. Em 2026, dois por
+//     rodada a partir da 14 e final na semana 17 (`guillotine` em KHC_CONFIG):
+//     a maior pontuação entre os finalistas leva o título.
 //   - Vivos: ordenados pelos pontos da rodada em andamento (ao vivo) ou, antes
 //     de a rodada começar, pelos pontos da temporada. O último fica na
-//     "zona de corte" (só depois que todos os vivos pontuaram na semana).
+//     "zona de corte", ou os dois últimos (só depois que todos os vivos pontuaram na semana).
 //   - Cortados: rodada do corte e pontos naquela rodada. O Sleeper marca a
 //     rodada em settings.eliminated (o elenco nem sempre fica vazio: pode
 //     sobrar jogador). Dados antigos em cache, sem o campo: elenco vazio e
@@ -48,7 +50,7 @@ async function loadGuillotine(league) {
         Promise.all(weeks.map(w => fetchWeekScores(id, w))),
         st.leg > chopped ? fetchWeekScores(id, st.leg, { live: true }) : Promise.resolve(null)
     ]);
-    return { chopped, leg: st.leg, done, live, fetchedAt: Date.now() };
+    return { chopped, leg: st.leg, lastScored: st.lastScored, done, live, fetchedAt: Date.now() };
 }
 
 /**
@@ -73,7 +75,7 @@ function guillotineData(league) {
  * Vivos (ordenados) e cortados (mais recente primeiro).
  * @param {Object} league
  * @param {Object} data  resultado de loadGuillotine
- * @returns {{alive: Array, cut: Array, week: number, isLive: boolean, started: boolean, danger: number, subtitle: string, champion: (Object|null)}}
+ * @returns {{alive: Array, cut: Array, week: number, isLive: boolean, started: boolean, danger: number, isFinal: boolean, subtitle: string, champion: (Object|null)}}
  */
 function guillotineModel(league, data) {
     const teams = league.teams;
@@ -96,16 +98,22 @@ function guillotineModel(league, data) {
     const alive = aliveTeams.map(t => ({ team: t, week: ptsOf(t), pf: t.fpts }))
         .sort((a, b) => (started ? (b.week - a.week) : 0) || (b.pf - a.pf));
 
-    const champion = alive.length === 1 && cut.length ? alive[0] : null;
+    // final: ninguém é cortado, a maior pontuação da semana leva o título
+    const cfg = (KHC_CONFIG[appState.season] || { leagues: [] }).leagues.find(l => l.id === league.info.id);
+    const rule = cfg && cfg.guillotine;
+    const cuts = guillotineCuts(rule, week);
+    const isFinal = !!rule && week >= rule.finalWeek;
+    const finalOver = isFinal && started && data.lastScored >= week;
+    const champion = cut.length && (alive.length === 1 || finalOver) ? alive[0] : null;
     // Zona de corte só quando todos os vivos já pontuaram na semana: no começo
     // da rodada, quem ainda não jogou aparece com 0 e não está "na zona".
     const allScored = alive.every(r => r.week > 0);
-    const danger = started && allScored && alive.length > 1 ? 1 : 0;
+    const danger = started && allScored && alive.length > cuts ? cuts : 0;
     const status = champion ? 'campeão definido'
-        : isLive ? `Semana ${week} · ${started ? 'ao vivo' : 'a jogar'}`
+        : isLive ? `${isFinal ? 'Final · ' : ''}Semana ${week} · ${!started ? 'a jogar' : data.lastScored >= week ? 'encerrada, aguardando o corte' : 'ao vivo'}`
         : `${data.chopped} ${data.chopped === 1 ? 'corte' : 'cortes'}`;
     return {
-        alive, cut, week, isLive, started, danger, champion,
+        alive, cut, week, isLive, started, danger, champion, isFinal,
         subtitle: `${alive.length} vivos de ${teams.length} · ${status}`
     };
 }
@@ -171,8 +179,9 @@ function renderGuillotine(league) {
 
     const weekHead = `Sem ${m.week}`;   // "ao vivo" já está no subtítulo
     const legend = [
-        m.champion ? '<span><i class="legend__medal"></i>Último sobrevivente</span>' : '<span><i style="background:var(--zone-playoff)"></i>Vivos</span>',
-        m.danger ? '<span><i style="background:var(--zone-releg)"></i>Zona de corte · menor pontuação da semana</span>' : '',
+        m.champion ? `<span><i class="legend__medal"></i>${m.isFinal ? `Campeão: ${escapeHtml(m.champion.team.teamName)}` : 'Último sobrevivente'}</span>` : '<span><i style="background:var(--zone-playoff)"></i>Vivos</span>',
+        m.danger ? `<span><i style="background:var(--zone-releg)"></i>Zona de corte · ${m.danger > 1 ? 'as duas menores pontuações' : 'menor pontuação'} da semana</span>` : '',
+        m.isFinal && !m.champion ? '<span>Final: a maior pontuação da semana leva o título</span>' : '',
         '<span>Cortado: o elenco vai para o waiver</span>'
     ].join('');
 

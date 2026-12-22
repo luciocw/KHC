@@ -16,7 +16,7 @@
 //     (winners_bracket), com placares das semanas de playoff. Temporada
 //     fechada: os mesmos dados, gravados no data/<ano>.json.
 //
-// Lê: appState.lastUpdated · Depende de: config, api, ui/helpers,
+// Lê: appState.lastUpdated · Depende de: config, api, derivations, ui/helpers,
 //     tabs/rodada (lastWeekOf, playoffLabel)
 // =============================================================================
 
@@ -102,7 +102,8 @@ async function loadBracket(league) {
         const got = await Promise.all(weeks.map(w => fetchWeekScores(id, w, { live: w > settings.lastScored })));
         weeks.forEach((w, i) => { scores[w] = got[i]; });
     }
-    return { settings, official, games, scores, fetchedAt: Date.now() };
+    // semana encerrada e o Sleeper ainda sem `w`/`l`: o placar final decide
+    return { settings, official, games: fillBracketWinners(games, scores, settings), scores, fetchedAt: Date.now() };
 }
 
 /**
@@ -229,7 +230,7 @@ function bracketModel(league, data) {
     const after = settings.lastScored ? `após a rodada ${settings.lastScored}` : 'antes da 1ª rodada';
     const note = !data.official
         ? `Pela tabela de hoje (${after}). % = chance de ir aos playoffs. O chaveamento oficial sai do Sleeper depois da semana ${settings.playoffStart - 1}.`
-        : 'Chaveamento do Sleeper.';
+        : 'Chaveamento do Sleeper. Encerrada a semana, o placar final define quem avança.';
     return { rounds, official: data.official, podium: podium.filter(x => x.team), subtitle, note };
 }
 

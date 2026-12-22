@@ -35,7 +35,9 @@ const KHC_CONFIG = {
             { id: '1370034537232355328', name: 'KHC Serie B', tier: 'serie-b' },
             { id: '1370036025006505984', name: 'KHC Serie C', tier: 'serie-c' },
             { id: '1370091129751474176', name: 'KHC Serie D', tier: 'serie-d' },
-            { id: '1383129184330579968', name: 'KHC Guilhotina', tier: 'guilhotina' },
+            // cortes: 1 por rodada; 2 a partir de `doubleFrom`. Em `finalWeek` ninguém
+            // é cortado: a maior pontuação entre os finalistas leva o título.
+            { id: '1383129184330579968', name: 'KHC Guilhotina', tier: 'guilhotina', guillotine: { doubleFrom: 14, finalWeek: 17 } },
         ],
         // Champions KHC (a Copa da KHC, no site, não no Sleeper): em 2026 é
         // simulação do formato Champions (proposta 2027) com os jogos reais;
@@ -200,7 +202,8 @@ const appState = {
     season: Object.keys(KHC_CONFIG).sort().pop(),   // temporada mais recente configurada
     series: 'serie-a',        // tier selecionado nas abas Ligas e Rodada
     matchWeek: null,          // semana na aba Rodada (null = atual da liga)
-    hubSlide: 0,              // destaque aberto na página Início (protótipo)
+    hubSlide: 0,              // destaque aberto na página Início
+    hubPaused: false,         // a pessoa escolheu um destaque: não passa mais sozinho
     copaPhase: null,
     copaLeagueView: 'tabela', // Copa estilo Champions: 'tabela' | 'jogos' da fase de liga
     copaWeek: null,           // rodada aberta em "jogos" (null = a da semana atual)

@@ -749,21 +749,71 @@ function legendsAggregator(seasons, currentNames = {}) {
 
 // --- CAREER (per-player history para o Drawer) ---
 
+// --- PLAYOFFS E GUILHOTINA ---
+
 /**
- * Constrói o histórico completo de um jogador. Alimenta o Player Drawer.
- *
- * Cruza todas as temporadas (ativas e finalizadas) procurando o username
- * em qualquer série. Um mesmo jogador pode aparecer duas vezes numa
- * temporada (sua série regular + Elite); ambas as linhas entram no history.
- *
- * Casa as linhas pelo id permanente do Sleeper (`ids`), para o histórico
- * não se perder se o jogador trocar de nome; o nome é a reserva.
- *
- * @param {string} username
- * @param {Season[]} seasons
- * @param {string[]} [ids]  ids do Sleeper desse jogador
- * @returns {Career}
+ * Vencedores que o Sleeper ainda não marcou. Ele fecha o placar da semana
+ * antes de preencher `w` / `l` no winners_bracket; nesse intervalo, o placar
+ * final decide o jogo e leva os times para a rodada seguinte. O que o Sleeper
+ * já marcou nunca muda, e empate fica sem vencedor (o Sleeper decide).
+ * @param {Array<Object>} games  jogos no formato do winners_bracket
+ * @param {Object<number, Object<number, number>>} scores  semana → rosterId → pontos
+ * @param {{playoffStart: number, lastScored: number}} settings
+ * @returns {Array<Object>} cópias dos jogos
  */
+function fillBracketWinners(games, scores, settings) {
+    const out = games.map(g => ({ ...g }));
+    const byM = Object.fromEntries(out.map(g => [g.m, g]));
+    const from = f => (f && byM[f.w || f.l] ? (f.w ? byM[f.w].w : byM[f.l].l) : null) || null;
+    out.slice().sort((a, b) => a.r - b.r).forEach(g => {
+        if (!g.t1) g.t1 = from(g.t1_from);
+        if (!g.t2) g.t2 = from(g.t2_from);
+        const week = settings.playoffStart + g.r - 1;
+        const pts = week <= settings.lastScored ? scores[week] : null;
+        if (g.w || g.l || !g.t1 || !g.t2 || !pts) return;
+        const a = pts[g.t1], b = pts[g.t2];
+        if (a === undefined || b === undefined || a === b) return;
+        [g.w, g.l] = a > b ? [g.t1, g.t2] : [g.t2, g.t1];
+    });
+    return out;
+}
+
+/**
+ * Quantos times a Guilhotina corta numa semana (`guillotine` da liga em
+ * KHC_CONFIG): 1; 2 a partir de `doubleFrom`; nenhum na final.
+ * @param {{doubleFrom?: number, finalWeek?: number}} [rule]
+ * @param {number} week
+ * @returns {number}
+ */
+function guillotineCuts(rule, week) {
+    if (rule && rule.finalWeek && week >= rule.finalWeek) return 0;
+    return rule && rule.doubleFrom && week >= rule.doubleFrom ? 2 : 1;
+}
+
+/**
+ * Classificação final da Guilhotina: o campeão e, depois, quem caiu mais
+ * tarde. Com mais de um vivo no fim (final entre finalistas), a pontuação da
+ * semana final decide; os outros finalistas ficam com o corte nessa semana.
+ * @param {Array<{rosterId: number, pts: number, eliminated: number}>} rows
+ * @param {number} finalWeek
+ * @param {Object<number, number>} [finalPts]  rosterId → pontos na final
+ * @returns {Array<Object>} linhas em ordem, com `cut` (0 = campeão)
+ */
+function guillotineRanking(rows, finalWeek, finalPts = {}) {
+    const alive = rows.filter(r => !r.eliminated);
+    const fin = r => Number(finalPts[r.rosterId]) || 0;
+    if (!alive.length) throw new Error('nenhum time vivo');
+    if (alive.length > 1) {
+        const top = alive.slice().sort((a, b) => fin(b) - fin(a));
+        if (!fin(top[0]) || fin(top[0]) === fin(top[1])) throw new Error(`${alive.length} times vivos e a final sem vencedor`);
+        const rest = new Set(top.slice(1).map(r => r.rosterId));
+        rows = rows.map(r => (rest.has(r.rosterId) ? { ...r, eliminated: finalWeek } : r));
+    }
+    return rows.map(r => ({ ...r, cut: r.eliminated || 0 }))
+        .sort((a, b) => ((b.cut || 99) - (a.cut || 99))
+            || (a.cut === finalWeek ? fin(b) - fin(a) : 0) || (b.pts - a.pts));
+}
+
 /**
  * Quem caiu numa série regular fechada, pela regra do ano (rules.relegation):
  *   - 'playoff': mata-mata da queda (losers_bracket do Sleeper, "toilet bowl"):
@@ -790,6 +840,8 @@ function relegatedRosters(rules, teams, losersBracket) {
  * Acessos e rebaixamentos de fato, pela série em que o jogador estava no ano
  * seguinte (não pela tabela: em 2025 a queda não foi só pela classificação).
  * Compara só as divisões (A–F); Elite, Guilhotina e Copa ficam de fora.
+ * Sem divisão no ano seguinte (temporada nova ainda não configurada, ou saiu
+ * da liga), vale o que o fechamento gravou (`relegated` na própria linha).
  * Devolve cópias das linhas com `relegated` / `promoted` na temporada em que
  * caiu / subiu.
  * @param {Array<{season:number, serie:string}>} history
@@ -801,15 +853,35 @@ function seriesMovements(history) {
     history.forEach(h => { if (divIdx(h.serie) >= 0 && !h.guillotine) bySeason[h.season] = divIdx(h.serie); });
     let relegations = 0, promotions = 0;
     const out = history.map(h => {
-        if (divIdx(h.serie) < 0 || h.guillotine || !(h.season + 1 in bySeason)) return h;
+        if (divIdx(h.serie) < 0 || h.guillotine) return h;
+        if (!(h.season + 1 in bySeason)) {
+            if (h.relegated) relegations++;
+            return h;
+        }
         const next = bySeason[h.season + 1], cur = divIdx(h.serie);
         if (next > cur) { relegations++; return { ...h, relegated: true }; }
-        if (next < cur) { promotions++; return { ...h, promoted: true }; }
-        return h;
+        const { relegated, ...row } = h;   // não caiu de fato (ex.: abriu vaga)
+        if (next < cur) { promotions++; return { ...row, promoted: true }; }
+        return row;
     });
     return { history: out, relegations, promotions };
 }
 
+/**
+ * Constrói o histórico completo de um jogador. Alimenta o Player Drawer.
+ *
+ * Cruza todas as temporadas (ativas e finalizadas) procurando o username
+ * em qualquer série. Um mesmo jogador pode aparecer duas vezes numa
+ * temporada (sua série regular + Elite); ambas as linhas entram no history.
+ *
+ * Casa as linhas pelo id permanente do Sleeper (`ids`), para o histórico
+ * não se perder se o jogador trocar de nome; o nome é a reserva.
+ *
+ * @param {string} username
+ * @param {Season[]} seasons
+ * @param {string[]} [ids]  ids do Sleeper desse jogador
+ * @returns {Career}
+ */
 function careerForUser(username, seasons, ids = []) {
     const isHim = t => (t.userId && ids.includes(String(t.userId))) || t.user === username;
     const trophies = { gold: 0, silver: 0, bronze: 0, fourth: 0 };
@@ -840,6 +912,7 @@ function careerForUser(username, seasons, ids = []) {
                 pts: row.pts
             };
             if (row.trophy) entry.trophy = row.trophy;
+            if (row.relegated) entry.relegated = true;   // pela regra do ano, gravado no fechamento
             if (season.status === 'active') entry.active = true;
             // Guilhotina fechada: sem V–D, fica fora dos totais de carreira
             if (s.kind === 'guillotine') {
@@ -847,6 +920,8 @@ function careerForUser(username, seasons, ids = []) {
                 entry.alive = !row.cut;
                 entry.cut = row.cut || 0;
             }
+            // Copa / Champions: só o pódio fica gravado, sem V–D nem pontos
+            if (s.kind === 'cup') entry.cup = true;
             history.push(entry);
 
             if (row.trophy) {

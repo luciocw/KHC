@@ -4,8 +4,9 @@
 //   - Desktop: lateral direita 420px. Celular: bottom sheet a partir de 8vh.
 //   - Fecha com o botão, Esc ou clique no fundo; foco volta para quem abriu.
 //   - Trava de scroll compartilhada (lockBodyScroll) + focus trap.
-//   - URL: #/jogador/<usuario> (compartilhável). Ao fechar, volta à URL
-//     anterior via history.replaceState.
+//   - URL: #/jogador/<usuario> (compartilhável; sem diferenciar maiúsculas).
+//     Abrir cria uma entrada no histórico: o Voltar do celular fecha o perfil
+//     e fica na mesma tela. Usuário desconhecido: "Jogador não encontrado".
 //
 // Conteúdo: avatar + nome + séries atuais · Conquistas (4 tiles; zeradas
 // apagadas) · Carreira (totais sobre o histórico exibido, 1 casa decimal) ·
@@ -25,6 +26,8 @@
     let _hashBeforeOpen = null;
     let _isOpen = false;
     let _currentUser = null;
+    let _pushed = false;       // abrir criou uma entrada no histórico
+    let _ignoreHash = null;    // hashchange do próprio fechamento (nada a redesenhar)
 
     const getDrawer = () => document.getElementById('player-drawer');
     const getScrim = () => document.getElementById('scrim');
@@ -93,7 +96,8 @@
     function statsFromHistory(history) {
         let wins = 0, losses = 0, pts = 0;
         // Guilhotina fica fora dos totais (sem V–D, pontos de outra natureza)
-        history = history.filter(h => !h.guillotine);
+        // e a Champions também (só o pódio, sem V–D)
+        history = history.filter(h => !h.guillotine && !h.cup);
         history.forEach(h => {
             wins += Number(h.w) || 0;
             losses += Number(h.l) || 0;
@@ -119,6 +123,36 @@
         return undefined;
     }
 
+    /** Texto da linha do histórico: "Time · 9–5 · 1800 pts" (tela e PNG). */
+    function historyRowText(h) {
+        if (h.cup) return h.team;
+        return `${h.team} · ${h.guillotine ? '' : `${h.w}–${h.l} · `}${fmtPts(h.pts)} pts`;
+    }
+
+    /**
+     * Nome certo de um jogador vindo da URL (sem diferenciar maiúsculas e
+     * acentos), ou null se ninguém tem esse nome.
+     * @param {string} username
+     * @returns {string|null}
+     */
+    function resolvePlayer(username) {
+        const players = playerIndex();
+        if (playerIdsFor(username).length || players.some(p => p.user === username)) return username;
+        const hit = players.find(p => foldText(p.user) === foldText(username));
+        return hit ? hit.user : null;
+    }
+
+    /** Conteúdo do perfil quando o usuário da URL não existe. */
+    function unknownPlayerHTML(username) {
+        return `<header class="drawer__hd">
+                <div class="grow"><h2 class="display drawer__title drawer__title--wrap" id="drawer-title">Jogador não encontrado</h2></div>
+                <button type="button" class="icon-btn drawer__close" data-close-drawer aria-label="Fechar">${IconRegistry.close({ size: 20 })}</button>
+            </header>
+            <div class="drawer__body">
+                <p>Ninguém na KHC com o usuário <b dir="auto">${escapeHtml(sanitizeString(username, 64, ''))}</b>. Confira o nome no Sleeper ou use a busca em <a href="#/ligas" data-close-drawer>Ligas</a>.</p>
+            </div>`;
+    }
+
     /**
      * Linha do histórico.
      * @returns {string}
@@ -135,7 +169,7 @@
             ${crestHTML(tier, 34)}
             <span class="grow">
                 <b>${h.season} · ${escapeHtml(seriesNameById(h.serie))}</b>
-                <span class="team__name history-row__team" dir="auto">${escapeHtml(h.team)} · ${h.guillotine ? '' : `${h.w}–${h.l} · `}${fmtPts(h.pts)} pts</span>
+                <span class="team__name history-row__team" dir="auto">${escapeHtml(historyRowText(h))}</span>
             </span>
             ${badge}
         </div>`;
@@ -172,6 +206,7 @@
      * @returns {string}
      */
     function renderDrawerContent(username) {
+        if (!resolvePlayer(username)) return unknownPlayerHTML(username);
         const p = profileModel(username);
         const { stats, winRate, history, current } = p;
         const career = { trophies: p.trophies };
@@ -262,10 +297,14 @@
     function openPlayerDrawer(username, opts = {}) {
         const drawer = getDrawer();
         if (!drawer || !username) return;
+        username = resolvePlayer(username) || username;
 
-        if (!_isOpen) {
+        const wasOpen = _isOpen;
+        if (!wasOpen) {
             _lastFocusedTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
             _hashBeforeOpen = opts.fromHash ? null : location.hash;
+            // pela URL (Avançar do navegador): a entrada pode já ser nossa
+            _pushed = !opts.fromHash || !!(history.state && history.state.khcDrawer);
             lockBodyScroll();
             document.addEventListener('keydown', handleKeydown);
         }
@@ -279,7 +318,10 @@
         _isOpen = true;
 
         const target = '#/jogador/' + encodeURIComponent(username);
-        if (location.hash !== target) history.replaceState(null, '', target);
+        if (location.hash !== target) {
+            if (wasOpen || opts.fromHash) history.replaceState(history.state, '', target);
+            else history.pushState({ khcDrawer: true }, '', target);
+        } else if (!wasOpen && !opts.fromHash) _pushed = false;
 
         requestAnimationFrame(() => {
             const btn = drawer.querySelector('.drawer__close');
@@ -287,9 +329,15 @@
         });
     }
 
-    /** Fecha o perfil, restaura foco e URL. */
-    function closePlayerDrawer() {
-        if (!_isOpen) return;
+    /**
+     * Fecha o perfil, restaura foco e URL.
+     * @param {{keepUrl?: boolean}} [opts] keepUrl: a URL já mudou (Voltar) ou
+     *   vai mudar (link do perfil)
+     * @returns {boolean} true se a URL já é a de antes de abrir (tela intacta)
+     */
+    function closePlayerDrawer(opts = {}) {
+        if (!_isOpen) return false;
+        const user = _currentUser;
         getDrawer().hidden = true;
         getScrim().hidden = true;
         _isOpen = false;
@@ -297,14 +345,31 @@
         unlockBodyScroll();
         document.removeEventListener('keydown', handleKeydown);
 
-        const back = _hashBeforeOpen || hashFor(appState.tab, appState.season, appState.series);
-        history.replaceState(null, '', back);
-        _hashBeforeOpen = null;
-
-        if (_lastFocusedTrigger && document.contains(_lastFocusedTrigger)) {
-            _lastFocusedTrigger.focus();
+        const before = _hashBeforeOpen;
+        const untouched = before !== null && location.hash === before;
+        if (!opts.keepUrl) {
+            if (_pushed) {
+                _ignoreHash = before;
+                history.back();
+            } else history.replaceState(null, '', before || hashFor(appState.tab, appState.season, appState.series, appState.matchWeek));
         }
+        _hashBeforeOpen = null;
+        _pushed = false;
+
+        // a tela pode ter sido redesenhada com o perfil aberto: acha o mesmo botão
+        const trigger = _lastFocusedTrigger && document.contains(_lastFocusedTrigger) && _lastFocusedTrigger !== document.body
+            ? _lastFocusedTrigger
+            : user && document.querySelector(`#view [data-user="${CSS.escape(user)}"]`);
+        if (trigger) trigger.focus({ preventScroll: true });
         _lastFocusedTrigger = null;
+        return untouched;
+    }
+
+    /** O hashchange atual é só o do fechamento do perfil? (consome o aviso) */
+    function isDrawerCloseHash() {
+        const same = _ignoreHash !== null && location.hash === _ignoreHash;
+        _ignoreHash = null;
+        return same;
     }
 
     /** @returns {boolean} */
@@ -322,11 +387,20 @@
             const user = rememberBtn.getAttribute('data-remember-user');
             rememberUser(rememberedUser() === user ? null : user);
             refreshPlayerDrawer();
-            if (appState.tab === 'ligas') renderView();   // atalho "Minha situação"
+            if (['hub', 'ligas', 'rodada'].includes(appState.tab)) renderView();   // "Minha situação" e "Minha KHC"
             return;
         }
-        if (target.closest('[data-close-drawer]')) {
-            closePlayerDrawer();
+        const closer = target.closest('[data-close-drawer]');
+        if (closer) {
+            const href = closer.getAttribute('href');
+            const newTab = e.ctrlKey || e.metaKey || e.shiftKey;
+            if (href && newTab) return;
+            if (href) {
+                // link do perfil: ocupa a entrada do perfil no histórico
+                e.preventDefault();
+                closePlayerDrawer({ keepUrl: true });
+                location.replace(href);
+            } else closePlayerDrawer();
             return;
         }
         const trigger = target.closest('[data-user]');
@@ -341,15 +415,21 @@
         if (!_isOpen || !_currentUser) return;
         const content = document.getElementById('drawer-content');
         const scroll = content.scrollTop;
+        const active = document.activeElement;
+        const focus = content.contains(active) ? refindSelector(active) : null;
         content.innerHTML = renderDrawerContent(_currentUser);
         renderIcons(content);
         content.scrollTop = scroll;
+        const el = (focus && content.querySelector(focus)) || content.querySelector('.drawer__close');
+        el.focus({ preventScroll: true });
     }
 
     window.openPlayerDrawer = openPlayerDrawer;
     window.refreshPlayerDrawer = refreshPlayerDrawer;
     window.closePlayerDrawer = closePlayerDrawer;
     window.isPlayerDrawerOpen = isPlayerDrawerOpen;
+    window.isDrawerCloseHash = isDrawerCloseHash;
+    window.historyRowText = historyRowText;
     window.profileModel = profileModel;
     /** @returns {string|null} usuário do perfil aberto */
     window.currentDrawerUser = () => (_isOpen ? _currentUser : null);

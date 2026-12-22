@@ -42,7 +42,7 @@ Quando a final e a disputa do 3º lugar terminam (semana 17), o site já mostra 
    ```
    O script lê as ligas de `js/config.js` e o chaveamento do Sleeper:
    - 1º–4º pelos playoffs (troféus), 5º e 6º pela disputa do 5º lugar, o resto pela temporada regular;
-   - a Guilhotina sai pela ordem de corte, sem troféu nem Pontos KHC (Premier League e NBA não entram);
+   - a Guilhotina sai pela ordem de corte (com mais de um vivo no fim, os pontos da semana final decidem), sem troféu nem Pontos KHC (Premier League e NBA não entram);
    - a Copa entra quando `copa.test` é `false`;
    - grava os confrontos de todas as semanas de cada liga (`rounds`).
 
@@ -56,14 +56,14 @@ Para acrescentar só os confrontos a um arquivo que já existe, sem mexer no res
 1. Configure o ano em `js/config.js`:
    ```js
    '2027': {
-     rules: { promote: 3, relegate: 3, playoffTeams: 6, elitePlayoffTeams: 8 },
+     rules: { promote: 3, relegate: 3, playoffTeams: 6, elitePlayoffTeams: 4, relegation: 'table' },
      leagues: [
        { id: '...', name: 'KHC Elite',      tier: 'elite' },
        { id: '...', name: 'KHC Serie A',    tier: 'serie-a' },
        { id: '...', name: 'KHC Serie B',    tier: 'serie-b' },
        { id: '...', name: 'KHC Serie C',    tier: 'serie-c' },
        { id: '...', name: 'KHC Serie D',    tier: 'serie-d' },
-       { id: '...', name: 'KHC Guilhotina', tier: 'guilhotina' },
+       { id: '...', name: 'KHC Guilhotina', tier: 'guilhotina', guillotine: { doubleFrom: 14, finalWeek: 17 } },
      ],
    }
    ```

@@ -24,9 +24,10 @@ js/
   types.js                  typedefs em JSDoc
   ui/
     helpers.js              avatar, botão de time, escudo, medalha, pílula, scroll lock
+    situacao.js             busca "Como estou na KHC?" e situação do jogador na temporada
     drawer.js               perfil do jogador (focus trap, Esc, URL #/jogador/…)
     export.js               imagens PNG (canvas) de cada tela, baixar e compartilhar
-  tabs/                     uma tela por arquivo: ligas, chances, chaveamento, copa, copa-ucl,
+  tabs/                     uma tela por arquivo: inicio, ligas, chances, chaveamento, copa, copa-ucl,
                             guilhotina, tambem, rodada, top-scorers, power-ranking, lendas,
                             temporadas, regras
   app.js                    roteamento por hash, loadData, render

@@ -28,7 +28,7 @@ const RULES = [
             '3 equipes sobem e 3 descem entre séries vizinhas: A ⇄ B, B ⇄ C, C ⇄ D.',
             '<b>Rebaixamento:</b> classificação final da temporada regular (playoffs não contam).',
             '<b>Promoção:</b> campeão, vice e 3º colocado dos playoffs (não da temporada regular).',
-            '<b>Em 2025</b> a regra era outra (só Séries A e B, 2 sobem e 2 descem): os 4 de fora dos playoffs da Série A jogaram um mata-mata da queda na semana 15 (7º × 10º e 8º × 9º), e os dois que perderam caíram.',
+            'Em 2025 a regra era outra: veja "Regras de 2025", no fim desta página.',
         ]
     },
     {
@@ -36,6 +36,7 @@ const RULES = [
         title: 'Playoffs',
         items: [
             '6 classificados em cada série, semanas 15 a 17.',
+            'O chaveamento é o do Sleeper. Encerrada a semana, o placar final define quem avança.',
             'Pódio final recebe medalha: ouro, prata e bronze. O 4º lugar não tem medalha, mas soma Pontos KHC.',
         ]
     },
@@ -83,7 +84,7 @@ const RULES = [
         icon: 'trophy',
         title: 'Também na KHC',
         items: [
-            '<a href="#/guilhotina">KHC Guilhotina</a>: liga avulsa (entra quem quer). A cada rodada, quem faz menos pontos entre os vivos é cortado. Não soma Pontos KHC.',
+            '<a href="#/guilhotina">KHC Guilhotina</a>: liga avulsa (entra quem quer). A cada rodada, quem faz menos pontos entre os vivos é cortado; em 2026, a partir da rodada 14 caem os dois piores. Na final (semana 17), a maior pontuação entre os finalistas leva o título. Não soma Pontos KHC.',
             '<a href="#/premier">Cocoricó Premier League</a>: fantasy de futebol no Sleeper, com a turma da KHC. Para a conversa não parar na entressafra da NFL.',
             '<a href="#/nba">National Burgundy Association</a>: fantasy de basquete no Sleeper, liga nova na temporada 2026/27 da NBA.',
         ]
@@ -93,11 +94,10 @@ const RULES = [
         title: 'Regras de 2025',
         lead: 'Temporada inaugural, com regras diferentes:',
         items: [
-            '2 últimos da Série A descem para Série B',
-            '2 primeiros da Série B sobem para Série A',
-            '2 últimos da Série B descem para Série C',
-            '2 primeiros da Série C sobem para Série B',
-            'KHC Elite: top 4 da Série A + top 4 da Série B da temporada anterior se qualificam',
+            'Só duas divisões: Séries A e B.',
+            '<b>Queda:</b> os 4 de fora dos playoffs da Série A jogaram um mata-mata na semana 15 (7º × 10º e 8º × 9º); os 2 que perderam caíram para a Série B.',
+            '<b>Acesso:</b> campeão e vice da Série B subiram para a Série A.',
+            '<b>KHC Elite de 2026:</b> os 4 primeiros da Série A e os 4 primeiros da Série B de 2025.',
         ]
     },
 ];

@@ -50,17 +50,17 @@ function weekStatus(settings, week) {
     return 'upcoming';
 }
 
+/** Registro da liga na temporada fechada aberta (ou null). */
+function archivedLeagueOf(league) {
+    return isSeasonFinalized() ? archivedLeague(getFinalizedSeason(appState.season), league.info.tier) : null;
+}
+
 /**
  * Seleção atual da aba Rodada para uma liga. Dispara o carregamento do que
  * faltar; quando chega, re-renderiza se ainda for a mesma seleção.
  * @param {Object} league
  * @returns {{status: ('loading'|'ready'|'error'), week?: number, settings?: Object, data?: Object}}
  */
-/** Registro da liga na temporada fechada aberta (ou null). */
-function archivedLeagueOf(league) {
-    return isSeasonFinalized() ? archivedLeague(getFinalizedSeason(appState.season), league.info.tier) : null;
-}
-
 function currentRound(league) {
     const id = league.info.id;
     const archive = archivedLeagueOf(league);
