@@ -13,14 +13,14 @@ Tudo é sintetizado com numpy; o `ffmpeg` cuida da normalização e de juntar a 
 
 ## Como fazer a trilha de um vídeo novo
 
-1. Copie `semana5.py` para `<video>.py`.
+1. Os arranjos ficam por temporada (`<ano>/<video>.py`); o motor `chiptune.py` é de todos. Copie `2026/semana5.py` para `<ano>/<video>.py`.
 2. Ajuste `Track(dur=..., bpm=..., grid=...)`. `grid` é o instante em que a melodia entra. As fases devem começar em tempos que caiam na grade de colcheias (a 150 BPM, a colcheia dura 0,2 s).
 3. Para cada cena, use `t.play(início, fim, "<fase>")` e chame os efeitos nos tempos do briefing. Nos selos, use `t.duck(início, fim)`.
 4. Gere:
 
 ```bash
-python3 scripts/trilha/<video>.py saida --video video_720p.mp4          # contínua (padrão)
-python3 scripts/trilha/<video>.py saida --video video_720p.mp4 --com-paradas
+python3 scripts/trilha/<ano>/<video>.py saida --video video_720p.mp4          # contínua (padrão)
+python3 scripts/trilha/<ano>/<video>.py saida --video video_720p.mp4 --com-paradas
 ```
 
 A saída é `saida.wav` (duração exata), `saida.mp3` e `saida.mp4`. O MP4 sai com o áudio a partir de 0,0 s e o vídeo copiado sem recomprimir.

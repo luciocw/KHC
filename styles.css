@@ -794,7 +794,6 @@ abbr[title] { text-decoration: none; cursor: help; }
 .ucl-table td.ucl-pts { font-weight: 900; font-size: var(--fs-16); color: var(--text); }
 .copa-weeks { padding: 0 var(--s-16) var(--s-12); }
 @media (max-width: 480px) { .ucl-legs { display: none; } }
-.copa-notice .crest { height: 20px; width: auto; flex-shrink: 0; }
 .copa-champ { display: flex; align-items: center; gap: var(--s-12); margin: 0 var(--s-16) var(--s-12); padding: var(--s-12) var(--s-16); border: 1px solid var(--accent); border-radius: var(--r-md); background: var(--surface-2); }
 .copa-champ b { display: block; font-size: var(--fs-16); }
 .copa-champ small { color: var(--text-3); font-size: var(--fs-12); }

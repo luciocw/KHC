@@ -7,7 +7,7 @@ Gera <saida>/tambem.json e os logos em <saida>/assets/avatars/:
   - premier: Cocoricó Premier League (tabela com V–E–D e pontos; a Sleeper
     não entrega os placares por rodada desta liga).
 
-Uso: python3 video/fetch_tambem.py video/previa7
+Uso: python3 video/fetch_tambem.py video/2026/previa7
 """
 import json
 import os

@@ -8,7 +8,7 @@ description: Cria a trilha sonora 8-bit (estilo game arcade/NES) de um vídeo cu
 Use o template em `scripts/trilha/` (leia `scripts/trilha/README.md`). Não escreva um motor novo.
 
 1. Inspecione o vídeo com `ffprobe` (duração, resolução) e confira alguns quadros nos tempos do briefing.
-2. Crie `scripts/trilha/<nome-do-video>.py` a partir de `semana5.py`. Mapeie cada cena para uma fase de `PHASES` e cada marcação para um efeito de `Track`.
+2. Crie `scripts/trilha/<ano>/<nome-do-video>.py` a partir de `scripts/trilha/2026/semana5.py`. Mapeie cada cena para uma fase de `PHASES` e cada marcação para um efeito de `Track`.
 3. Siga os padrões já aprovados pelo usuário, mesmo que o briefing peça outra coisa:
    - música contínua, com `t.duck()` nos selos em vez de corte seco;
    - sem pratos;

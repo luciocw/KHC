@@ -6,6 +6,8 @@ Os vídeos são páginas HTML animadas, gravadas quadro a quadro pelo Chromium e
 - `fetch_rodada.py`: baixa da Sleeper os confrontos da semana de todas as ligas (`data.json`) e os avatares.
 - `fetch_guilhotina.py`: baixa a KHC Guilhotina (`guilhotina.json`): vivos, cortados por rodada, quem escapou por pouco e os donos da KHC que não estão na liga.
 - `fetch_tambem.py`: baixa a KHC NBA (Burgundy) e a Cocoricó Premier League (`tambem.json`).
+- `decididos.py`, `cenarios.py`, `ultima.py`: contas da reta final (quem já está classificado ou rebaixado, o que cada time precisa, o que muda ao vencer ou perder na última rodada). Gravam o `.json` na pasta do vídeo.
+- `<ano>/<pasta>/`: um vídeo por pasta, separado por temporada (`2026/awards15/`), porque os nomes se repetem todo ano.
 - `render.cjs`: grava o vídeo (`--stills` gera PNGs para conferir quadros soltos).
 - `fonts/`: fontes embutidas nos vídeos (Archivo, Press Start 2P, Space Mono, Vazirmatn).
 
@@ -20,7 +22,7 @@ Os MP4 finais não ficam guardados (decisão do dono). O que fica é o que permi
 
 ## Vídeos da temporada 2026
 
-Cada pasta tem as cenas (`index.html`) e os dados daquela semana, guardados como estavam (`data.json` das ligas, `guilhotina.json`, `tambem.json` com NBA e Cocoricó). Alguns têm também o roteiro combinado com o dono (`BRIEFING.md`) e o script que fez as contas da semana (`.py`). A trilha de cada vídeo fica em `scripts/trilha/<pasta>.py`. Os MP4 finais não ficam guardados. Para ter o arquivo de novo, grave a pasta (comandos abaixo). O vídeo sai igual porque os dados ficaram salvos; só os logos dos times são baixados de novo.
+As pastas abaixo ficam em `video/2026/`. Cada uma tem as cenas (`index.html`) e os dados daquela semana, guardados como estavam (`data.json` das ligas, `guilhotina.json`, `tambem.json` com NBA e Cocoricó). Alguns têm também o roteiro combinado com o dono (`BRIEFING.md`) e o script que fez as contas da semana (`.py`). A trilha de cada vídeo fica em `scripts/trilha/2026/<pasta>.py`. Os MP4 finais não ficam guardados. Para ter o arquivo de novo, grave a pasta (comandos abaixo). O vídeo sai igual porque os dados ficaram salvos; só os logos dos times são baixados de novo.
 
 | Data | Pasta | Vídeo | Roteiro | Trilha |
 |---|---|---|---|---|
@@ -50,24 +52,24 @@ Cada pasta tem as cenas (`index.html`) e os dados daquela semana, guardados como
 | 16/12 | `previa15/` | KHC Prévia · Semana 15: playoffs (semis da Elite, quartas de A, B, C e D), pacto do Satanás em revisão, Guilhotina com dois eliminados por vez, aviso de logo, NBA e Cocoricó | `BRIEFING.md` | `previa15.py` |
 | 22/12 | `awards15/` | KHC Awards · Semana 15: eliminados de A, B, C, D e Elite (favoritos caídos, Gordinhas 12-2 fora), semifinais das séries e o gancho da primeira final da Elite | `BRIEFING.md` | `awards15.py` |
 
-Os vídeos sem `BRIEFING.md` foram combinados direto na conversa. A ideia de cada cena está no `index.html` e nas mensagens de commit (`git log -- video/<pasta>`). Daqui em diante, salve o roteiro em `video/<pasta>/BRIEFING.md` junto com o vídeo e acrescente uma linha nesta tabela.
+Os vídeos sem `BRIEFING.md` foram combinados direto na conversa. A ideia de cada cena está no `index.html` e nas mensagens de commit (`git log -- video/<pasta>`, sem o ano: até 22/12/2026 as pastas ficavam direto em `video/`). Daqui em diante, salve o roteiro em `video/<ano>/<pasta>/BRIEFING.md` junto com o vídeo e acrescente uma linha nesta tabela.
 
 Para gravar um vídeo antigo de novo:
 
 ```bash
 python3 video/fetch_rodada.py <semana> /tmp/logos                       # só para baixar os logos (não grave por cima da pasta: o data.json seria trocado pelo de hoje)
-cp -r /tmp/logos/assets video/<pasta>/
-node video/render.cjs video/<pasta>/index.html /tmp/v.mp4
-python3 scripts/trilha/<pasta>.py saida --video /tmp/v.mp4
+cp -r /tmp/logos/assets video/<ano>/<pasta>/
+node video/render.cjs video/<ano>/<pasta>/index.html /tmp/v.mp4
+python3 scripts/trilha/<ano>/<pasta>.py saida --video /tmp/v.mp4
 ```
 
 ## Fazer um vídeo novo
 
 ```bash
-python3 video/fetch_rodada.py 6 video/semana6               # dados + avatares
-cp video/semana5/index.html video/semana6/                  # e reescreva as cenas e os textos
-node video/render.cjs video/semana6/index.html /tmp/v.mp4   # ~1 min
-python3 scripts/trilha/semana6.py saida --video /tmp/v.mp4  # trilha + mux
+python3 video/fetch_rodada.py 16 video/2026/previa16                # dados + avatares
+cp video/2026/previa15/index.html video/2026/previa16/              # e reescreva as cenas e os textos
+node video/render.cjs video/2026/previa16/index.html /tmp/v.mp4     # ~1 min
+python3 scripts/trilha/2026/previa16.py saida --video /tmp/v.mp4    # trilha + mux
 ```
 
 ## Regras de legibilidade (celular)
@@ -89,5 +91,5 @@ Os avatares não vão para o git (`.gitignore`). O `fetch_rodada.py` baixa de no
 - **Nos vídeos, cite sempre o nome do time, nunca o nome da pessoa** (os cards e prints trazem nomes; no vídeo vai o time: "Los Pollos Hermanos", não "Lucio").
 - **Ganchos entre os vídeos:** toda Prévia termina com um gancho para o Awards (ex.: "Sábado tem Awards. Quem leva a Bola Murcha?", ou uma pergunta/aposta sobre um confronto da semana), e todo Awards termina com um gancho para a próxima Prévia (o confronto que vem aí, uma briga na zona, uma conta que ficou em aberto). Sempre que possível, o Awards responde ao gancho deixado pela Prévia ("Na Prévia, apostamos…") e vice-versa.
 - A zoeira é liberada com todos os participantes, sempre com base nos números reais da rodada. Antes de afirmar "venceu/perdeu", confira quem enfrentou quem (`data.json`: cada item de `matchups` é um par de adversários).
-- **KHC Guilhotina** (liga de 23 times, sem V–D): a cada rodada, a menor pontuação entre os vivos é cortada. Não tem juiz, imunidade, líder nem classificação: só vivos e cortados. O Vigarista corre o mesmo risco. Imperius Rex FC e Public Enemy #1 **não** estão na Guilhotina: zoar o "medo da lâmina". A partir da Semana 6, ela entra no Awards e na Prévia (`python3 video/fetch_guilhotina.py video/<pasta>`).
+- **KHC Guilhotina** (liga de 23 times, sem V–D): a cada rodada, a menor pontuação entre os vivos é cortada. Não tem juiz, imunidade, líder nem classificação: só vivos e cortados. O Vigarista corre o mesmo risco. Imperius Rex FC e Public Enemy #1 **não** estão na Guilhotina: zoar o "medo da lâmina". A partir da Semana 6, ela entra no Awards e na Prévia (`python3 video/fetch_guilhotina.py video/<ano>/<pasta>`).
 - Trilha: o padrão é a fase `plataforma` (Mario). Na Guilhotina, use as fases de terror (`terror`, `carrasco`, `assombrada`) com os efeitos `chop` e `toll`. Em dossiê, plantão ou investigação, use a fase `policial`.

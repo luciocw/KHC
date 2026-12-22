@@ -558,7 +558,7 @@ def _loudnorm(src, dst, n, lufs):
 def run(track, argv=None):
     """CLI comum dos arranjos.
 
-    python3 scripts/trilha/<arranjo>.py SAIDA [--video VIDEO.mp4] [--com-paradas] [--lufs -14]
+    python3 scripts/trilha/<ano>/<arranjo>.py SAIDA [--video VIDEO.mp4] [--com-paradas] [--lufs -14]
 
     Gera SAIDA.wav (duração exata) e SAIDA.mp3; com --video, também SAIDA.mp4
     com o áudio começando em 0,0 s (vídeo copiado, sem recomprimir).

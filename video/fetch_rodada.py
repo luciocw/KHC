@@ -5,7 +5,7 @@ Gera <saida>/data.json e <saida>/assets/avatars/*.jpg para os vídeos curtos.
 Os nomes, campanhas e pontos entram no vídeo como texto (nítido e grande),
 não como print de tabela.
 
-Uso: python3 video/fetch_rodada.py 5 video/semana5 [--season 2026]
+Uso: python3 video/fetch_rodada.py 5 video/2026/semana5 [--season 2026]
 """
 import json
 import os

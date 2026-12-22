@@ -4,8 +4,8 @@
 // quadro e manda as capturas para o ffmpeg.
 //
 // Uso:
-//   node video/render.cjs video/semana5/index.html saida.mp4 [--fps 30] [--from 0 --to 35.5]
-//   node video/render.cjs video/semana5/index.html quadros/ --stills 3.5,10,20   (PNG de conferência)
+//   node video/render.cjs video/2026/semana5/index.html saida.mp4 [--fps 30] [--from 0 --to 35.5]
+//   node video/render.cjs video/2026/semana5/index.html quadros/ --stills 3.5,10,20   (PNG de conferência)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');

@@ -22,8 +22,8 @@ Este repositório tem duas coisas:
 | `data/<ano>.json` | Registro fechado de cada temporada, com classificação, troféus e todos os confrontos (gerado por script, não editar à mão; formato em [`docs/dados.md`](docs/dados.md)) |
 | `data/chances-<ano>.json` | Chances de cada time após cada rodada (gravado sozinho pelo GitHub Actions) |
 | `scripts/derive-season.mjs` | Fecha a temporada e gera o `data/<ano>.json` |
-| `video/` | Motor dos vídeos e uma pasta por vídeo. **Índice dos vídeos de 2026 em [`video/README.md`](video/README.md)** |
-| `scripts/trilha/` | Trilhas 8-bit, uma por vídeo ([`scripts/trilha/README.md`](scripts/trilha/README.md)) |
+| `video/` | Motor dos vídeos e uma pasta por vídeo, separadas por temporada (`video/2026/`). **Índice dos vídeos de 2026 em [`video/README.md`](video/README.md)** |
+| `scripts/trilha/` | Trilhas 8-bit, uma por vídeo, também por temporada ([`scripts/trilha/README.md`](scripts/trilha/README.md)) |
 | `scripts/banner/` | Banners do GitHub (README e prévia do link): edite `banner.html` e rode `node scripts/banner/render.js` |
 | `tests/contas.test.mjs` | Testes das contas, sem rede |
 | `docs/` | Documentação detalhada: funcionalidades, Copa, Lendas, dados, arquitetura |
@@ -81,9 +81,10 @@ O Sleeper gera IDs novos para as ligas todo ano. Acrescente o ano em `KHC_CONFIG
   - IDs das ligas novas (Elite, A–F e Guilhotina) em `KHC_CONFIG['2027']`, em `js/config.js`;
   - Champions KHC oficial: `copa` com `test: false` e os potes A+B, C+D e E+F (exemplo em `docs/copa.md`);
   - depois da final de 2027, conferir o pódio da Champions com `node scripts/derive-season.mjs 2027 --so-copa` antes de fechar a temporada;
+  - vídeos: criar `video/2027/` e `scripts/trilha/2027/`, registrar o estilo de som e trocar os IDs das ligas nos scripts de `video/`;
   - valores finais dos Pontos KHC (tirar o aviso `KHC_POINTS_DRAFT`).
 
 - **Os MP4 dos vídeos não ficam guardados (decisão do dono).** O que fica é o que permite refazer: cenas, dados e trilha de cada vídeo, mais o estilo de som de cada temporada em `video/README.md`.
-- **Roteiros:** só 4 vídeos têm `BRIEFING.md`. Nos outros, a ideia das cenas está no `index.html` e nas mensagens de commit. Daqui em diante, salve o roteiro na pasta do vídeo.
-- **Awards da Semana 4:** só a trilha ficou (`scripts/trilha/awards4.py`). **Awards da Semana 9:** não foi feito.
+- **Roteiros:** os vídeos mais antigos não têm `BRIEFING.md` (ver a coluna Roteiro em `video/README.md`). Neles, a ideia das cenas está no `index.html` e nas mensagens de commit. Daqui em diante, salve o roteiro na pasta do vídeo.
+- **Awards da Semana 4:** só a trilha ficou (`scripts/trilha/2026/awards4.py`). **Awards da Semana 9:** não foi feito.
 - **Botão "Quero jogar" da landing:** ainda sem destino, à espera do link de inscrição.
