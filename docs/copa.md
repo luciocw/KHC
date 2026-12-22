@@ -39,7 +39,7 @@ copa: {
 
 ## 2026: simulação
 
-Em 2026 a Champions KHC roda como simulação (`test: true`) com os jogos reais da temporada: potes A+B e C+D, 3 jogos contra cada pote. Não soma Pontos KHC. Pendente para 2027: o fechamento (`scripts/derive-season.mjs`) ainda só grava o pódio do formato clássico; antes da primeira Champions oficial, falta gravar o pódio pelo `resolveUcl`.
+Em 2026 a Champions KHC roda como simulação (`test: true`) com os jogos reais da temporada: potes A+B e C+D, 3 jogos contra cada pote. Não soma Pontos KHC. Com `test: false` (2027), o fechamento (`scripts/derive-season.mjs`) grava o pódio da Champions (Pontos KHC: 10/7/5/2) pelo `resolveUcl`, a mesma conta do site; `--so-copa` confere o pódio sem fechar a temporada.
 
 ## De onde vêm os placares
 

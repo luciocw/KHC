@@ -21,10 +21,22 @@ const HUB_INTERVAL_MS = 6500;
 let _hubTimer = null;
 let _hubWeek = {};   // `${ano}|${semana}` → { status, top }
 
+/** Semana da NFL, só quando a temporada aberta é a atual e não está fechada (senão 0). */
+function hubCurrentWeek() {
+    const st = appState.nflState;
+    if (!st || String(st.season) !== String(appState.season) || isSeasonFinalized()) return 0;
+    return sanitizeNumber(st.display_week, 0, 30, 0);
+}
+
+/** Limpa o destaque da semana (o Atualizar busca de novo). */
+function resetHubCache() {
+    _hubWeek = {};
+}
+
 /** Maior pontuação da semana atual entre as divisões (busca uma vez). */
 function hubWeekTop() {
     const leagues = appState.leagues.filter(l => isRegularSeries(l.info.tier));
-    const week = appState.nflState ? sanitizeNumber(appState.nflState.display_week, 0, 30, 0) : 0;
+    const week = hubCurrentWeek();
     if (!leagues.length || !week || week > REGULAR_SEASON_WEEKS + 3) return null;
     const key = `${appState.season}|${week}`;
     if (_hubWeek[key]) return _hubWeek[key];
@@ -33,7 +45,7 @@ function hubWeekTop() {
         .then(list => {
             let best = null;
             list.forEach(({ l, s }) => Object.entries(s).forEach(([rid, pts]) => {
-                if (!best || pts > best.pts) best = { pts, tier: l.info.tier, team: l.teams.find(t => String(t.teamId) === rid) };
+                if (pts > 0 && (!best || pts > best.pts)) best = { pts, tier: l.info.tier, team: l.teams.find(t => String(t.teamId) === rid) };
             }));
             entry.status = 'ready';
             entry.top = best && best.team ? best : null;
@@ -45,7 +57,7 @@ function hubWeekTop() {
 
 /** Slides do destaque: resumo da semana, Elite, divisões e a Champions KHC. */
 function hubSlides() {
-    const week = appState.nflState ? sanitizeNumber(appState.nflState.display_week, 0, 30, 0) : 0;
+    const week = hubCurrentWeek();
     const slides = [];
     const wk = hubWeekTop();
     const label = weekLabel() || (isSeasonOver() ? 'Temporada encerrada' : `Temporada ${appState.season}`);

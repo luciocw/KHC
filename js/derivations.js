@@ -764,6 +764,30 @@ function legendsAggregator(seasons, currentNames = {}) {
  * @param {string[]} [ids]  ids do Sleeper desse jogador
  * @returns {Career}
  */
+/**
+ * Acessos e rebaixamentos de fato, pela série em que o jogador estava no ano
+ * seguinte (não pela tabela: em 2025 a queda não foi só pela classificação).
+ * Compara só as divisões (A–F); Elite, Guilhotina e Copa ficam de fora.
+ * Devolve cópias das linhas com `relegated` / `promoted` na temporada em que
+ * caiu / subiu.
+ * @param {Array<{season:number, serie:string}>} history
+ * @returns {{history: Array, relegations: number, promotions: number}}
+ */
+function seriesMovements(history) {
+    const divIdx = id => ['A', 'B', 'C', 'D', 'E', 'F'].indexOf(id);
+    const bySeason = {};
+    history.forEach(h => { if (divIdx(h.serie) >= 0 && !h.guillotine) bySeason[h.season] = divIdx(h.serie); });
+    let relegations = 0, promotions = 0;
+    const out = history.map(h => {
+        if (divIdx(h.serie) < 0 || h.guillotine || !(h.season + 1 in bySeason)) return h;
+        const next = bySeason[h.season + 1], cur = divIdx(h.serie);
+        if (next > cur) { relegations++; return { ...h, relegated: true }; }
+        if (next < cur) { promotions++; return { ...h, promoted: true }; }
+        return h;
+    });
+    return { history: out, relegations, promotions };
+}
+
 function careerForUser(username, seasons, ids = []) {
     const isHim = t => (t.userId && ids.includes(String(t.userId))) || t.user === username;
     const trophies = { gold: 0, silver: 0, bronze: 0, fourth: 0 };

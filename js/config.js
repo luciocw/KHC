@@ -199,7 +199,7 @@ const appState = {
     hubSlide: 0,              // destaque aberto na página Início (protótipo)
     copaPhase: null,
     copaLeagueView: 'tabela', // Copa estilo Champions: 'tabela' | 'jogos' da fase de liga
-    copaWeek: null,           // rodada aberta em "jogos" (null = a da semana atual)          // fase aberta na Copa KHC (null = a da semana atual)
+    copaWeek: null,           // rodada aberta em "jogos" (null = a da semana atual)
     alsoView: 'tabela',       // Também na KHC: 'tabela' | 'rodada' (#/nba/rodada)
     alsoWeek: null,           // semana escolhida na Rodada de Também na KHC
     ligasViewChosen: false,   // escolheu a visão nesta sessão (vale sobre o padrão dos playoffs)

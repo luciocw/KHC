@@ -11,9 +11,10 @@
 //     quem caiu mais tarde (settings.eliminated). Sem troféu nem Pontos KHC
 //     (liga avulsa); sem V–D; `cut` = rodada do corte (0 = sobrevivente).
 //     Premier League e NBA não entram aqui.
-//   - Copa KHC (kind: 'cup', quando KHC_CONFIG[ano].copa não é teste): pódio
-//     1º–4º com a mesma conta do site (resolveCup). `--so-copa` só confere a
-//     Copa; `--classificatoria N` simula outra semana classificatória.
+//   - Champions KHC (kind: 'cup', quando KHC_CONFIG[ano].copa não é teste):
+//     pódio 1º–4º com a mesma conta do site (resolveUcl no formato Champions,
+//     resolveCup no clássico). `--so-copa` só confere a Copa; `--classificatoria N`
+//     simula outra semana classificatória (só no clássico).
 //   - Confrontos de cada semana, chaveamento e configurações de cada liga
 //     (rounds, menos a Guilhotina): com eles, Rodada, Chaveamento, Copa e
 //     Champions KHC da temporada fechada saem do arquivo, sem Sleeper.
@@ -240,10 +241,9 @@ async function main() {
 
     if (onlyCup) {
         if (!cfg.copa) throw new Error(`${year} não tem Copa em js/config.js`);
-        if (cfg.copa.format === 'ucl') throw new Error(`${year}: --so-copa é só para a Copa clássica (classificatória + mata-mata)`);
         const copa = { ...cfg.copa, ...(qArg >= 0 ? { qualifying: Number(args[qArg + 1]) } : {}) };
         const s = await deriveCup(cfg, copa, await fetchRounds(cfg));
-        console.log(`Copa KHC ${year}${copa.test ? ' (teste)' : ''}, classificatória na semana ${copa.qualifying}:`);
+        console.log(`${SERIES_META.copa.name} ${year}${copa.test ? ' (teste)' : ''}${copa.format === 'ucl' ? '' : `, classificatória na semana ${copa.qualifying}`}:`);
         s.teams.forEach(t => console.log(`  ${t.rank}. ${t.user} (${t.team}) [${t.trophy}]`));
         return;
     }
@@ -270,8 +270,8 @@ async function main() {
     // confrontos semana a semana: Rodada, Chaveamento, Copa e Champions KHC sem Sleeper
     console.log('  → confrontos semana a semana');
     const rounds = await fetchRounds(cfg);
-    if (cfg.copa && !cfg.copa.test && cfg.copa.format !== 'ucl') {
-        console.log('  → Copa KHC');
+    if (cfg.copa && !cfg.copa.test) {
+        console.log(`  → ${SERIES_META.copa.name}`);
         series.push(await deriveCup(cfg, cfg.copa, rounds));
     }
 

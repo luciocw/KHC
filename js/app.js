@@ -307,6 +307,7 @@ async function loadData() {
     resetBracketCache();
     resetAlsoCache();
     resetCopaCache();
+    resetHubCache();
     appState.copaPhase = null;
     Object.keys(_guillotine).forEach(k => delete _guillotine[k]);
     render();

@@ -13,7 +13,7 @@ const ctx = vm.createContext({ console });
 vm.runInContext(
     (await readFile(resolve(ROOT, 'js/config.js'), 'utf8')) + '\n' +
     (await readFile(resolve(ROOT, 'js/derivations.js'), 'utf8')) +
-    '\n;globalThis.__t = { archivedCopaScores, archivedLeague, archivedRound, archivedBracket, archivedSettings, drawUclLeague, resolveUcl, uclTable, KHC_POINTS, pointsFor, pointsKindOf, drawCup, cupPhases, resolveCup, legendsAggregator, careerForUser, simulateOdds, seedFrom, buildOddsInput, KHC_CONFIG, zonesForTest: null };',
+    '\n;globalThis.__t = { archivedCopaScores, archivedLeague, archivedRound, archivedBracket, archivedSettings, drawUclLeague, resolveUcl, uclTable, KHC_POINTS, pointsFor, pointsKindOf, drawCup, cupPhases, resolveCup, legendsAggregator, careerForUser, seriesMovements, simulateOdds, seedFrom, buildOddsInput, KHC_CONFIG, zonesForTest: null };',
     ctx
 );
 const T = ctx.__t;
@@ -266,4 +266,24 @@ test('2025 gravada: Rodada e Chaveamento saem do arquivo e batem com a classific
         assert.deepEqual(Object.keys(br.scores).map(Number), [15, 16, 17]);
         assert.ok(br.scores[17][fin.w] > br.scores[17][fin.l], 'campeão fez mais pontos na final');
     }
+});
+
+// ---------------------------------------------------------------------------
+// Perfil: rebaixamentos
+// ---------------------------------------------------------------------------
+
+test('Perfil: rebaixamento pela série do ano seguinte', () => {
+    const h = [
+        { season: 2025, serie: 'A' }, { season: 2026, serie: 'B' },   // caiu em 2025
+        { season: 2026, serie: 'Elite' },                             // Elite não conta
+        { season: 2027, serie: 'A' },                                 // subiu em 2026
+        { season: 2028, serie: 'A' }                                  // ficou
+    ];
+    const m = plain(T.seriesMovements(h));
+    assert.equal(m.relegations, 1);
+    assert.equal(m.promotions, 1);
+    assert.equal(m.history.find(x => x.season === 2025).relegated, true);
+    assert.equal(m.history.find(x => x.season === 2026 && x.serie === 'B').promoted, true);
+    // sem o ano seguinte (saiu da liga ou temporada atual), nada a marcar
+    assert.equal(plain(T.seriesMovements([{ season: 2025, serie: 'A' }])).relegations, 0);
 });
