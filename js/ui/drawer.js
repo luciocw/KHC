@@ -125,13 +125,12 @@
      */
     function renderHistoryRow(h) {
         const tier = seriesIdToTier(h.serie);
-        let badge;
+        let badge = '';
         if (h.guillotine) badge = `<span class="chip ${h.alive ? 'chip--alive' : 'chip--final'}">${guillotineStatusLabel(h)}</span>`;
         else if (h.active) badge = '<span class="chip chip--live-soft">Em andamento</span>';
+        else if (h.relegated) badge = `<span class="chip chip--down">${h.rank}º · caiu</span>`;
         else if (h.rank >= 1 && h.rank <= 3) badge = medalHTML(h.rank);
         else if (h.rank) badge = `<span class="chip chip--final">${h.rank}º</span>`;
-        if (h.relegated) badge = `<span class="chip chip--down">${h.rank}º · caiu</span>`;
-        else badge = '';
         return `<div class="history-row">
             ${crestHTML(tier, 34)}
             <span class="grow">
