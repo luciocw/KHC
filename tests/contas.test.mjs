@@ -386,3 +386,10 @@ test('Encerramento: o script importa todas as contas do site que usa', async () 
     assert.ok(used.includes('relegatedRosters'));
     imported.forEach(n => assert.ok(src.includes(`__khc = {`) && src.split('__khc = {')[1].split('}')[0].includes(n), `${n} exportado`));
 });
+
+test('Guilhotina 2026: 8 vivos depois da rodada 14 viram 4 finalistas na semana 17', () => {
+    const rule = T.KHC_CONFIG['2026'].leagues.find(l => l.tier === 'guilhotina').guillotine;
+    let alive = 8;
+    for (let w = 15; w < rule.finalWeek; w++) alive -= T.guillotineCuts(rule, w);
+    assert.equal(alive, 4);
+});

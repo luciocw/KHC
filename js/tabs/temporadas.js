@@ -2,7 +2,7 @@
 // TAB / TEMPORADAS — Um card por ano, do mais recente ao mais antigo.
 //
 //   - Finalizada (data/<ano>.json): pódio top 3 por série, com medalha e
-//     pontos rotulados ("2198.0 · pontos · 10–4").
+//     pontos rotulados ("2198,0 · pontos · 10–4").
 //   - Em andamento: líderes (top 2) de cada série, se a temporada já foi
 //     carregada nesta sessão (appState.leaguesBySeason); senão, só a lista.
 //

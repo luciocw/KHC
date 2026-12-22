@@ -84,7 +84,7 @@ const RULES = [
         icon: 'trophy',
         title: 'Também na KHC',
         items: [
-            '<a href="#/guilhotina">KHC Guilhotina</a>: liga avulsa (entra quem quer). A cada rodada, quem faz menos pontos entre os vivos é cortado; em 2026, a partir da rodada 14 caem os dois piores. Na final (semana 17), a maior pontuação entre os finalistas leva o título. Não soma Pontos KHC.',
+            '<a href="#/guilhotina">KHC Guilhotina</a>: liga avulsa (entra quem quer). A cada rodada, quem faz menos pontos entre os vivos é cortado; em 2026, a partir da rodada 14 caem os dois piores, até sobrarem 4. Na final (semana 17), a maior pontuação entre os 4 finalistas leva o título. Não soma Pontos KHC.',
             '<a href="#/premier">Cocoricó Premier League</a>: fantasy de futebol no Sleeper, com a turma da KHC. Para a conversa não parar na entressafra da NFL.',
             '<a href="#/nba">National Burgundy Association</a>: fantasy de basquete no Sleeper, liga nova na temporada 2026/27 da NBA.',
         ]

@@ -87,9 +87,9 @@ function medalHTML(pos) {
     return `<span class="medal medal--${pos}" role="img" aria-label="${pos}º lugar">${pos}</span>`;
 }
 
-/** @param {number} n @returns {string} pontos com 1 casa decimal */
+/** @param {number} n @returns {string} pontos com 1 casa decimal e vírgula ("2354,1") */
 function fmtPts(n) {
-    return (Number(n) || 0).toFixed(1);
+    return (Number(n) || 0).toFixed(1).replace('.', ',');
 }
 
 /** Nome da série a partir do SeriesId do data model ('A', 'Elite'…). */

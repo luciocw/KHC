@@ -868,7 +868,7 @@ async function drawPowerCanvas() {
         ctx.textAlign = 'right';
         ctx.fillStyle = c.text;
         setFont(ctx, 900, 20, 'condensed');
-        ctx.fillText(r.pwr.toFixed(1), xr, cy - 5);
+        ctx.fillText(fmtPts(r.pwr), xr, cy - 5);
         ctx.textAlign = 'left';
         roundRect(ctx, xr - 56, cy + 10, 56, 5, 2.5);
         ctx.fillStyle = c.surface3;

@@ -36,7 +36,7 @@ const KHC_CONFIG = {
             { id: '1370036025006505984', name: 'KHC Serie C', tier: 'serie-c' },
             { id: '1370091129751474176', name: 'KHC Serie D', tier: 'serie-d' },
             // cortes: 1 por rodada; 2 a partir de `doubleFrom`. Em `finalWeek` ninguém
-            // é cortado: a maior pontuação entre os finalistas leva o título.
+            // é cortado: a maior pontuação entre os finalistas (4 em 2026) leva o título.
             { id: '1383129184330579968', name: 'KHC Guilhotina', tier: 'guilhotina', guillotine: { doubleFrom: 14, finalWeek: 17 } },
         ],
         // Champions KHC (a Copa da KHC, no site, não no Sleeper): em 2026 é

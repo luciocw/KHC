@@ -60,7 +60,7 @@ function uclZone(rank) {
     return rank <= 8 ? 'direct' : rank <= 24 ? 'playoff' : 'out';
 }
 
-/** "134.7 + —": pernas do confronto (semana ainda não jogada = —). */
+/** "134,7 + —": pernas do confronto (semana ainda não jogada = —). */
 function uclLegsText(legs, weeks, leg) {
     return legs.map((p, i) => (weeks[i] <= leg ? fmtPts(p) : '—')).join(' + ');
 }

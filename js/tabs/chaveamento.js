@@ -46,7 +46,7 @@ const BRACKET_TEMPLATES = {
         { m: 6, r: 3, t1_from: { w: 3 }, t2_from: { w: 4 }, p: 1 },
         { m: 7, r: 3, t1_from: { l: 3 }, t2_from: { l: 4 }, p: 3 }
     ],
-    // 8 times (ex.: Elite 2027): quartas 1×8, 4×5, 2×7, 3×6
+    // 8 times (nenhuma liga usa hoje; a Elite são 4): quartas 1×8, 4×5, 2×7, 3×6
     8: [
         { m: 1, r: 1, t1: 1, t2: 8 },
         { m: 2, r: 1, t1: 4, t2: 5 },

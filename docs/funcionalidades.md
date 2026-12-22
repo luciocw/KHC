@@ -39,11 +39,12 @@ Cada tela, com o endereço e o arquivo onde ela está. A Champions KHC tem pági
 
 `tabs/tambem.js`: página fora do menu, com abas por liga, botão Voltar para a NFL e um atalho discreto (ícone de grade) no topo. Aparece em Regras e, na entressafra da NFL, como cartão na aba Ligas.
 
-- **KHC Guilhotina** (`#/guilhotina`, `tabs/guilhotina.js`; o link antigo `#/ligas/<ano>/g` redireciona): vivos ordenados pela pontuação da semana, zona de corte quando todos já pontuaram (dois times a partir da rodada 14 em 2026), final na semana 17 pela maior pontuação (`guillotine` em `js/config.js`), e os cortados com a rodada do corte. Fica fora de Rodada, Top, Power e Chances. Exporta PNG.
+- **KHC Guilhotina** (`#/guilhotina`, `tabs/guilhotina.js`; o link antigo `#/ligas/<ano>/g` redireciona): vivos ordenados pela pontuação da semana, zona de corte quando todos já pontuaram (dois times a partir da rodada 14 em 2026), final na semana 17 entre os 4 que sobrarem, pela maior pontuação (`guillotine` em `js/config.js`), e os cortados com a rodada do corte. Fica fora de Rodada, Top, Power e Chances. Exporta PNG.
 - **Premier League** (`#/premier`): tabela da Cocoricó Premier League (V–E–D, PF, PC, eficiência de escalação) com exportação.
 - **NBA** (`#/nba`): KHC NBA League · National Burgundy Association, liga nova em 2026/27 (6 times). Mesma tabela, com V–D, e Rodada (`#/nba/rodada/<semana>`) com destaques e exportação, como a da NFL. Antes do draft, mostra só os times que já entraram.
 
 ## Qualidade
 
+- **Números:** pontos com 1 casa decimal e vírgula (`fmtPts`), na tela e nas imagens exportadas.
 - **Estados:** carregando (skeleton), erro com "Tentar de novo", cache, falha parcial e vazio.
 - **Mobile-first:** navegação inferior fixa abaixo de 1024px, contraste AA e alvos de pelo menos 44px.
