@@ -130,6 +130,7 @@
         else if (h.active) badge = '<span class="chip chip--live-soft">Em andamento</span>';
         else if (h.rank >= 1 && h.rank <= 3) badge = medalHTML(h.rank);
         else if (h.rank) badge = `<span class="chip chip--final">${h.rank}º</span>`;
+        if (h.relegated) badge = `<span class="chip chip--down">${h.rank}º · caiu</span>`;
         else badge = '';
         return `<div class="history-row">
             ${crestHTML(tier, 34)}
@@ -150,7 +151,8 @@
     function profileModel(username) {
         const career = careerForUser(username, getFinalizedSeasons(), playerIdsFor(username));
         const activeRows = activeRowsFor(username);
-        const history = buildHistory(career, activeRows);
+        const moves = seriesMovements(buildHistory(career, activeRows));
+        const history = moves.history;
         const stats = statsFromHistory(history);
         const games = stats.wins + stats.losses;
         return {
@@ -158,6 +160,7 @@
             avatarId: findAvatarId(username, activeRows),
             current: TIER_ORDER.filter(t => activeRows.some(r => r.serie === SERIES_META[t].id)),
             trophies: career.trophies,
+            relegations: moves.relegations,
             stats,
             winRate: games > 0 ? Math.round((stats.wins / games) * 100) + '%' : '—',
             history
@@ -181,7 +184,11 @@
                 <span class="num">${v}</span>
                 <small>${MEDAL_LABELS[k]}</small>
             </div>`;
-        }).join('');
+        }).join('') + `<div class="tile tile--medal tile--down${p.relegations ? '' : ' is-zero'}">
+                <span class="medal medal--down" aria-hidden="true">${IconRegistry.arrowDown({ size: 16 })}</span>
+                <span class="num">${p.relegations}</span>
+                <small>${p.relegations === 1 ? 'Rebaixamento' : 'Rebaixamentos'}</small>
+            </div>`;
 
         const statTiles = [
             ['Temporadas', stats.seasons],
@@ -212,7 +219,7 @@
             <div class="drawer__body">
                 ${situationHTML(username)}
                 <section aria-labelledby="drawer-conq"><h3 class="eyebrow" id="drawer-conq">Conquistas</h3>
-                    <div class="tiles tiles--3">${trophyTiles}</div></section>
+                    <div class="tiles tiles--4">${trophyTiles}</div></section>
                 <section aria-labelledby="drawer-car"><h3 class="eyebrow" id="drawer-car">Carreira</h3>
                     <div class="tiles">${statTiles}</div></section>
                 ${history.length ? `<section aria-labelledby="drawer-hist"><h3 class="eyebrow" id="drawer-hist">Histórico</h3>

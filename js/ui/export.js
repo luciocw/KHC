@@ -701,7 +701,7 @@ async function drawProfileCanvas(username) {
     // Conquistas
     drawEyebrow(ctx, 'Conquistas', PAD, y + LABEL_H / 2 + 2, c);
     y += LABEL_H;
-    const mw = tileW(MEDAL_KEYS.length);
+    const mw = tileW(MEDAL_KEYS.length + 1);   // + rebaixamentos
     MEDAL_KEYS.forEach((k, i) => {
         const v = p.trophies[k] || 0;
         const x = PAD + i * (mw + GAP);
@@ -728,6 +728,33 @@ async function drawProfileCanvas(username) {
         ctx.fillText(MEDAL_LABELS[k], cx, y + 73);
         ctx.textAlign = 'left';
     });
+    // Rebaixamentos: círculo vermelho com seta para baixo
+    {
+        const v = p.relegations || 0;
+        const x = PAD + MEDAL_KEYS.length * (mw + GAP);
+        tile(x, y, mw, MEDAL_H - 8);
+        const cx = x + mw / 2, cy = y + 22;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+        ctx.fillStyle = v ? c.relegBg : c.surface3;
+        ctx.fill();
+        if (v) { ctx.strokeStyle = c.releg; ctx.lineWidth = 2; ctx.stroke(); }
+        ctx.strokeStyle = v ? c.releg : c.text3;
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 6); ctx.lineTo(cx, cy + 6);
+        ctx.moveTo(cx - 5, cy + 1); ctx.lineTo(cx, cy + 6); ctx.lineTo(cx + 5, cy + 1);
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = v ? c.text : c.text3;
+        setFont(ctx, 900, 22, 'condensed');
+        ctx.fillText(String(v), cx, y + 52);
+        setFont(ctx, 400, 12);
+        ctx.fillStyle = v ? c.text2 : c.text3;
+        ctx.fillText(v === 1 ? 'Rebaixamento' : 'Rebaixamentos', cx, y + 73);
+        ctx.textAlign = 'left';
+    }
     y += MEDAL_H;
 
     // Carreira
@@ -766,6 +793,7 @@ async function drawProfileCanvas(username) {
             const xr = EXPORT_W - PAD;
             if (h.guillotine) drawChip(ctx, xr, cy, guillotineStatusLabel(h), h.alive ? 'rgba(61, 214, 140, .15)' : c.surface3, h.alive ? c.promo : c.text);
             else if (h.active) drawChip(ctx, xr, cy, 'Em andamento', 'rgba(235, 64, 52, .15)', '#FF7A6E');
+            else if (h.relegated) drawChip(ctx, xr, cy, `${h.rank}º · caiu`, c.relegBg, c.releg);
             else if (h.rank >= 1 && h.rank <= 3) drawMedal(ctx, xr - 13, cy, h.rank, c);
             else if (h.rank) drawChip(ctx, xr, cy, `${h.rank}º`, c.surface3, c.text);
         });
