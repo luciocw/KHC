@@ -59,7 +59,7 @@ O Sleeper gera IDs novos para as ligas todo ano. Acrescente o ano em `KHC_CONFIG
 
 ## Champions KHC
 
-- **Champions KHC** (`copa` em `config.js`, `format: 'ucl'`; aba Champions em Ligas, `#/ligas/<ano>/copa`): a Copa da KHC no formato Champions. Em 2026 é simulação com os jogos reais (`test: true`, não soma Pontos KHC); proposta oficial para 2027. Antes dela, falta o fechamento gravar o pódio da Champions (ver `docs/copa.md`).
+- **Champions KHC** (`copa` em `config.js`, `format: 'ucl'`; aba Champions em Ligas, `#/ligas/<ano>/copa`): a Copa da KHC no formato Champions. Em 2026 é simulação com os jogos reais (`test: true`, não soma Pontos KHC); proposta oficial para 2027. Com `test: false`, o fechamento grava o pódio dela (ver `docs/copa.md`).
 - Usa a mesma conta do site e do fechamento (`resolveUcl` em `derivations.js`), com sorteio por semente fixa: dá sempre o mesmo resultado, então qualquer um pode conferir.
 - Depois que 2026 fechar, ela sai dos confrontos gravados no `data/2026.json` e continua de pé mesmo que o Sleeper apague as ligas antigas. Detalhes em [`docs/copa.md`](docs/copa.md).
 
@@ -80,7 +80,7 @@ O Sleeper gera IDs novos para as ligas todo ano. Acrescente o ano em `KHC_CONFIG
 - **Ao montar as ligas de 2027 (lembrar o dono):**
   - IDs das ligas novas (Elite, A–F e Guilhotina) em `KHC_CONFIG['2027']`, em `js/config.js`;
   - Champions KHC oficial: `copa` com `test: false` e os potes A+B, C+D e E+F (exemplo em `docs/copa.md`);
-  - **o fechamento ainda não grava o pódio da Champions** (campeão, vice, 3º e 4º para os Pontos KHC): ajustar `scripts/derive-season.mjs` para usar `resolveUcl` antes do fim de 2027;
+  - depois da final de 2027, conferir o pódio da Champions com `node scripts/derive-season.mjs 2027 --so-copa` antes de fechar a temporada;
   - valores finais dos Pontos KHC (tirar o aviso `KHC_POINTS_DRAFT`).
 
 - **Os MP4 dos vídeos não ficam guardados (decisão do dono).** O que fica é o que permite refazer: cenas, dados e trilha de cada vídeo, mais o estilo de som de cada temporada em `video/README.md`.

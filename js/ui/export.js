@@ -1659,7 +1659,9 @@ function exportTarget() {
             draw: () => drawRoundCanvas(league, round)
         };
     }
-    if (appState.ligasView === 'chaveamento') {
+    // mesma visão que a tela mostra (nos playoffs ela abre sozinha no chaveamento)
+    const view = standingsModel(league).view;
+    if (view === 'chaveamento') {
         const b = bracketData(league);
         if (b.status !== 'ready') return null;
         return {
@@ -1670,8 +1672,8 @@ function exportTarget() {
         };
     }
     return {
-        key: `ligas|${appState.season}|${tier}|${appState.lastUpdated || ''}|${appState.ligasView}|${leagueOdds(league).status}`,
-        name: `khc-${appState.season}-${tier}${appState.ligasView === 'chances' && !isSeasonFinalized() ? '-chances' : ''}.png`,
+        key: `ligas|${appState.season}|${tier}|${appState.lastUpdated || ''}|${view}|${leagueOdds(league).status}`,
+        name: `khc-${appState.season}-${tier}${view === 'chances' ? '-chances' : ''}.png`,
         title: `${seriesName} · ${appState.season}`,
         draw: () => drawStandingsCanvas(league)
     };
