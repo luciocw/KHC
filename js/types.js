@@ -44,6 +44,7 @@
  * @property {number} [ptsAgainst]     Pontos sofridos
  * @property {number} [ppts]           Pontos potenciais (max possível com lineup perfeito)
  * @property {Trophy} [trophy]         Presente só em temporadas finalizadas, top 4
+ * @property {boolean} [relegated]    Temporada fechada: caiu de divisão (pela regra do ano)
  * @property {boolean} [inElite]       True se o jogador também compete em Elite
  * @property {('W'|'L')[]} [form]      Últimos 5 jogos — derivado se necessário
  * @property {SeriesId} [serie]        Derivado: série em que está

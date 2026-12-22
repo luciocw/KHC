@@ -4,6 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import vm from 'node:vm';
@@ -13,7 +14,7 @@ const ctx = vm.createContext({ console });
 vm.runInContext(
     (await readFile(resolve(ROOT, 'js/config.js'), 'utf8')) + '\n' +
     (await readFile(resolve(ROOT, 'js/derivations.js'), 'utf8')) +
-    '\n;globalThis.__t = { archivedCopaScores, archivedLeague, archivedRound, archivedBracket, archivedSettings, drawUclLeague, resolveUcl, uclTable, KHC_POINTS, pointsFor, pointsKindOf, drawCup, cupPhases, resolveCup, legendsAggregator, careerForUser, seriesMovements, simulateOdds, seedFrom, buildOddsInput, KHC_CONFIG, zonesForTest: null };',
+    '\n;globalThis.__t = { archivedCopaScores, archivedLeague, archivedRound, archivedBracket, archivedSettings, drawUclLeague, resolveUcl, uclTable, KHC_POINTS, pointsFor, pointsKindOf, drawCup, cupPhases, resolveCup, legendsAggregator, careerForUser, seriesMovements, relegatedRosters, simulateOdds, seedFrom, buildOddsInput, KHC_CONFIG, zonesForTest: null };',
     ctx
 );
 const T = ctx.__t;
@@ -286,4 +287,18 @@ test('Perfil: rebaixamento pela série do ano seguinte', () => {
     assert.equal(m.history.find(x => x.season === 2026 && x.serie === 'B').promoted, true);
     // sem o ano seguinte (saiu da liga ou temporada atual), nada a marcar
     assert.equal(plain(T.seriesMovements([{ season: 2025, serie: 'A' }])).relegations, 0);
+});
+
+test('Rebaixados pela regra do ano (2025 mata-mata, 2026 tabela)', () => {
+    const file = JSON.parse(readFileSync(resolve(ROOT, 'data/2025.json'), 'utf8'));
+    const a = file.series.find(s => s.id === 'A');
+    // losers_bracket real da Série A 2025 (Sleeper): quem perde na 1ª rodada avança e cai
+    const losers = [{ m: 1, r: 1, l: 1, w: 3, t1: 1, t2: 3 }, { m: 2, r: 1, l: 8, w: 7, t1: 8, t2: 7 },
+        { m: 3, p: 1, r: 2, l: 7, w: 3, t1: 3, t2: 7 }, { m: 4, p: 3, r: 2, l: 8, w: 1, t1: 1, t2: 8 }];
+    const down = plain(T.relegatedRosters(T.KHC_CONFIG['2025'].rules, a.teams, losers)).sort();
+    assert.deepEqual(down, [3, 7], 'Gumagol971 e BigFieldMS');
+    assert.deepEqual(a.teams.filter(t => t.relegated).map(t => t.rosterId).sort(), down, 'arquivo de 2025 marca os mesmos');
+    // 2026+: os 3 últimos da classificação
+    const teams = Array.from({ length: 10 }, (_, i) => ({ rank: i + 1, rosterId: 100 + i }));
+    assert.deepEqual(plain(T.relegatedRosters(T.KHC_CONFIG['2026'].rules, teams)), [107, 108, 109]);
 });

@@ -28,6 +28,7 @@ const RULES = [
             '3 equipes sobem e 3 descem entre séries vizinhas: A ⇄ B, B ⇄ C, C ⇄ D.',
             '<b>Rebaixamento:</b> classificação final da temporada regular (playoffs não contam).',
             '<b>Promoção:</b> campeão, vice e 3º colocado dos playoffs (não da temporada regular).',
+            '<b>Em 2025</b> a regra era outra (só Séries A e B, 2 sobem e 2 descem): os 4 de fora dos playoffs da Série A jogaram um mata-mata da queda na semana 15 (7º × 10º e 8º × 9º), e os dois que perderam caíram.',
         ]
     },
     {
