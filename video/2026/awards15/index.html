@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>KHC Awards · Semana 15 — Playoffs</title>
+<link rel="stylesheet" href="../../engine.css">
+<style>
+:root { --blood: #B3121B; --gold: #F2B705; }
+.boot { position: absolute; inset: 0; background: #fff; transform-origin: center; }
+.big-logo { position: absolute; left: 50%; top: 230px; width: 380px; height: 380px; margin-left: -190px; object-fit: contain;
+    filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
+.awards-px { position: absolute; left: 0; right: 0; top: 660px; text-align: center; font-family: Pixel; font-size: 46px; color: var(--gold); text-shadow: 5px 5px 0 #000; }
+.open-l { position: absolute; left: 60px; right: 60px; font-weight: 900; font-size: 112px; line-height: .95; letter-spacing: -2px; text-transform: uppercase; }
+.open-l.o { color: var(--orange); }
+.week-chip { position: absolute; left: 60px; top: 1250px; font-family: Mono; font-size: 44px; letter-spacing: 3px; background: var(--orange);
+    color: #120a05; padding: 14px 26px; border-radius: 10px; }
+.open-sub { position: absolute; left: 60px; right: 60px; top: 1390px; font-weight: 700; font-size: 56px; line-height: 1.15; color: #fff; }
+.open-sub b { color: var(--danger); }
+
+.award { position: absolute; left: 60px; right: 60px; top: 230px; }
+.award .n { font-weight: 800; font-size: 32px; letter-spacing: 6px; color: var(--text-2); display: flex; align-items: center; gap: 18px; }
+.award .n::before { content: ''; width: 60px; height: 5px; background: var(--c, var(--orange)); }
+.award .t { font-weight: 900; font-size: 92px; line-height: .98; letter-spacing: -1px; color: var(--c, var(--orange)); margin-top: 14px; text-transform: uppercase; font-stretch: 108%; }
+.award .px { font-family: Mono; font-size: 31px; letter-spacing: 3px; color: var(--gold); margin-top: 18px; }
+.crest-r { position: absolute; right: 60px; top: 225px; width: 175px; height: 195px; object-fit: contain; }
+
+.matches { position: absolute; left: 50px; right: 50px; top: 510px; display: flex; flex-direction: column; gap: 40px; }
+.match { position: relative; background: rgba(22,19,17,.94); border: 2px solid var(--border); border-radius: 24px; padding: 10px 28px; opacity: 0; }
+.match.hot { border-color: var(--c, var(--orange)); box-shadow: 0 0 34px rgba(242,106,27,.18); }
+.mt { display: flex; align-items: center; gap: 24px; height: 104px; }
+.mt + .mt { border-top: 1px solid #2a2420; }
+.mt img { width: 84px; height: 84px; border-radius: 18px; object-fit: cover; flex: none; }
+.mt .who { flex: 1; min-width: 0; }
+.mt .nm { font-weight: 800; font-size: 48px; font-stretch: 82%; line-height: 1.02; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mt .sb { font-family: Mono; font-size: 27px; color: var(--text-3); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mt .sb b { color: var(--gold); font-weight: 700; }
+.mt .sb .out { color: #ff6b5e; font-weight: 700; }
+.mt .pts { font-family: Mono; font-size: 56px; min-width: 205px; text-align: right; color: var(--text-2); flex: none; }
+.mt.win .pts { color: var(--orange); }
+.mt.lose .nm { color: var(--text-2); }
+.mt.lose img { filter: grayscale(.85); }
+.vs { position: absolute; right: 28px; top: 50%; margin-top: -34px; font-family: Pixel; font-size: 30px; color: #120a05;
+    background: var(--c, var(--orange)); padding: 12px 14px; border-radius: 10px; }
+.mnote { position: absolute; left: 24px; top: -44px; font-family: Mono; font-size: 25px; letter-spacing: 1px;
+    background: #1d1916; color: var(--gold); border: 2px solid var(--gold); padding: 6px 16px; border-radius: 8px; white-space: nowrap; }
+
+.note { position: absolute; left: 50px; right: 50px; top: 1055px; padding: 26px 32px; border-radius: 22px;
+    background: rgba(242,183,5,.09); border: 3px solid var(--gold); font-weight: 800; font-size: 43px; line-height: 1.18; opacity: 0; }
+.note b { color: var(--gold); }
+.note small { display: block; font-family: Mono; font-weight: 400; font-size: 28px; color: var(--text-2); margin-top: 8px; }
+.note.red { background: rgba(179,18,27,.16); border-color: var(--blood); }
+.note.red b { color: #ff6b5e; }
+
+.final-card .mt { height: 132px; }
+.final-card .mt img { width: 104px; height: 104px; }
+.final-card .mt .nm { font-size: 56px; }
+.final-card .mt .sb { font-size: 30px; }
+.end-k { position: absolute; left: 60px; top: 470px; font-family: Pixel; font-size: 38px; color: var(--orange); }
+.end-1 { position: absolute; left: 60px; right: 60px; top: 560px; font-weight: 900; font-size: 104px; line-height: .98; letter-spacing: -2px; }
+.end-2 { position: absolute; left: 60px; right: 60px; top: 1010px; font-weight: 900; font-size: 96px; line-height: .98; letter-spacing: -2px; color: var(--orange); }
+.end-logo { position: absolute; left: 50%; top: 1490px; width: 210px; height: 210px; margin-left: -105px; object-fit: contain; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="fx"></div>
+<script src="../../engine.js"></script>
+<script>
+(async () => {
+const data = await (await fetch('data.json')).json();
+const { el, set, prog, lerp, ease, enter, blink, LEAGUE } = KHC;
+const ALL = data.leagues.flatMap(l => l.matchups.flat().map(t => ({ ...t, tier: l.tier })));
+const T = (name, tier) => ALL.find(t => t.name.trim() === name && (!tier || t.tier === tier)) || {};
+
+// ------------------------------------------------------------ helpers locais
+function head(root, kicker, title, px, league) {
+    KHC.hud(root, 'AWARDS · SEMANA 15', []);
+    const a = el('div', 'award', root);
+    a.style.setProperty('--c', LEAGUE[league].color);
+    el('div', 'n', a, kicker);
+    const t = el('div', 't', a, title);
+    const p = el('div', 'px', a, px);
+    if (LEAGUE[league].crest) { const c = el('img', 'crest-r', root); c.src = LEAGUE[league].crest; }
+    return { a, t, p };
+}
+function drawHead(h, lt) {
+    const p = enter(lt, .1, .45, ease.back);
+    set(h.t, { o: Math.min(1, p * 2), x: (1 - p) * -200 });
+    set(h.p, { o: lt > .4 ? (lt < 1.2 ? blink(lt, .15) : 1) : 0 });
+}
+function slideIn(elm, lt, a, from = 1100) { const p = enter(lt, a, .35); set(elm, { o: Math.min(1, p * 1.6), x: (1 - p) * from }); }
+
+/** Um time num card: {name, avatar, sub, pts?, cls?}. */
+function mtRow(parent, tm) {
+    const r = el('div', 'mt' + (tm.cls ? ' ' + tm.cls : ''), parent);
+    const img = el('img', '', r); img.src = tm.avatar;
+    const who = el('div', 'who', r);
+    el('div', 'nm', who, KHC.esc(tm.name));
+    el('div', 'sb', who, tm.sub);
+    if (tm.pts) el('div', 'pts', r, tm.pts);
+    return r;
+}
+function matchCard(parent, m, league) {
+    const c = el('div', 'match' + (m.hot ? ' hot' : '') + (m.final ? ' final-card' : ''), parent);
+    c.style.setProperty('--c', LEAGUE[league].color);
+    if (m.note) el('div', 'mnote', c, m.note);
+    mtRow(c, m.a); mtRow(c, m.b);
+    if (m.vs) el('div', 'vs', c, 'VS');
+    return c;
+}
+const tm = (name, tier, sub, pts, cls, display) =>
+    ({ name: display || name, avatar: T(name, tier).avatar, sub, pts, cls });
+const av = (name, avatar, sub) => ({ name, avatar, sub });
+
+/** Cena de liga: título, 2 confrontos, nota/selos e legenda. */
+function leagueScene(a, dur, cfg) {
+    KHC.scene(a, a + dur, root => {
+        const s = root.s = {};
+        s.h = head(root, cfg.kicker, cfg.title, cfg.px, cfg.league);
+        const box = el('div', 'matches', root);
+        if (cfg.matchesTop) box.style.top = cfg.matchesTop + 'px';
+        s.cards = cfg.matches.map(m => matchCard(box, m, cfg.league));
+        s.stamps = (cfg.stamps || []).map(st => ({
+            el: KHC.stamp(st.on === 'note' ? null : s.cards[st.on], st.text,
+                { top: st.top ?? -32, right: st.right ?? 24, rot: st.rot ?? -3 }),
+            at: st.at, onNote: st.on === 'note', text: st.text,
+            top: st.top ?? -32, right: st.right ?? 24, rot: st.rot ?? -3,
+        }));
+        if (cfg.note) {
+            s.note = el('div', 'note' + (cfg.noteRed ? ' red' : ''), root, cfg.note);
+            if (cfg.noteTop) s.note.style.top = cfg.noteTop + 'px';
+            for (const st of s.stamps) if (st.onNote)
+                st.el = KHC.stamp(s.note, st.text, { top: st.top, right: st.right, rot: st.rot });
+        }
+        s.cap = KHC.caption(root, cfg.caption[0], cfg.caption[1]);
+        s.cap.c.style.top = (cfg.capTop || 1420) + 'px';
+    }, (lt, t, root) => {
+        const s = root.s;
+        drawHead(s.h, lt);
+        s.cards.forEach((c, i) => slideIn(c, lt, .45 + i * .3, i % 2 ? -1100 : 1100));
+        if (s.note) { const p = enter(lt, cfg.noteAt || 1.9, .4, ease.back); set(s.note, { o: Math.min(1, p * 2), y: (1 - p) * 60 }); }
+        for (const st of s.stamps) if (st.el) KHC.drawStamp(st.el, lt, st.at);
+        KHC.drawCaption(s.cap, lt, cfg.capAt || 3.0);
+    });
+}
+
+// ================================================================ CENAS
+// 0–4,5 · Abertura
+KHC.scene(0, 4.5, root => {
+    const s = root.s = {};
+    s.logo = el('img', 'big-logo', root); s.logo.src = LEAGUE.khc.crest;
+    s.px = el('div', 'awards-px', root, 'AWARDS');
+    s.l1 = el('div', 'open-l', root, 'Semana 15'); s.l1.style.top = '800px';
+    s.l2 = el('div', 'open-l o', root, 'Playoffs.'); s.l2.style.top = '910px';
+    s.chip = el('div', 'week-chip', root, '10 ELIMINADOS · 1 FINAL DEFINIDA');
+    s.sub = el('div', 'open-sub', root, 'Os playoffs começaram —<br>e já <b>caiu favorito</b>.');
+    s.boot = el('div', 'boot', root);
+}, (lt, t, root) => {
+    const s = root.s;
+    const b = prog(lt, 0, .16);
+    set(s.boot, { o: 1 - b, sy: lerp(.004, 1, ease.out(b)) });
+    const lp = enter(lt, .05, .6, ease.elastic); set(s.logo, { s: lp, r: (1 - lp) * 20 });
+    set(s.px, { o: lt < 1.2 ? blink(lt, .15) : 1 });
+    [s.l1, s.l2].forEach((e, i) => { const p = enter(lt, .25 + i * .18, .35, ease.back); set(e, { o: Math.min(1, p * 2), y: (1 - p) * 80 }); });
+    const c = enter(lt, 1.3, .3, ease.back); set(s.chip, { o: c, s: lerp(1.6, 1, c) });
+    const sb = enter(lt, 1.9, .4); set(s.sub, { o: sb, y: (1 - sb) * 30 });
+});
+
+// 4,5–13,5 · Eliminados da Série A
+leagueScene(4.5, 9, {
+    league: 'serie-a', kicker: 'ELIMINADOS NAS QUARTAS', title: 'Série A', px: 'O FAVORITO TOMOU 179',
+    matches: [
+        { hot: true,
+          a: tm('Timbatível', 'serie-a', '4º · 7–7 · <span class="out">ELIMINADO</span>', '112,84', 'lose'),
+          b: tm('Fofura e Fé', 'serie-a', '5º · 7–7 · maior placar da A', '179,76', 'win') },
+        { a: tm('سانتا کروز', 'serie-a', '6º · 7–7 · <span class="out">ELIMINADO</span>', '113,74', 'lose', 'Santa Cruz'),
+          b: tm('Imperius Rex FC', 'serie-a', '3º · 8–6 · <b>o Ditador</b>', '162,76', 'win') },
+    ],
+    stamps: [
+        { on: 0, text: 'Favorito caiu', at: 2.2 },
+        { on: 1, text: 'Decreto cumprido', at: 3.6 },
+    ],
+    note: 'O Ditador Rique Infantinno segue vivo: <b>decreto de semifinal assinado</b>, Santa Cruz despachado.<small>O Vigarista ganhou o jogo dele. Depois de rebaixado. O plano era perfeito.</small>',
+    noteAt: 4.4,
+    caption: ['Timbatível era o favorito.', 'A Fofura fez 179 e nem olhou.'], capAt: 5.6,
+});
+
+// 13,5–21 · Eliminados da Série B
+leagueScene(13.5, 7.5, {
+    league: 'serie-b', kicker: 'ELIMINADOS NAS QUARTAS', title: 'Série B', px: 'SEM ZEBRA NA B',
+    matches: [
+        { a: tm('Explosion Raiders', 'serie-b', '5º · 8–6 · <span class="out">ELIMINADO</span>', '135,36', 'lose'),
+          b: tm('SiaraBigheads', 'serie-b', '4º · 8–6', '171,38', 'win') },
+        { a: tm('alb2106', 'serie-b', '6º · 7–7 · <span class="out">ELIMINADO</span>', '148,66', 'lose'),
+          b: tm('Quack Attack', 'serie-b', '3º · 9–5', '164,80', 'win') },
+    ],
+    stamps: [{ on: 'note', text: 'Segue lanterna', at: 3.8 }],
+    note: 'E o <b>Ceará Dolphins</b> perdeu de novo: 112 a 116 pro BigFieldMS.<small>Lanterna, rebaixado pra C e fiel ao roteiro.</small>',
+    noteAt: 2.6, noteRed: true,
+    caption: ['Na B, nada de zebra.', 'SiaraBigheads e Quack avançam.'], capAt: 4.6,
+});
+
+// 21–27,5 · Eliminados da Série C
+leagueScene(21, 6.5, {
+    league: 'serie-c', kicker: 'ELIMINADOS NAS QUARTAS', title: 'Série C', px: 'O MANGUE APAGOU O FOGO',
+    matches: [
+        { a: tm('Fogo na Bomba', 'serie-c', '5º · 7–7 · <span class="out">ELIMINADO</span>', '124,16', 'lose'),
+          b: tm('Mangue Chiefs 🦀', 'serie-c', '4º · 8–6', '160,64', 'win', 'Mangue Chiefs') },
+        { a: tm('086 Football', 'serie-c', '6º · 7–7 · <span class="out">ELIMINADO</span>', '120,72', 'lose'),
+          b: tm('DMK Steel Curtain', 'serie-c', '3º · 8–6', '151,06', 'win') },
+    ],
+    stamps: [{ on: 0, text: 'Apagou o fogo', at: 2.4 }],
+    note: 'Nenhum favorito caiu na C: <b>os seeds maiores avançaram</b>.<small>A Cortina de Aço fechou no 086 Football.</small>',
+    noteAt: 3.2,
+    caption: ['Mangue apagou o Fogo na Bomba.', 'E a Cortina fechou no 086.'], capAt: 4.2,
+});
+
+// 27,5–35 · Eliminados da Série D
+leagueScene(27.5, 7.5, {
+    league: 'serie-d', kicker: 'ELIMINADOS NAS QUARTAS', title: 'Série D', px: '191 PONTOS NO FAVORITO',
+    matches: [
+        { hot: true,
+          a: tm('LeandroGaucho', 'serie-d', '4º · 9–5 · <span class="out">ELIMINADO</span>', '148,28', 'lose'),
+          b: tm('Elieser', 'serie-d', '5º · 6–8 · <b>maior placar</b>', '191,68', 'win') },
+        { a: tm('Claudianosilva', 'serie-d', '6º · 6–8 · <span class="out">ELIMINADO</span>', '123,22', 'lose'),
+          b: tm('Green N Gold', 'serie-d', '3º · 9–5', '161,14', 'win') },
+    ],
+    stamps: [
+        { on: 0, text: '191!', at: 2.2 },
+        { on: 'note', text: 'Favorito caiu', at: 4.2 },
+    ],
+    note: 'O <b>Vaquito</b> viu os 191 da arquibancada: o New England Patriotas, 1º da D, espera o Elieser na semi.<small>Que se prepare.</small>',
+    noteAt: 3.2,
+    caption: ['Na D, caiu favorito.', 'Elieser meteu 191 no Leandro.'], capAt: 5.0,
+});
+
+// 35–45,5 · Eliminados da Elite — o clímax
+leagueScene(35, 10.5, {
+    league: 'elite', kicker: 'ELIMINADOS NAS SEMIS', title: 'Elite', px: 'CAIU O FAVORITO DOS FAVORITOS',
+    matches: [
+        { hot: true,
+          a: tm('GORDINHAS AJEITADAS', 'elite', '1º · 12–2 · <span class="out">FORA DA FINAL</span>', '145,46', 'lose'),
+          b: tm('Diogoashura', 'elite', '4º · 7–7 · <b>rebaixado na A</b>', '155,98', 'win') },
+        { note: 'REVANCHE LOS POLLOS × POKER: MESMO VENCEDOR',
+          a: tm('Poker do Neymar', 'elite', '3º · 8–6 · <span class="out">FORA DA FINAL</span>', '136,48', 'lose'),
+          b: tm('Los Pollos Hermanos', 'elite', '2º · 11–3', '163,64', 'win') },
+    ],
+    stamps: [
+        { on: 0, text: '12–2 e fora', at: 2.6 },
+        { on: 'note', text: 'Caiu e foi pra final', at: 5.4 },
+    ],
+    note: 'Quem derrubou as Gordinhas? O <b>Diogoashura</b>: rebaixado na Série A, finalista na Elite.<small>O Poker também caiu: 163 a 136 pros Los Pollos.</small>',
+    noteAt: 4.2, noteRed: true,
+    caption: ['E na Elite… caiu O favorito.', 'As Gordinhas, 12–2, fora.'], capAt: 6.6,
+});
+
+// 45,5–53 · Semifinais da Série A
+leagueScene(45.5, 7.5, {
+    league: 'serie-a', kicker: 'SEMIFINAIS · SEMANA 16', title: 'Série A', px: 'UM DONO CAI — OU OS DOIS',
+    matches: [
+        { hot: true, vs: true, note: 'REEDIÇÃO DA FINAL DA A DE 2025 · SATANÁS CAMPEÃO',
+          a: av('Public Enemy #1', 'assets/avatars/elite-1134186504622018560.jpg', '1º · bye · <b>o Satanás</b>'),
+          b: tm('Fofura e Fé', 'serie-a', '5º · fez 179,76 nas quartas') },
+        { vs: true,
+          a: av('VoliBEARS', 'assets/avatars/serie-a-871897050596487168.jpg', '2º · bye · 10–4'),
+          b: tm('Imperius Rex FC', 'serie-a', '3º · <b>o Ditador</b>') },
+    ],
+    stamps: [{ on: 0, text: 'Pacto em teste', at: 3.0, top: 196 }],
+    note: 'O Satanás ganhou aquela final. A Fofura quer a revanche: <b>o pacto vai ser testado</b>.<small>E o Ditador encara o VoliBEARS.</small>',
+    noteAt: 3.8, noteRed: true,
+    caption: ['Semana 16, semifinais da A.', 'Reedição da final de 2025.'], capAt: 5.0,
+});
+
+// 53–58,5 · Semifinais da Série B
+leagueScene(53, 5.5, {
+    league: 'serie-b', kicker: 'SEMIFINAIS · SEMANA 16', title: 'Série B', px: 'GORDINHAS EM DUAS FRENTES',
+    matches: [
+        { vs: true,
+          a: av('RegisCarrara', 'assets/avatars/serie-b-1136697134088196096.jpg', '1º · bye · 12–2'),
+          b: tm('SiaraBigheads', 'serie-b', '4º · 171,38 nas quartas') },
+        { vs: true,
+          a: av('GORDINHAS AJEITADAS', 'assets/avatars/serie-b-464634604888780800.jpg', '2º · bye · 9–5'),
+          b: tm('Quack Attack', 'serie-b', '3º · 164,80 nas quartas') },
+    ],
+    note: 'As Gordinhas jogam <b>duas frentes</b>: semifinal na B e o 3º lugar na Elite.<small>RegisCarrara: semifinal sem logo não pode. Crie um logo, por favor.</small>',
+    noteAt: 2.4,
+    caption: ['Na B, os byes voltam.', 'RegisCarrara e Gordinhas.'], capAt: 3.6,
+});
+
+// 58,5–64 · Semifinais da Série C
+leagueScene(58.5, 5.5, {
+    league: 'serie-c', kicker: 'SEMIFINAIS · SEMANA 16', title: 'Série C', px: 'GUERRA DE CHIEFS',
+    matches: [
+        { hot: true, vs: true,
+          a: av('San Andreas Chiefs', 'assets/avatars/serie-c-1125183919432884224.jpg', '1º · bye · 11–3'),
+          b: tm('Mangue Chiefs 🦀', 'serie-c', '4º · 160,64 nas quartas', null, null, 'Mangue Chiefs') },
+        { vs: true,
+          a: av('joaoW7', 'assets/avatars/serie-c-1259716461769789440.jpg', '2º · bye · 11–3'),
+          b: tm('DMK Steel Curtain', 'serie-c', '3º · 151,06 nas quartas') },
+    ],
+    note: 'Guerra de Chiefs no card de cima.<small>San Andreas: semifinal sem logo não pode. Crie um logo, por favor.</small>',
+    noteAt: 2.4,
+    caption: ['Na C, os byes voltam.', 'San Andreas e joaoW7.'], capAt: 3.6,
+});
+
+// 64–69,5 · Semifinais da Série D
+leagueScene(64, 5.5, {
+    league: 'serie-d', kicker: 'SEMIFINAIS · SEMANA 16', title: 'Série D', px: 'O VAQUITO RECEBE OS 191',
+    matches: [
+        { hot: true, vs: true,
+          a: av('New England Patriotas', 'assets/avatars/serie-d-1351675581627891712.jpg', '1º · bye · <b>o Vaquito</b>'),
+          b: tm('Elieser', 'serie-d', '5º · <b>191,68 nas quartas</b>') },
+        { vs: true,
+          a: av('VitorM05', 'assets/avatars/serie-d-695043304307359744.jpg', '2º · bye · 10–4'),
+          b: tm('Green N Gold', 'serie-d', '3º · 161,14 nas quartas') },
+    ],
+    note: 'O Vaquito recebe o Elieser dos 191.<small>VitorM05 e Green N Gold fazem a outra semi.</small>',
+    noteAt: 2.4,
+    caption: ['Na D, semi de respeito.', 'Vaquito contra os 191.'], capAt: 3.6,
+});
+
+// 69,5–77,5 · Fecho: a primeira final da Elite
+KHC.scene(69.5, 77.5, root => {
+    const s = root.s = {};
+    KHC.hud(root, 'AWARDS · SEMANA 15', []);
+    s.k = el('div', 'end-k', root, 'SEMANA 16');
+    s.l1 = el('div', 'end-1', root, 'A primeira<br>final da Elite');
+    const box = el('div', 'matches', root); box.style.top = '880px';
+    s.card = matchCard(box, { hot: true, final: true, vs: true,
+        a: tm('Los Pollos Hermanos', 'elite', '2º · 11–3'),
+        b: tm('Diogoashura', 'elite', '4º · 7–7 · <b>caiu de série</b>') }, 'elite');
+    s.note = el('div', 'note', root,
+        '3º lugar: <b>GORDINHAS AJEITADAS × Poker do Neymar</b>.<small>O time que caiu de série subiu pra final.</small>');
+    s.note.style.top = '1240px';
+    s.st = KHC.stamp(s.card, 'A primeira final', { top: -34, right: 24, rot: -3 });
+    s.cap = KHC.caption(root, 'Los Pollos × Diogoashura.', 'Quem levanta o 1º troféu?');
+    s.cap.c.style.top = '1540px';
+}, (lt, t, root) => {
+    const s = root.s;
+    set(s.k, { o: enter(lt, .1, .3) });
+    const a = enter(lt, .3, .4, ease.back); set(s.l1, { o: Math.min(1, a * 2), y: (1 - a) * 80 });
+    slideIn(s.card, lt, 1.2);
+    KHC.drawStamp(s.st, lt, 2.4);
+    const p = enter(lt, 3.2, .4, ease.back); set(s.note, { o: Math.min(1, p * 2), y: (1 - p) * 60 });
+    KHC.drawCaption(s.cap, lt, 4.4);
+});
+
+[[4.5, 'serie-a'], [13.5, 'serie-b'], [21, 'serie-c'], [27.5, 'serie-d'], [35, 'elite'],
+ [45.5, 'serie-a'], [53, 'serie-b'], [58.5, 'serie-c'], [64, 'serie-d'], [69.5, 'elite']]
+    .forEach(([p, lg]) => KHC.wipe(p, lg));
+KHC.fadeOut(77.05, 77.5);
+
+// Pausas de leitura (tempo da timeline, duração). A mesma lista está em
+// scripts/trilha/2026/awards15.py.
+KHC.hold([[12.9, 1.2], [20.4, 1.0], [26.9, 1.0], [34.4, 1.2], [44.9, 1.6],
+          [52.4, 1.2], [57.9, 0.9], [63.4, 0.9], [68.9, 0.9], [76.9, 0.8]]);
+
+KHC.start(77.5);
+await window.ready();
+window.loaded = true;
+})();
+</script>
+</body>
+</html>
