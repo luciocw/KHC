@@ -15,7 +15,7 @@ Gerado por `scripts/derive-season.mjs`. Não edite à mão.
   id: 2025, status: 'final',
   series: [                       // uma por liga; Guilhotina com kind 'guillotine', Copa com kind 'cup'
     { id: 'A', name: 'KHC Serie A', teams: [
-      { rank, rosterId, userId, user, team, avatarId, w, l, t?, pts, ptsAgainst, ppts, trophy?, cut? }
+      { rank, rosterId, userId, user, team, avatarId, w, l, t?, pts, ptsAgainst, ppts, trophy?, relegated?, cut? }   // relegated: caiu (regra do ano)
     ] }
   ],
   rounds: {                       // por liga (menos a Guilhotina)

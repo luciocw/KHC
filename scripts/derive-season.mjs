@@ -7,6 +7,10 @@
 //     winners_bracket), 5º e 6º pela disputa do 5º lugar (se houver), o resto
 //     pela temporada regular (vitórias, depois pontos). Troféus gold /
 //     silver / bronze / fourth para o top 4.
+//   - Rebaixados (`relegated: true`) nas séries com outra abaixo, pela regra do
+//     ano (rules.relegation em js/config.js): 'table' = os últimos da
+//     temporada regular; 'playoff' = perdedores da 1ª rodada do mata-mata da
+//     queda (losers_bracket do Sleeper, como em 2025).
 //   - Guilhotina (kind: 'guillotine'): o último sobrevivente em 1º, depois
 //     quem caiu mais tarde (settings.eliminated). Sem troféu nem Pontos KHC
 //     (liga avulsa); sem V–D; `cut` = rodada do corte (0 = sobrevivente).
@@ -103,13 +107,16 @@ function podiumFromBracket(bracket, name) {
 }
 
 /** Uma liga da temporada → série do snapshot. */
-async function deriveLeague(league) {
+async function deriveLeague(league, cfg) {
     const meta = SERIES_META[league.tier];
     if (!meta) throw new Error(`Tier desconhecido em js/config.js: ${league.tier}`);
     const base = `${API}/${league.id}`;
     const [users, rosters, bracket] = await Promise.all([
         fetchJson(`${base}/users`), fetchJson(`${base}/rosters`), fetchJson(`${base}/winners_bracket`)
     ]);
+    // a série mais baixa da temporada não rebaixa
+    const regular = cfg.leagues.map(l => l.tier).filter(isRegularSeries).sort((a, b) => TIER_ORDER.indexOf(a) - TIER_ORDER.indexOf(b));
+    const relegates = isRegularSeries(league.tier) && league.tier !== regular[regular.length - 1];
     const userById = new Map(users.map(u => [u.user_id, u]));
     const rows = rosters.map(r => rowOf(r, userById));
     // rosterId fica (o site monta a temporada fechada só com este arquivo)
@@ -144,7 +151,14 @@ async function deriveLeague(league) {
         .filter(r => !podium.includes(r.rosterId) && !placed.includes(r.rosterId))
         .sort((a, b) => (b.w - a.w) || (b.pts - a.pts))
         .map((r, i) => ({ rank: 5 + placed.length + i, ...clean(r) }));
-    return { id: meta.id, name: league.name, teams: [...top, ...mid, ...rest] };
+    const teams = [...top, ...mid, ...rest];
+    // rebaixados pela regra do ano (relegated: true no arquivo)
+    if (relegates) {
+        const losers = cfg.rules.relegation === 'playoff' ? await fetchJson(`${base}/losers_bracket`) : [];
+        const down = relegatedRosters(cfg.rules, teams, losers);
+        teams.forEach(t => { if (down.includes(t.rosterId)) t.relegated = true; });
+    }
+    return { id: meta.id, name: league.name, teams };
 }
 
 /**
@@ -265,7 +279,7 @@ async function main() {
     const series = [];
     for (const league of leagues) {
         console.log(`  → ${league.name} (${league.id})`);
-        series.push(await deriveLeague(league));
+        series.push(await deriveLeague(league, cfg));
     }
     // confrontos semana a semana: Rodada, Chaveamento, Copa e Champions KHC sem Sleeper
     console.log('  → confrontos semana a semana');

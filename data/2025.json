@@ -99,7 +99,8 @@
           "l": 8,
           "pts": 1807.16,
           "ptsAgainst": 1876.4,
-          "ppts": 2151.44
+          "ppts": 2151.44,
+          "relegated": true
         },
         {
           "rank": 8,
@@ -112,7 +113,8 @@
           "l": 9,
           "pts": 1762.26,
           "ptsAgainst": 2054.42,
-          "ppts": 2011.92
+          "ppts": 2011.92,
+          "relegated": true
         },
         {
           "rank": 9,

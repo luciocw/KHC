@@ -42,7 +42,7 @@ function getFinalStandingsIndex() {
         season.series.forEach(srs => {
             idx[srs.name] = {};
             (srs.teams || []).forEach(t => {
-                const entry = { rank: t.rank, trophy: t.trophy || null };
+                const entry = { rank: t.rank, trophy: t.trophy || null, relegated: !!t.relegated };
                 if (t.userId) idx[srs.name][`id:${t.userId}`] = entry;
                 idx[srs.name][t.user] = entry;
             });
@@ -143,15 +143,16 @@ function zonesFor(tier, finalized) {
  * Compartilhado pela tabela e pela exportação em imagem.
  * @returns {{zone: (''|'promo'|'playoff'|'releg'), cut: (''|'promo'|'playoff'|'releg')}}
  */
-function zoneOf(i, n, z) {
+function zoneOf(i, n, z, relegated) {
     let zone = '';
     if (i < z.up) zone = 'promo';
-    else if (z.down && i >= n - z.down) zone = 'releg';
+    // temporada fechada: quem caiu vem marcado no arquivo (a regra muda por ano)
+    else if (z.down && (z.marked ? relegated : i >= n - z.down)) zone = 'releg';
     else if (i < z.playoff) zone = 'playoff';
 
     let cut = '';
     if (z.up && i === z.up - 1) cut = 'promo';
-    else if (z.down && i === n - z.down - 1) cut = 'releg';
+    else if (z.down && !z.marked && i === n - z.down - 1) cut = 'releg';
     else if (i === z.playoff - 1 && z.playoff < n) cut = 'playoff';
     return { zone, cut };
 }
@@ -162,7 +163,7 @@ function zoneOf(i, n, z) {
  */
 function buildStandingsRow(t, i, n, z, finalEntry, chances) {
     const pos = i + 1;
-    const { zone, cut } = zoneOf(i, n, z);
+    const { zone, cut } = zoneOf(i, n, z, finalEntry && finalEntry.relegated);
     const trophy = finalEntry && finalEntry.trophy;
     const posCell = trophy ? medalHTML(pos) : `<span class="pos">${pos}</span>`;
     const wins = sanitizeNumber(t.wins, 0, VALIDATION.MAX_WINS);
@@ -293,7 +294,10 @@ function standingsModel(league) {
     const subtitle = finalized
         ? `${teams.length} times · classificação final ${appState.season}`
         : `${teams.length} times · ${weekLabel() || (isSeasonOver() ? 'Temporada encerrada' : 'Temporada em andamento')} · PPR`;
-    return { tier, meta: SERIES_META[tier], teams, z: zonesFor(tier, finalized), finalized, seriesIdx, subtitle, view, odds, chancesAvailable };
+    const z = zonesFor(tier, finalized);
+    // temporada fechada com os rebaixados marcados no arquivo
+    if (finalized && seriesIdx && Object.values(seriesIdx).some(e => e.relegated)) z.marked = true;
+    return { tier, meta: SERIES_META[tier], teams, z, finalized, seriesIdx, subtitle, view, odds, chancesAvailable };
 }
 
 /**

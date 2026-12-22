@@ -13,9 +13,13 @@
 //   promote / relegate  quantos sobem / descem entre séries vizinhas
 //   playoffTeams        classificados aos playoffs nas séries regulares
 //   elitePlayoffTeams   classificados aos playoffs da KHC Elite
+//   relegation          como se decide quem cai (a regra mudou de 2025 para 2026):
+//                       'table'   → os `relegate` últimos da temporada regular (2026+)
+//                       'playoff' → mata-mata da queda entre os de fora dos playoffs
+//                                   (2025: 7º×10º e 8º×9º na semana 15; quem perde cai)
 const KHC_CONFIG = {
     '2025': {
-        rules: { promote: 2, relegate: 2, playoffTeams: 6, elitePlayoffTeams: 4 },
+        rules: { promote: 2, relegate: 2, playoffTeams: 6, elitePlayoffTeams: 4, relegation: 'playoff' },
         leagues: [
             { id: '1245850693172998144', name: 'KHC Serie A', tier: 'serie-a' },
             { id: '1249749216419397632', name: 'KHC Serie B', tier: 'serie-b' },
@@ -24,7 +28,7 @@ const KHC_CONFIG = {
     // 2027: ao criar este bloco, ver o checklist em COMECE-AQUI.md
     // (Pendências): Champions oficial e o pódio dela no fechamento.
     '2026': {
-        rules: { promote: 3, relegate: 3, playoffTeams: 6, elitePlayoffTeams: 4 },
+        rules: { promote: 3, relegate: 3, playoffTeams: 6, elitePlayoffTeams: 4, relegation: 'table' },
         leagues: [
             { id: '1370091532551487488', name: 'KHC Elite',   tier: 'elite' },
             { id: '1370032392135274496', name: 'KHC Serie A', tier: 'serie-a' },

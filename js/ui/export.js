@@ -272,7 +272,8 @@ async function drawStandingsCanvas(league) {
 
     // Linhas
     m.teams.forEach((t, i) => {
-        const { zone, cut } = zoneOf(i, n, m.z);
+        const fe = finalEntryOf(m.seriesIdx, t);
+        const { zone, cut } = zoneOf(i, n, m.z, fe && fe.relegated);
         const top = y + i * ROW_H;
         const mid = top + ROW_H / 2;
         if (zone === 'promo' || zone === 'releg') {

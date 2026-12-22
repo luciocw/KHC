@@ -765,6 +765,28 @@ function legendsAggregator(seasons, currentNames = {}) {
  * @returns {Career}
  */
 /**
+ * Quem caiu numa série regular fechada, pela regra do ano (rules.relegation):
+ *   - 'playoff': mata-mata da queda (losers_bracket do Sleeper, "toilet bowl"):
+ *     quem perde na 1ª rodada avança nele (campo `w`) e cai;
+ *   - 'table' (padrão): os `relegate` últimos da classificação final (do 7º
+ *     em diante a ordem é a da temporada regular).
+ * @param {{relegation?: string, relegate?: number}} rules
+ * @param {Array<{rank:number, rosterId:number}>} teams  classificação final
+ * @param {Array<{r:number, w:number}>} [losersBracket]
+ * @returns {number[]} rosterIds dos rebaixados
+ */
+function relegatedRosters(rules, teams, losersBracket) {
+    const n = (rules && rules.relegate) || 0;
+    if (!n) return [];
+    if (rules.relegation === 'playoff') {
+        const out = (losersBracket || []).filter(g => g.r === 1 && Number.isInteger(g.w)).map(g => g.w);
+        if (out.length !== n) throw new Error(`mata-mata da queda: ${out.length} rebaixados (esperado ${n})`);
+        return out;
+    }
+    return teams.slice().sort((a, b) => a.rank - b.rank).slice(-n).map(t => t.rosterId);
+}
+
+/**
  * Acessos e rebaixamentos de fato, pela série em que o jogador estava no ano
  * seguinte (não pela tabela: em 2025 a queda não foi só pela classificação).
  * Compara só as divisões (A–F); Elite, Guilhotina e Copa ficam de fora.
