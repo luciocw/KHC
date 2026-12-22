@@ -88,8 +88,8 @@ function searchResultsHTML(query) {
     if (foldText(query).length < 2) return '';
     const list = searchPlayers(query);
     if (!list.length) return '<p class="psearch__empty">Ninguém com esse nome. Tente o usuário do Sleeper ou o nome do time.</p>';
-    return `<ul class="psearch__list" role="listbox" aria-label="Jogadores encontrados">${list.map(p => `<li>
-            <button type="button" class="psearch__item" role="option" data-user="${escapeHtml(p.user)}">
+    return `<ul class="psearch__list" aria-label="Jogadores encontrados">${list.map(p => `<li>
+            <button type="button" class="psearch__item" data-user="${escapeHtml(p.user)}">
                 ${avatarHTML({ avatarId: p.avatar, name: p.team || p.user })}
                 <span class="grow"><b dir="auto">${escapeHtml(p.user)}</b><small dir="auto">${escapeHtml(p.team || '')}</small></span>
                 ${p.tiers.length ? `<span class="psearch__pills">${p.tiers.map(seriesPillHTML).join('')}</span>` : ''}
@@ -107,9 +107,9 @@ function playerSearchHTML() {
     return `<div class="psearch" role="search">
         <label class="psearch__field">
             <span data-icon="search" data-size="18"></span>
-            <span class="sr-only">Buscar jogador</span>
+            <span class="sr-only">Buscar jogador pelo usuário do Sleeper ou nome do time</span>
             <input type="search" id="playerSearch" autocomplete="off" spellcheck="false"
-                placeholder="Como estou na KHC? Digite seu usuário do Sleeper" enterkeyhint="search">
+                placeholder="Como estou na KHC? Busque aqui" enterkeyhint="search">
         </label>
         ${me ? `<button type="button" class="btn psearch__me" data-user="${escapeHtml(me)}">Minha situação</button>` : ''}
         <div class="psearch__results" id="playerSearchResults" aria-live="polite"></div>

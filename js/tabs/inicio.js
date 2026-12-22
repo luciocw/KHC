@@ -5,8 +5,8 @@
 //     textura nas cores da liga e o escudo grande; título condensado enorme.
 //     Passa sozinho pelos slides (resumo da semana, Elite, divisões A–F,
 //     Champions KHC)
-//     com contador "01 / 07", setas e barra de progresso; pausa ao tocar e
-//     não anda sozinho com "reduzir movimento".
+//     com contador "01 / 07", setas e barra de progresso; para ao
+//     tocar numa seta ou card (e pausa com mouse ou foco em cima) e não anda sozinho com "reduzir movimento".
 //   - Cards em carrossel sobre o destaque: tocar abre o slide; o botão do
 //     slide leva à tabela.
 //   - "Minha KHC" (inspirado no menu circular): o jogador lembrado no centro
@@ -26,6 +26,12 @@ function hubCurrentWeek() {
     const st = appState.nflState;
     if (!st || String(st.season) !== String(appState.season) || isSeasonFinalized()) return 0;
     return sanitizeNumber(st.display_week, 0, 30, 0);
+}
+
+/** A semana mostrada já fechou? (o Sleeper vira `week` antes de `display_week`) */
+function hubWeekClosed() {
+    const st = appState.nflState;
+    return !!st && sanitizeNumber(st.week, 0, 30, 0) > hubCurrentWeek();
 }
 
 /** Limpa o destaque da semana (o Atualizar busca de novo). */
@@ -66,7 +72,7 @@ function hubSlides() {
         eyebrow: `Temporada ${appState.season} · ${label}`,
         title: week ? `Semana ${week}` : 'KHC',
         text: wk && wk.status === 'ready' && wk.top
-            ? `Maior pontuação até agora: ${wk.top.team.teamName} (${SERIES_META[wk.top.tier].short}), ${fmtPts(wk.top.pts)} pts.`
+            ? `Maior pontuação ${hubWeekClosed() ? 'da semana' : 'até agora'}: ${wk.top.team.teamName} (${SERIES_META[wk.top.tier].short}), ${fmtPts(wk.top.pts)} pts.`
             : 'Placares, tabelas, chances e a Champions da turma, num lugar só.',
         cta: { text: 'Ver a rodada', href: hashFor('rodada', appState.season, 'serie-a') },
         card: { title: 'Resumo da semana', sub: wk && wk.top ? `Destaque: ${wk.top.team.teamName}` : label }
@@ -242,7 +248,7 @@ function renderHub() {
     const i = ((appState.hubSlide || 0) % slides.length + slides.length) % slides.length;
     appState.hubSlide = i;
     return `
-        <section class="hub-hero" data-league="${slides[i].league}" aria-roledescription="carrossel" aria-label="Destaques">
+        <section class="hub-hero" data-league="${slides[i].league}"${appState.hubPaused ? ' data-paused="1"' : ''} aria-roledescription="carrossel" aria-label="Destaques">
             ${hubHeroHTML(slides, i)}
             <div class="hub-cards" role="group" aria-label="Escolher destaque">${hubCardsHTML(slides, i)}</div>
         </section>
@@ -258,10 +264,14 @@ function hubGo(index) {
     const i = ((index % slides.length) + slides.length) % slides.length;
     appState.hubSlide = i;
     hero.setAttribute('data-league', slides[i].league);
+    if (appState.hubPaused) hero.dataset.paused = '1';
     const swap = () => {
+        // a seta tocada é recriada: devolve o foco a ela
+        const step = hero.contains(document.activeElement) && document.activeElement.getAttribute('data-hub-step');
         hero.querySelectorAll('.hub-hero__bg, .hub-hero__content, .hub-hero__nav').forEach(el => el.remove());
         hero.insertAdjacentHTML('afterbegin', hubHeroHTML(slides, i));
         renderIcons(hero);
+        if (step) hero.querySelector(`[data-hub-step="${step}"]`).focus({ preventScroll: true });
         hero.querySelectorAll('.hub-card').forEach((c, k) => {
             c.classList.toggle('is-active', k === i);
             c.setAttribute('aria-pressed', String(k === i));
@@ -286,11 +296,11 @@ function hubStartTimer() {
     _hubTimer = null;
     if (appState.tab !== 'hub' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const hero = document.querySelector('.hub-hero');
-    if (!hero || hero.dataset.paused) return;
+    if (!hero || appState.hubPaused) return;
     _hubTimer = setInterval(() => {
         const h = document.querySelector('.hub-hero');
         if (appState.tab !== 'hub' || !h) { clearInterval(_hubTimer); return; }
-        if (h.matches(':hover') || h.dataset.paused) return;   // pausado enquanto a pessoa olha
+        if (h.matches(':hover') || h.matches(':focus-within') || appState.hubPaused) return;   // pausado enquanto a pessoa olha
         hubGo((appState.hubSlide || 0) + 1);
     }, HUB_INTERVAL_MS);
 }

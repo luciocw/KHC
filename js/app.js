@@ -116,7 +116,8 @@ function applyHash(opts = {}) {
         return;
     }
 
-    if (isPlayerDrawerOpen()) closePlayerDrawer();
+    // Voltar do navegador com o perfil aberto: só fecha, a tela por baixo é a mesma
+    if (isPlayerDrawerOpen() && closePlayerDrawer({ keepUrl: true })) return;
 
     const prevSeason = appState.season;
     const prevTab = appState.tab;
@@ -194,11 +195,17 @@ function renderShell() {
     renderIcons(document.getElementById(DOM_IDS.BOTTOM_NAV));
 }
 
+/** "há 3 min" desde a última carga. */
+function agoText() {
+    return appState.lastUpdated ? formatTimeAgo(Date.now() - appState.lastUpdated) : '';
+}
+
 /** Pílula de status: semana / encerrada / cache / erro / carregando. */
 function renderStatus() {
     const el = document.getElementById(DOM_IDS.STATUS);
     const finalized = isSeasonFinalized();
-    const ago = appState.lastUpdated ? formatTimeAgo(Date.now() - appState.lastUpdated) : '';
+    // aria-live="off": o relógio muda sozinho e não deve ser anunciado
+    const ago = `<small class="status__ago" aria-live="off">${agoText()}</small>`;
     const refresh = `<button type="button" data-action="reload" aria-label="Atualizar dados">${IconRegistry.refresh({ size: 16 })}</button>`;
 
     let cls = 'status';
@@ -215,12 +222,12 @@ function renderStatus() {
     } else if (isSeasonOver()) {
         // acabou no campo, falta gravar o histórico (derive-season.mjs)
         cls += ' is-final';
-        html = `<i class="dot"></i><b>Temporada encerrada</b><small>${ago}</small>${refresh}`;
+        html = `<i class="dot"></i><b>Temporada encerrada</b>${ago}${refresh}`;
     } else if (appState.isFromCache) {
         cls += ' is-stale';
-        html = `<i class="dot"></i><b>Dados em cache</b><small>${ago}</small>${refresh}`;
+        html = `<i class="dot"></i><b>Dados em cache</b>${ago}${refresh}`;
     } else {
-        html = `<i class="dot"></i><b>${escapeHtml(weekLabel() || 'Temporada em andamento')}</b><small>${ago}</small>${refresh}`;
+        html = `<i class="dot"></i><b>${escapeHtml(weekLabel() || 'Temporada em andamento')}</b>${ago}${refresh}`;
     }
     el.className = cls;
     el.innerHTML = html;
@@ -230,6 +237,43 @@ function renderStatus() {
 function skeletonHTML() {
     const row = '<div class="skeleton-row"><span class="skeleton sk-pos"></span><span class="skeleton sk-avatar"></span><span class="sk-text"><span class="skeleton sk-line"></span><span class="skeleton sk-line sk-line--short"></span></span><span class="skeleton sk-num"></span></div>';
     return `<div class="card" aria-busy="true" aria-label="Carregando">${row.repeat(8)}</div>`;
+}
+
+/**
+ * Seletor que reencontra um elemento depois de redesenhar a tela (id, data-*
+ * ou href), ou null.
+ * @param {Element} el
+ * @returns {string|null}
+ */
+function refindSelector(el) {
+    if (el.id) return `#${CSS.escape(el.id)}`;
+    const attrs = [...el.attributes].filter(a => a.name === 'href' || a.name.startsWith('data-'));
+    return attrs.length ? el.tagName.toLowerCase() + attrs.map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join('') : null;
+}
+
+/**
+ * Guarda o que a pessoa estava fazendo na tela (texto da busca e foco), que
+ * o innerHTML apagaria quando um dado chega depois.
+ * @param {Element} view
+ * @returns {function(): void} devolve tudo depois do redesenho
+ */
+function keepUserState(view) {
+    const search = view.querySelector('#playerSearch');
+    const query = search ? search.value : '';
+    const active = document.activeElement;
+    const focus = active && view.contains(active) ? refindSelector(active) : null;
+    const sel = active === search && search ? [search.selectionStart, search.selectionEnd] : null;
+    return () => {
+        const input = view.querySelector('#playerSearch');
+        if (input && query) {
+            input.value = query;
+            updatePlayerSearch(query);
+        }
+        const el = focus && view.querySelector(focus);
+        if (!el) return;
+        el.focus({ preventScroll: true });
+        if (sel && el === input) input.setSelectionRange(sel[0], sel[1]);
+    };
 }
 
 /** Conteúdo da aba atual. */
@@ -252,8 +296,10 @@ function renderView() {
         html = tab.render();
     }
 
+    const restore = keepUserState(view);
     view.innerHTML = html;
     renderIcons(view);
+    restore();
 
     if (appState.tab === 'hub') hubStartTimer();
 
@@ -360,7 +406,9 @@ async function loadData() {
 // -----------------------------------------------------------------------------
 
 function bindEvents() {
-    window.addEventListener('hashchange', () => applyHash());
+    window.addEventListener('hashchange', () => {
+        if (!isDrawerCloseHash()) applyHash();
+    });
 
     document.addEventListener('click', (e) => {
         const target = e.target instanceof Element ? e.target : null;
@@ -368,13 +416,13 @@ function bindEvents() {
 
         const hubStep = target.closest('[data-hub-step]');
         if (hubStep) {
+            appState.hubPaused = true;   // assumiu o controle: para de passar sozinho
             hubGo((appState.hubSlide || 0) + Number(hubStep.getAttribute('data-hub-step')));
             return;
         }
         const hubCard = target.closest('[data-hub-slide]');
         if (hubCard) {
-            const hero = document.querySelector('.hub-hero');
-            if (hero) hero.dataset.paused = '1';   // escolheu um: para de passar sozinho
+            appState.hubPaused = true;   // escolheu um: para de passar sozinho
             hubGo(Number(hubCard.getAttribute('data-hub-slide')));
             return;
         }
@@ -480,7 +528,8 @@ function bindEvents() {
 
     // Atualiza o "há X min" da pílula de status.
     setInterval(() => {
-        if (appState.loadState === 'ready') renderStatus();
+        const ago = document.querySelector(`#${DOM_IDS.STATUS} .status__ago`);
+        if (ago) ago.textContent = agoText();
     }, STATUS_TICK_MS);
 }
 

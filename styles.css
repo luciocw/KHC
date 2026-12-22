@@ -20,6 +20,8 @@
      === DRAWER ===       perfil do jogador
      === ESTADOS ===      skeleton, erro/vazio, aviso parcial, botão
      === LANDING ===      porta de entrada (1ª visita e #/inicio), js/landing.js
+     === BUSCA DE JOGADOR E SITUAÇÃO ===  busca e resumo do perfil
+     === INÍCIO ===       destaque, cards, Minha KHC e outras ligas (#/hub)
    ============================================================================ */
 
 /* === TOKENS === */
@@ -347,6 +349,8 @@ abbr[title] { text-decoration: none; cursor: help; }
     cursor: pointer;
 }
 .icon-btn:hover { color: var(--text); background: var(--surface-2); }
+/* o span do ícone não herda a altura de linha do texto (o SVG subia) */
+.icon-btn > span, .hub-arrow > span, .psearch__field > span:first-child { display: inline-flex; }
 .icon-btn[aria-current="page"] { color: var(--orange); }
 /* Atalho discreto para "Também na KHC" (fora do menu) */
 .site-header .also-link { width: 36px; }
@@ -896,7 +900,6 @@ abbr[title] { text-decoration: none; cursor: help; }
     display: flex;
     align-items: center;
     gap: var(--s-12);
-    margin-bottom: var(--s-16);
     padding: var(--s-12) var(--s-16);
     border-left: 4px solid var(--accent);
     color: var(--text);
@@ -1174,9 +1177,11 @@ abbr[title] { text-decoration: none; cursor: help; }
     white-space: nowrap;
     overflow: hidden;
 }
+.list-row .meta > * { flex-shrink: 0; }
+.list-row .meta .meta__user { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 /* === POWER === */
-.view-actions { display: flex; justify-content: flex-end; margin-bottom: var(--s-12); }
+.view-actions { display: flex; justify-content: flex-end; }
 .view-actions .export-btn__label { display: inline; }
 .view-actions .export-btn { padding: 0 var(--s-12); }
 
@@ -1427,11 +1432,13 @@ abbr[title] { text-decoration: none; cursor: help; }
 
 /* === REGRAS === */
 .rules {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-    gap: var(--s-12);
+    /* colunas: cartões de alturas muito diferentes, sem buracos entre eles */
+    columns: 340px;
+    column-gap: var(--s-12);
+    margin-bottom: calc(-1 * var(--s-12));
 }
-.rules__intro { margin-bottom: var(--s-16); text-decoration: none; }
+.rules .rule { break-inside: avoid; margin-bottom: var(--s-12); }
+.rules__intro { align-self: flex-start; text-decoration: none; }
 .rule { padding: 18px; }
 .rule__title {
     display: flex;
@@ -1546,6 +1553,8 @@ abbr[title] { text-decoration: none; cursor: help; }
 .history-row .crest { height: 34px; }
 .history-row .grow b { display: block; font-size: var(--fs-14); }
 .history-row__team { font-weight: 400; font-size: var(--fs-12); color: var(--text-3); }
+
+.drawer__title--wrap { white-space: normal; overflow: visible; }
 
 /* === ESTADOS === */
 .skeleton {
@@ -1776,10 +1785,8 @@ abbr[title] { text-decoration: none; cursor: help; }
     .ld-bit { padding: var(--s-32) 28px 36px 0; }
     .ld-bit + .ld-bit { padding-left: 28px; border-top: 0; border-left: 1px solid var(--border); }
     .ld-big { font-size: 84px; }
-    .ld-end { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-    .ld-end__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+    .ld-end__actions { display: flex; flex-wrap: wrap; }
     .ld-end__actions .ld-btn { width: auto; }
-    .ld-verdict { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1820,7 +1827,7 @@ a.situation__row[href]:hover { background: var(--surface-3); }
 .situation__row.is-out { box-shadow: inset 3px 0 0 var(--text-3); }
 .situation__row .crest { height: 28px; width: auto; flex-shrink: 0; }
 
-/* === INÍCIO (protótipo #/hub): destaque com textura, cards e "Minha KHC" === */
+/* === INÍCIO (#/hub): destaque com textura, cards e "Minha KHC" === */
 [data-league="khc"] { --accent: var(--orange); }
 
 .hub-hero {
@@ -1901,7 +1908,7 @@ a.situation__row[href]:hover { background: var(--surface-3); }
 /* cards em carrossel (rolam com o dedo; encaixam) */
 .hub-cards {
     display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-    padding: 0 40px 28px; scrollbar-width: none;
+    padding: 12px 40px 28px; scroll-padding-inline: 40px; scrollbar-width: none;
 }
 .hub-cards::-webkit-scrollbar { display: none; }
 .hub-card {
@@ -1923,7 +1930,7 @@ a.situation__row[href]:hover { background: var(--surface-3); }
 .hub-card.is-active { border-color: var(--accent); transform: translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,.45); }
 
 /* Minha KHC: círculo com as competições em volta */
-.hub-mine { margin-top: var(--s-16); padding: var(--s-24) var(--s-16); }
+.hub-mine { padding: var(--s-24) var(--s-16); }
 .hub-mine--empty h2 { margin: 0 0 6px; }
 .hub-mine--empty p { color: var(--text-2); margin: 0 0 var(--s-12); }
 .hub-orbit { position: relative; height: 440px; max-width: 760px; margin: 0 auto; }
@@ -1970,7 +1977,7 @@ a.situation__row[href]:hover { background: var(--surface-3); }
     .hub-hero__title { font-size: clamp(56px, 18vw, 92px); }
     .hub-hero__nav { padding: 6px 20px 14px; }
     .hub-count { font-size: 30px; }
-    .hub-cards { padding: 0 20px 22px; }
+    .hub-cards { padding: 12px 20px 22px; scroll-padding-inline: 20px; }
     .hub-card { flex-basis: 140px; min-height: 124px; }
     /* Minha KHC no celular: centro em cima, competições em lista em arco suave */
     .hub-orbit { height: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -1983,7 +1990,6 @@ a.situation__row[href]:hover { background: var(--surface-3); }
 }
 
 /* Início: outras ligas */
-.hub-others { margin-top: var(--s-16); }
 .hub-others h2 { margin: 0 0 var(--s-8); }
 .hub-others__list { display: grid; gap: var(--s-8); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .hub-other {

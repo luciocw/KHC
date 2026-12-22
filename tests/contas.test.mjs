@@ -14,7 +14,7 @@ const ctx = vm.createContext({ console });
 vm.runInContext(
     (await readFile(resolve(ROOT, 'js/config.js'), 'utf8')) + '\n' +
     (await readFile(resolve(ROOT, 'js/derivations.js'), 'utf8')) +
-    '\n;globalThis.__t = { archivedCopaScores, archivedLeague, archivedRound, archivedBracket, archivedSettings, drawUclLeague, resolveUcl, uclTable, KHC_POINTS, pointsFor, pointsKindOf, drawCup, cupPhases, resolveCup, legendsAggregator, careerForUser, seriesMovements, relegatedRosters, simulateOdds, seedFrom, buildOddsInput, KHC_CONFIG, zonesForTest: null };',
+    '\n;globalThis.__t = { archivedCopaScores, archivedLeague, archivedRound, archivedBracket, archivedSettings, drawUclLeague, resolveUcl, uclTable, KHC_POINTS, pointsFor, pointsKindOf, drawCup, cupPhases, resolveCup, legendsAggregator, careerForUser, seriesMovements, relegatedRosters, fillBracketWinners, guillotineCuts, guillotineRanking, simulateOdds, seedFrom, buildOddsInput, KHC_CONFIG, zonesForTest: null };',
     ctx
 );
 const T = ctx.__t;
@@ -301,4 +301,95 @@ test('Rebaixados pela regra do ano (2025 mata-mata, 2026 tabela)', () => {
     // 2026+: os 3 últimos da classificação
     const teams = Array.from({ length: 10 }, (_, i) => ({ rank: i + 1, rosterId: 100 + i }));
     assert.deepEqual(plain(T.relegatedRosters(T.KHC_CONFIG['2026'].rules, teams)), [107, 108, 109]);
+});
+
+test('Perfil: sem o ano seguinte vale o rebaixamento gravado; Champions fica fora dos totais', () => {
+    const season = { id: 2030, status: 'final', series: [
+        { id: 'A', name: 'Série A', teams: [{ rank: 9, user: 'x', userId: '1', team: 'X', w: 4, l: 10, pts: 1500, relegated: true }] },
+        { id: 'Copa', name: 'Champions KHC', kind: 'cup', teams: [{ rank: 1, user: 'x', userId: '1', team: 'X', trophy: 'gold' }] }
+    ] };
+    const c = plain(T.careerForUser('x', [season], ['1']));
+    assert.equal(c.history.find(h => h.serie === 'A').relegated, true);
+    assert.equal(c.history.find(h => h.serie === 'Copa').cup, true);
+    assert.equal(c.totalPts, 1500);
+    assert.equal(c.trophies.gold, 1);
+    assert.equal(plain(T.seriesMovements(c.history)).relegations, 1);
+    // no ano seguinte ficou na mesma divisão (abriu vaga): não caiu de fato
+    const stay = plain(T.seriesMovements([...c.history, { season: 2031, serie: 'A' }]));
+    assert.equal(stay.relegations, 0);
+    assert.ok(!stay.history.some(h => h.relegated));
+    // caiu mesmo: conta uma vez só
+    assert.equal(plain(T.seriesMovements([...c.history, { season: 2031, serie: 'B' }])).relegations, 1);
+});
+
+// ---------------------------------------------------------------------------
+// Playoffs: semana encerrada e o Sleeper ainda sem vencedor no chaveamento
+// ---------------------------------------------------------------------------
+
+test('Chaveamento: placar final define quem avança até o Sleeper marcar', () => {
+    const g = (m, r, t1, t2, x = {}) => ({ m, r, p: null, t1, t2, w: null, l: null, t1_from: null, t2_from: null, ...x });
+    const games = [g(1, 1, 9, 10), g(2, 1, 6, 1),
+        g(3, 2, 5, null, { t2_from: { w: 1 } }), g(4, 2, 8, null, { t2_from: { w: 2 } }),
+        g(5, 2, null, null, { p: 5, t1_from: { l: 1 }, t2_from: { l: 2 } })];
+    const scores = { 15: { 9: 120, 10: 90, 6: 80, 1: 81 }, 16: { 5: 10, 9: 20 } };
+    const by = (st, gs = games, sc = scores) => Object.fromEntries(plain(T.fillBracketWinners(gs, sc, st)).map(x => [x.m, x]));
+    const out = by({ playoffStart: 15, lastScored: 15 });
+    assert.deepEqual([out[1].w, out[1].l, out[2].w, out[2].l], [9, 10, 1, 6]);
+    assert.deepEqual([out[3].t2, out[4].t2, out[5].t1, out[5].t2], [9, 1, 10, 6]);
+    assert.equal(out[3].w, null, 'semana 16 ao vivo não tem vencedor');
+    assert.equal(games[0].w, null, 'não altera a entrada');
+    // semana ainda em andamento: nada muda
+    assert.equal(by({ playoffStart: 15, lastScored: 14 })[1].w, null);
+    // o que o Sleeper marcou vale; empate fica em aberto
+    assert.equal(by({ playoffStart: 15, lastScored: 15 }, [{ ...games[0], w: 10, l: 9 }])[1].w, 10);
+    assert.equal(by({ playoffStart: 15, lastScored: 15 }, [games[0]], { 15: { 9: 90, 10: 90 } })[1].w, null);
+});
+
+test('Chaveamento de 2025: só com os placares, dá os mesmos vencedores do Sleeper', () => {
+    const season = JSON.parse(readFileSync(resolve(ROOT, 'data/2025.json'), 'utf8'));
+    for (const tier of ['serie-a', 'serie-b']) {
+        const br = plain(T.archivedBracket(T.archivedLeague(season, tier), 17));
+        const blank = br.games.map(g => ({ ...g, w: null, l: null, t1: g.t1_from ? null : g.t1, t2: g.t2_from ? null : g.t2 }));
+        assert.deepEqual(plain(T.fillBracketWinners(blank, br.scores, br.settings)), br.games);
+    }
+});
+
+// ---------------------------------------------------------------------------
+// Guilhotina
+// ---------------------------------------------------------------------------
+
+test('Guilhotina: cortes por semana e classificação com final entre finalistas', () => {
+    const rule = T.KHC_CONFIG['2026'].leagues.find(l => l.tier === 'guilhotina').guillotine;
+    assert.deepEqual([1, 13, 14, 16, 17].map(w => T.guillotineCuts(rule, w)), [1, 1, 2, 2, 0]);
+    assert.equal(T.guillotineCuts(undefined, 15), 1);
+    const rows = [{ rosterId: 1, pts: 900, eliminated: 5 }, { rosterId: 2, pts: 2000, eliminated: 0 },
+        { rosterId: 3, pts: 1900, eliminated: 0 }, { rosterId: 4, pts: 1950, eliminated: 0 }, { rosterId: 5, pts: 1700, eliminated: 16 }];
+    const got = plain(T.guillotineRanking(rows, 17, { 2: 100, 3: 150, 4: 90 })).map(r => [r.rosterId, r.cut]);
+    assert.deepEqual(got, [[3, 0], [2, 17], [4, 17], [5, 16], [1, 5]]);
+    assert.throws(() => T.guillotineRanking(rows, 17, {}), /sem vencedor/);
+    // um só vivo: não precisa dos pontos da final
+    const one = rows.map(r => (r.rosterId === 2 || r.rosterId === 4 ? { ...r, eliminated: 15 } : r));
+    assert.deepEqual(plain(T.guillotineRanking(one, 17)).map(r => r.rosterId), [3, 5, 2, 4, 1]);
+});
+
+// O encerramento roda uma vez por ano: um nome esquecido na lista só
+// apareceria na hora de fechar a temporada.
+test('Encerramento: o script importa todas as contas do site que usa', async () => {
+    const src = await readFile(resolve(ROOT, 'scripts/derive-season.mjs'), 'utf8');
+    const site = (await readFile(resolve(ROOT, 'js/config.js'), 'utf8')) + (await readFile(resolve(ROOT, 'js/derivations.js'), 'utf8'));
+    const code = src.replace(/^\s*(\/\/|\*|\/\*).*$/gm, '').replace(/^vm\.runInContext[\s\S]*?ctx\);$/m, '');
+    const imported = code.match(/const \{([^}]+)\} = ctx\.__khc/)[1].split(',').map(s => s.trim());
+    const own = new Set([...code.matchAll(/^\s*(?:async )?(?:function|const) (\w+)/gm)].map(m => m[1]));
+    const names = [...site.matchAll(/^(?:async )?(?:function|const) (\w+)/gm)].map(m => m[1]);
+    const used = names.filter(n => !own.has(n) && new RegExp(`(?<![\\w.'])${n}(?![\\w'])`).test(code));
+    assert.deepEqual(used.filter(n => !imported.includes(n)), []);
+    assert.ok(used.includes('relegatedRosters'));
+    imported.forEach(n => assert.ok(src.includes(`__khc = {`) && src.split('__khc = {')[1].split('}')[0].includes(n), `${n} exportado`));
+});
+
+test('Guilhotina 2026: 8 vivos depois da rodada 14 viram 4 finalistas na semana 17', () => {
+    const rule = T.KHC_CONFIG['2026'].leagues.find(l => l.tier === 'guilhotina').guillotine;
+    let alive = 8;
+    for (let w = 15; w < rule.finalWeek; w++) alive -= T.guillotineCuts(rule, w);
+    assert.equal(alive, 4);
 });

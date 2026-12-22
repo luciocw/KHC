@@ -789,7 +789,7 @@ async function drawProfileCanvas(username) {
             ctx.fillText(`${h.season} · ${seriesNameById(h.serie)}`, PAD + 44, cy - 9);
             ctx.fillStyle = c.text3;
             setFont(ctx, 400, 13);
-            ctx.fillText(fitText(ctx, `${h.team} · ${h.guillotine ? '' : `${h.w}–${h.l} · `}${fmtPts(h.pts)} pts`, EXPORT_W - PAD * 2 - 44 - 150), PAD + 44, cy + 11);
+            ctx.fillText(fitText(ctx, historyRowText(h), EXPORT_W - PAD * 2 - 44 - 150), PAD + 44, cy + 11);
 
             const xr = EXPORT_W - PAD;
             if (h.guillotine) drawChip(ctx, xr, cy, guillotineStatusLabel(h), h.alive ? 'rgba(61, 214, 140, .15)' : c.surface3, h.alive ? c.promo : c.text);
@@ -868,7 +868,7 @@ async function drawPowerCanvas() {
         ctx.textAlign = 'right';
         ctx.fillStyle = c.text;
         setFont(ctx, 900, 20, 'condensed');
-        ctx.fillText(r.pwr.toFixed(1), xr, cy - 5);
+        ctx.fillText(fmtPts(r.pwr), xr, cy - 5);
         ctx.textAlign = 'left';
         roundRect(ctx, xr - 56, cy + 10, 56, 5, 2.5);
         ctx.fillStyle = c.surface3;
@@ -974,7 +974,7 @@ async function drawGuillotineCanvas(league, data) {
     hLine(ctx, 0, EXPORT_W, y, c.border);
     ctx.fillStyle = c.text2;
     setFont(ctx, 400, 12);
-    const legend = (m.danger ? 'Zona de corte: menor pontuação da semana · ' : '') + 'Cortado: o elenco vai para o waiver';
+    const legend = (m.danger ? `Zona de corte: ${m.danger > 1 ? 'as duas menores pontuações' : 'menor pontuação'} da semana · ` : m.isFinal && !m.champion ? 'Final: a maior pontuação leva o título · ' : '') + 'Cortado: o elenco vai para o waiver';
     ctx.fillText(legend, 14, y + LEGEND_H / 2);
     y += LEGEND_H;
 

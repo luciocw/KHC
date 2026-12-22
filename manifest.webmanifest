@@ -3,7 +3,7 @@
   "short_name": "KHC",
   "description": "Classificação, rodada, top scorers, power ranking e lendas da Ultimate League KHC.",
   "lang": "pt-BR",
-  "start_url": "./#/ligas",
+  "start_url": "./#/hub",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0E0C0B",

@@ -51,6 +51,7 @@ Clique na linha vermelha, depois em **encerrar** e no passo que ficou com ❌, e
 | Mensagem | O que fazer |
 |---|---|
 | "a final ainda não tem vencedor" / "a disputa do 3º lugar ainda não tem vencedor" | A temporada ainda não acabou no Sleeper. Espere e rode de novo |
+| "times vivos e a semana 17 (final) ainda não terminou" | A final da Guilhotina ainda não acabou no Sleeper. Espere e rode de novo |
 | "Digite só o ano, com 4 números" | Rode de novo digitando só o ano, por exemplo `2026` |
 | "Sleeper falhou" / "HTTP 5xx" | O Sleeper estava fora do ar. Tente de novo mais tarde |
 | Erro nos **Testes das contas** | Não faça o merge. Peça ajuda (ao Claude ou a quem cuida do código) e mande o print da mensagem |

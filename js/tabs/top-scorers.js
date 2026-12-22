@@ -24,7 +24,7 @@ function buildTopRow(t, i) {
         ${avatarHTML({ avatarId: t.avatar, name: t.teamName })}
         <span class="grow">
             <span class="team__name" dir="auto">${safeTeam}</span>
-            <span class="meta">${seriesPillHTML(t.leagueTier)}<span dir="auto">${safeUser}</span> · ${t.wins}–${t.losses}</span>
+            <span class="meta">${seriesPillHTML(t.leagueTier)}<span class="meta__user" dir="auto">${safeUser}</span><span class="meta__rec">· ${t.wins}–${t.losses}</span></span>
         </span>
         <span class="num list-row__num">${fmtPts(t.fpts)}</span>
     </button>`;

@@ -53,7 +53,7 @@ function renderPwrCard(row, tierCls) {
     const safeUser = escapeHtml(t.user || '');
     const safeTeam = escapeHtml(t.team || '');
     const pct = Math.max(0, Math.min(100, row.pwr)).toFixed(0);
-    return `<button type="button" class="pwr-card" data-user="${safeUser}" aria-label="#${row.rank} ${safeTeam}, PWR ${row.pwr.toFixed(1)}. Abrir perfil">
+    return `<button type="button" class="pwr-card" data-user="${safeUser}" aria-label="#${row.rank} ${safeTeam}, PWR ${fmtPts(row.pwr)}. Abrir perfil">
         <span class="pos pwr-card__rank">#${row.rank}</span>
         ${avatarHTML({ avatarId: t.avatarId, name: t.team })}
         <span class="grow">
@@ -61,7 +61,7 @@ function renderPwrCard(row, tierCls) {
             <span class="team__owner"><b data-league="${meta ? meta.league : 'a'}" class="text-accent">${escapeHtml(meta ? meta.short : '')}</b> · ${t.w}–${t.l} · ${fmtPts(t.pts)} pts</span>
         </span>
         <span class="pwr-card__score">
-            <span class="num">${row.pwr.toFixed(1)}</span>
+            <span class="num">${fmtPts(row.pwr)}</span>
             <span class="pwr-bar pwr-bar--${tierCls}"><i style="width:${pct}%"></i></span>
         </span>
     </button>`;
