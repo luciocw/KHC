@@ -8,7 +8,7 @@ cortado e o elenco vai para o waiver. Gera <saida>/guilhotina.json com:
   - commissioner: o dono da liga na Sleeper;
   - absent: donos da KHC que não estão na Guilhotina (para a zoeira).
 
-Uso: python3 video/fetch_guilhotina.py video/guilhotina [--season 2026]
+Uso: python3 video/fetch_guilhotina.py video/2026/guilhotina [--season 2026]
 """
 import json
 import os

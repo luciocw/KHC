@@ -11,14 +11,16 @@
 // =============================================================================
 (function () {
     const W = 1080, H = 1920;
+    // a partir deste arquivo, para funcionar em qualquer pasta de vídeo
+    const LOGO = new URL('../assets/logo/png/', document.currentScript.src).href;
     const LEAGUE = {
-        elite: { color: '#F2B705', crest: '../../assets/logo/png/escudo-elite.png' },
-        'serie-a': { color: '#F26A1B', crest: '../../assets/logo/png/escudo-serie-a.png' },
-        'serie-b': { color: '#E5383B', crest: '../../assets/logo/png/escudo-serie-b.png' },
-        'serie-c': { color: '#3B82F6', crest: '../../assets/logo/png/escudo-serie-c.png' },
-        'serie-d': { color: '#22C55E', crest: '../../assets/logo/png/escudo-serie-d.png' },
-        khc: { color: '#F26A1B', crest: '../../assets/logo/png/escudo-khc.png' },
-        guilhotina: { color: '#B3121B', crest: '../../assets/logo/png/escudo-guilhotina.png' },
+        elite: { color: '#F2B705', crest: LOGO + 'escudo-elite.png' },
+        'serie-a': { color: '#F26A1B', crest: LOGO + 'escudo-serie-a.png' },
+        'serie-b': { color: '#E5383B', crest: LOGO + 'escudo-serie-b.png' },
+        'serie-c': { color: '#3B82F6', crest: LOGO + 'escudo-serie-c.png' },
+        'serie-d': { color: '#22C55E', crest: LOGO + 'escudo-serie-d.png' },
+        khc: { color: '#F26A1B', crest: LOGO + 'escudo-khc.png' },
+        guilhotina: { color: '#B3121B', crest: LOGO + 'escudo-guilhotina.png' },
     };
 
     // ---------------------------------------------------------------- tempo

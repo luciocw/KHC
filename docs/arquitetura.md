@@ -24,7 +24,7 @@ js/
   types.js                  typedefs em JSDoc
   ui/
     helpers.js              avatar, botão de time, escudo, medalha, pílula, scroll lock
-    situacao.js             busca "Como estou na KHC?" e situação do jogador na temporada
+    situacao.js             busca "Como estou na KHC?" e situação do jogador
     drawer.js               perfil do jogador (focus trap, Esc, URL #/jogador/…)
     export.js               imagens PNG (canvas) de cada tela, baixar e compartilhar
   tabs/                     uma tela por arquivo: inicio, ligas, chances, chaveamento, copa, copa-ucl,
@@ -35,9 +35,9 @@ data/                       registros das temporadas fechadas + chances semanais
 scripts/
   derive-season.mjs         fecha a temporada
   snapshot-chances.mjs      registro semanal das chances (GitHub Actions)
-  trilha/                   trilhas 8-bit dos vídeos
+  trilha/                   chiptune.py (motor) + <ano>/ (trilha de cada vídeo)
   banner/                   banners do GitHub (HTML + render.js)
-video/                      vídeos curtos (ver video/README.md)
+video/                      motor + <ano>/ (uma pasta por vídeo; ver video/README.md)
 tests/contas.test.mjs       testes das contas, sem rede
 assets/
   logo/svg/                 escudos oficiais em vetor (KHC, Elite, Séries A–F, Copa, Champions, Guilhotina)

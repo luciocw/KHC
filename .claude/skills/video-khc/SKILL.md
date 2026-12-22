@@ -5,7 +5,7 @@ description: Monta os vídeos curtos 9:16 da KHC (Confrontos, Awards, Prévia da
 
 # Vídeos curtos da KHC
 
-Leia `video/README.md` (motor, comandos e **Elenco e regras da zoeira**) e siga o padrão dos vídeos que já existem (`video/semana5`, `video/awards5`, `video/previa6`).
+Leia `video/README.md` (motor, comandos e **Elenco e regras da zoeira**) e siga o padrão dos vídeos que já existem (`video/2026/semana5`, `video/2026/awards5`, `video/2026/previa6`).
 
 Regras que o usuário já definiu:
 - **Sempre zoar o Imperius Rex FC e o Public Enemy #1**, os donos das ligas, em todo vídeo.
@@ -19,5 +19,5 @@ Regras que o usuário já definiu:
 - Logos dos times por liga (`video/fetch_rodada.py`), não os avatares dos donos.
 - Trilha: 8-bit de plataforma com swing (`Track(bpm=168, swing=0.12)`), contínua, sem pratos, efeitos sem chiado.
 - Confira os confrontos reais antes de afirmar quem venceu quem.
-- Salve o roteiro combinado em `video/<pasta>/BRIEFING.md` e acrescente a linha do vídeo na tabela de `video/README.md`.
+- Salve o roteiro combinado em `video/<ano>/<pasta>/BRIEFING.md` e acrescente a linha do vídeo na tabela de `video/README.md`.
 - Entregue o MP4 com SendUserFile e faça commit na branch de trabalho.

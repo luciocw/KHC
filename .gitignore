@@ -17,5 +17,5 @@
 # Temp files
 *.tmp
 *.temp
-video/*/assets/avatars/
+video/*/*/assets/avatars/
 __pycache__/
