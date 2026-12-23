@@ -51,6 +51,7 @@ As pastas abaixo ficam em `video/2026/`. Cada uma tem as cenas (`index.html`) e 
 | 15/12 | `cataratas/` | Especial Cataratas do Rebaixamento: os 9 rebaixados de A, B e C despencando de barril pela cascata (clímax do Vigarista), fecho "Agora a disputa é pelo Toilet Bowl" | `BRIEFING.md` | `cataratas.py` |
 | 16/12 | `previa15/` | KHC Prévia · Semana 15: playoffs (semis da Elite, quartas de A, B, C e D), pacto do Satanás em revisão, Guilhotina com dois eliminados por vez, aviso de logo, NBA e Cocoricó | `BRIEFING.md` | `previa15.py` |
 | 22/12 | `awards15/` | KHC Awards · Semana 15: eliminados de A, B, C, D e Elite (favoritos caídos, Gordinhas 12-2 fora), semifinais das séries e o gancho da primeira final da Elite | `BRIEFING.md` | `awards15.py` |
+| 23/12 | `previa16/` | KHC Prévia · Semana 16: semifinais de A, B, C e D (subida e Elite 2027 em jogo), campanha dos finalistas e card Rivais 5-5, primeira final da Elite, Guilhotina, NBA e Cocoricó | `BRIEFING.md` | `previa16.py` |
 
 Os vídeos sem `BRIEFING.md` foram combinados direto na conversa. A ideia de cada cena está no `index.html` e nas mensagens de commit (`git log -- video/<pasta>`, sem o ano: até 22/12/2026 as pastas ficavam direto em `video/`). Daqui em diante, salve o roteiro em `video/<ano>/<pasta>/BRIEFING.md` junto com o vídeo e acrescente uma linha nesta tabela.
 
