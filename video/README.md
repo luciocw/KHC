@@ -52,6 +52,7 @@ As pastas abaixo ficam em `video/2026/`. Cada uma tem as cenas (`index.html`) e 
 | 16/12 | `previa15/` | KHC Prévia · Semana 15: playoffs (semis da Elite, quartas de A, B, C e D), pacto do Satanás em revisão, Guilhotina com dois eliminados por vez, aviso de logo, NBA e Cocoricó | `BRIEFING.md` | `previa15.py` |
 | 22/12 | `awards15/` | KHC Awards · Semana 15: eliminados de A, B, C, D e Elite (favoritos caídos, Gordinhas 12-2 fora), semifinais das séries e o gancho da primeira final da Elite | `BRIEFING.md` | `awards15.py` |
 | 23/12 | `previa16/` | KHC Prévia · Semana 16: semifinais de A, B, C e D (subida e Elite 2027 em jogo), campanha dos finalistas e card Rivais 5-5, primeira final da Elite, Guilhotina, NBA e Cocoricó | `BRIEFING.md` | `previa16.py` |
+| 24/12 | `natal/` | Especial de Natal (37,7s): parabéns a todos e festas de família, rivalidades Fernando × Vaquito e Robson × Khrstxn, Vigarista e Ceará Dolphins chorando abrindo o presente com a letra da nova série (B e C) | `BRIEFING.md` | `natal.py` |
 
 Os vídeos sem `BRIEFING.md` foram combinados direto na conversa. A ideia de cada cena está no `index.html` e nas mensagens de commit (`git log -- video/<pasta>`, sem o ano: até 22/12/2026 as pastas ficavam direto em `video/`). Daqui em diante, salve o roteiro em `video/<ano>/<pasta>/BRIEFING.md` junto com o vídeo e acrescente uma linha nesta tabela.
 

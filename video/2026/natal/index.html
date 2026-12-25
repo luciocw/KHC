@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>KHC Especial de Natal</title>
+<link rel="stylesheet" href="../../engine.css">
+<style>
+:root { --gold:#F2B705; --pine:#14532d; --pine2:#1d7a43; --red:#E5383B; --ice:#BFE3FF; }
+.bg { position:absolute; inset:0; background:
+  radial-gradient(1000px 700px at 50% -8%, rgba(29,122,67,.55), transparent 65%),
+  radial-gradient(800px 600px at 85% 105%, rgba(229,56,59,.28), transparent 65%),
+  linear-gradient(#0a1a12, #0E0C0B 70%); }
+.ground { position:absolute; left:-100px; right:-100px; bottom:-260px; height:420px; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(255,255,255,.20), rgba(255,255,255,.05) 70%, transparent); }
+.flake { position:absolute; border-radius:50%; background:#fff; pointer-events:none; }
+.bulb { position:absolute; width:26px; height:26px; border-radius:50%; pointer-events:none; }
+.wire { position:absolute; left:0; right:0; top:34px; height:60px; border-top:5px solid rgba(255,255,255,.25);
+  border-radius:50%; pointer-events:none; }
+
+.wreath { position:absolute; left:50%; top:300px; width:560px; height:560px; margin-left:-280px; }
+.wreath .ring { position:absolute; inset:0; border-radius:50%;
+  border:86px solid var(--pine);
+  box-shadow: inset 0 0 0 10px rgba(255,255,255,.08), inset 0 0 70px rgba(0,0,0,.65), 0 34px 80px rgba(0,0,0,.6); }
+.wreath .ring2 { position:absolute; inset:26px; border-radius:50%; border:34px dashed rgba(29,122,67,.85); }
+.wreath .berry { position:absolute; width:34px; height:34px; border-radius:50%; background:var(--red);
+  box-shadow:0 0 18px rgba(229,56,59,.9), inset -6px -6px 10px rgba(0,0,0,.35); }
+.wreath .dot { position:absolute; width:22px; height:22px; border-radius:50%; background:var(--gold);
+  box-shadow:0 0 16px rgba(242,183,5,.95); }
+.wreath img.crest { position:absolute; left:50%; top:50%; width:330px; height:330px; margin:-165px 0 0 -165px;
+  object-fit:contain; filter:drop-shadow(0 22px 44px rgba(0,0,0,.65)); }
+.bow { position:absolute; left:50%; top:-58px; margin-left:-95px; width:190px; height:110px; }
+.bow::before,.bow::after { content:''; position:absolute; top:8px; width:92px; height:92px; background:var(--red);
+  border-radius:50% 50% 50% 8px; box-shadow:inset -10px -12px 18px rgba(0,0,0,.35); }
+.bow::before { left:0; transform:rotate(-38deg); }
+.bow::after { right:0; transform:scaleX(-1) rotate(-38deg); }
+.bow i { position:absolute; left:50%; top:34px; width:44px; height:44px; margin-left:-22px; border-radius:50%;
+  background:#b3121b; box-shadow:0 0 0 6px rgba(0,0,0,.15); }
+
+.bigtitle { position:absolute; left:50px; right:50px; top:960px; text-align:center; font-weight:900;
+  font-size:118px; line-height:.98; letter-spacing:-2px; text-transform:uppercase;
+  text-shadow:0 10px 40px rgba(0,0,0,.7); }
+.bigtitle span { color:var(--gold); }
+.kicker { position:absolute; left:50px; right:50px; top:235px; text-align:center; font-family:Mono;
+  font-size:36px; letter-spacing:7px; color:var(--ice); }
+.caption { top:1430px; }
+.caption .cap1,.caption .cap2 { font-size:68px; }
+.stamp { font-size:38px; padding:12px 24px; }
+
+.rowwrap { position:absolute; left:0; right:0; overflow:hidden; height:250px; }
+.ornrow { position:absolute; left:0; top:18px; display:flex; gap:44px; padding-left:30px; will-change:transform; }
+.orn { position:relative; width:196px; flex:none; text-align:center; }
+.orn::before { content:''; position:absolute; left:50%; top:-18px; width:5px; height:34px; margin-left:-2px;
+  background:rgba(255,255,255,.45); }
+.orn img { width:196px; height:196px; border-radius:50%; object-fit:cover; border:7px solid var(--gold);
+  box-shadow:0 18px 44px rgba(0,0,0,.6), 0 0 26px rgba(242,183,5,.35); background:#1d1916; }
+.orn.red img { border-color:var(--red); box-shadow:0 18px 44px rgba(0,0,0,.6), 0 0 26px rgba(229,56,59,.4); }
+.orn.green img { border-color:var(--pine2); box-shadow:0 18px 44px rgba(0,0,0,.6), 0 0 26px rgba(29,122,67,.5); }
+
+.duel { position:absolute; left:60px; right:60px; top:330px; display:flex; flex-direction:column; gap:34px; }
+.fighter { position:relative; display:flex; align-items:center; gap:32px; padding:30px 36px; border-radius:30px;
+  background:rgba(16,24,18,.95); border:4px solid var(--pine2); box-shadow:0 26px 60px rgba(0,0,0,.55); opacity:0; }
+.fighter.hot { border-color:var(--red); }
+.fighter img { width:178px; height:178px; border-radius:28px; object-fit:cover; flex:none;
+  border:4px solid rgba(255,255,255,.25); }
+.fighter .nm { font-weight:900; font-size:72px; line-height:1.0; text-transform:uppercase; }
+.fighter .sb { font-family:Mono; font-size:34px; color:var(--gold); margin-top:12px; line-height:1.25; }
+.vsbig { text-align:center; font-family:Pixel; font-size:56px; color:var(--gold);
+  text-shadow:5px 5px 0 #000; opacity:0; }
+.spark { position:absolute; width:20px; height:20px; background:var(--gold); pointer-events:none;
+  clip-path:polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%); }
+
+.gifts { position:absolute; left:40px; right:40px; top:300px; display:flex; gap:36px; }
+.giftcol { position:relative; flex:1; text-align:center; opacity:0; }
+.giftcol img.logo { width:250px; height:250px; border-radius:36px; object-fit:cover;
+  border:4px solid rgba(255,255,255,.3); box-shadow:0 24px 54px rgba(0,0,0,.6); }
+.giftcol .nm { font-weight:900; font-size:50px; line-height:1.05; text-transform:uppercase; margin-top:22px; min-height:106px; }
+.giftcol .sb { font-family:Mono; font-size:31px; color:var(--ice); margin-top:8px; }
+.tear { position:absolute; left:0; top:0; width:36px; height:56px; background:#7cc7ff; pointer-events:none;
+  border-radius:50% 50% 50% 50% / 62% 62% 38% 38%; clip-path:polygon(50% 0, 100% 62%, 82% 100%, 18% 100%, 0 62%);
+  filter:drop-shadow(0 6px 10px rgba(124,199,255,.6)); }
+.boxwrap { position:relative; width:340px; height:430px; margin:34px auto 0; }
+.giftbox { position:absolute; left:50%; bottom:0; width:300px; height:230px; margin-left:-150px;
+  background:linear-gradient(#c81e25,#8f1016); border-radius:14px; box-shadow:0 26px 54px rgba(0,0,0,.6); }
+.giftbox::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:56px; margin-left:-28px; background:var(--gold); }
+.giftlid { position:absolute; left:50%; bottom:222px; width:336px; height:74px; margin-left:-168px;
+  background:linear-gradient(#e5383b,#a8131a); border-radius:14px; transform-origin:8% 100%;
+  box-shadow:0 16px 34px rgba(0,0,0,.55); z-index:3; }
+.giftlid::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:56px; margin-left:-28px; background:var(--gold); }
+.letter { position:absolute; left:0; right:0; bottom:150px; text-align:center; font-weight:900;
+  font-size:330px; line-height:1; z-index:2; text-shadow:0 18px 50px rgba(0,0,0,.75); opacity:0; }
+.letter.b { color:#ff5a5e; } .letter.c { color:#5ea8ff; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="fx"></div>
+<script src="../../engine.js"></script>
+<script>
+const { el, set, prog, lerp, ease, enter, blink } = KHC;
+const AV = 'assets/avatars/';
+const CREST = '../../../assets/logo/png/escudo-khc.png';
+const HOLDS = [[3.6,.8],[9.6,1.2],[15.1,1.0],[20.6,1.0],[27.1,1.2]];
+KHC.hold(HOLDS);
+
+// neve + luzes por cima de tudo, no tempo real do vídeo (não congela nas pausas)
+const fx = document.getElementById('fx');
+const flakes = [], bulbs = [];
+const COLORS = ['#E5383B','#F2B705','#3DD68C','#5EA8FF','#FF8FAB'];
+for (let i = 0; i < 80; i++) {
+    const f = el('div','flake',fx);
+    const s = 5 + (i * 37 % 13);
+    f.style.width = f.style.height = s + 'px';
+    f.style.opacity = .35 + (i * 29 % 60) / 100;
+    flakes.push({ f, x:(i*173)%1080, y:(i*311)%1920, v:55+(i*47%90), ph:i*1.7, amp:18+(i*23%36) });
+}
+el('div','wire',fx);
+for (let i = 0; i < 13; i++) {
+    const b = el('div','bulb',fx);
+    b.style.left = (34 + i*82) + 'px';
+    b.style.top = (52 + Math.sin(i/12*Math.PI)*34) + 'px';
+    b.style.background = COLORS[i % COLORS.length];
+    bulbs.push({ b, i });
+}
+for (let i = 0; i < 20; i++) {
+    for (const side of [0,1]) {
+        const b = el('div','bulb',fx);
+        b.style.left = (side ? 1032 : 22) + 'px';
+        b.style.top = (150 + i*90) + 'px';
+        b.style.background = COLORS[(i+side*2) % COLORS.length];
+        bulbs.push({ b, i:i+side*3 });
+    }
+}
+let snowBoost = 1;
+KHC.overlay((t, wall) => {
+    for (const s of flakes) {
+        const y = ((s.y + wall * s.v * snowBoost) % 1980) - 30;
+        const x = s.x + Math.sin(wall*.9 + s.ph) * s.amp;
+        set(s.f, { x, y });
+    }
+    for (const { b, i } of bulbs) {
+        const on = blink(wall + i*.17, .55);
+        b.style.opacity = on ? 1 : .28;
+        b.style.boxShadow = on ? `0 0 30px 8px ${b.style.background}` : 'none';
+    }
+});
+
+function bg(root) { el('div','bg',root); el('div','ground',root); }
+function cap(root, l1, l2) { return KHC.caption(root, l1, l2); }
+function wreath(root, top, scale) {
+    const w = el('div','wreath',root);
+    w.style.top = top + 'px';
+    el('div','ring',w); el('div','ring2',w);
+    for (let i = 0; i < 14; i++) {
+        const a = i/14*Math.PI*2, r = 238;
+        const d = el('div', i%2 ? 'berry' : 'dot', w);
+        d.style.left = (280 + Math.cos(a)*r - (i%2?17:11)) + 'px';
+        d.style.top = (280 + Math.sin(a)*r - (i%2?17:11)) + 'px';
+    }
+    const bow = el('div','bow',w); el('i','',bow);
+    el('img','crest',w).src = CREST;
+    return w;
+}
+
+// ---------------------------------------------------------- cena 1: abertura
+KHC.scene(0, 4, root => {
+    bg(root);
+    root._w = wreath(root, 300);
+    root._t = el('div','bigtitle',root,'Feliz Natal,<br><span>KHC!</span>');
+    root._s = KHC.stamp(root,'Especial de Natal',{top:1260,right:330,rot:-3});
+}, (lt,t,root,wall) => {
+    snowBoost = 1;
+    const p = enter(lt,.15,.7,ease.back);
+    set(root._w,{o:Math.min(1,p*2),s:.55+.45*p,r:Math.sin(wall*1.4)*1.6,y:Math.sin(wall*1.1)*10});
+    const q = enter(lt,.75,.5);
+    set(root._t,{o:q,y:(1-q)*70,s:.92+.08*q});
+    KHC.drawStamp(root._s, lt, 1.7);
+});
+
+// ---------------------------------------------------------- cena 2: parabéns
+const ROW1 = ['elite-1172908891022290944','elite-464634604888780800','elite-1004801178061877248',
+  'serie-a-1133956049855578112','serie-a-871897050596487168','serie-b-1216557076579356672',
+  'serie-c-1257002122994532352','serie-d-463033785022148608'];
+const ROW2 = ['elite-999321137395908608','serie-b-1128447767824805888','serie-c-1251976799294853120',
+  'serie-d-695043304307359744','serie-a-1134198414360940544','serie-b-1266770865278693376',
+  'serie-c-651321577471832064','serie-d-1351675581627891712'];
+KHC.scene(4, 10, root => {
+    bg(root);
+    root._k = el('div','kicker',root,'PARABÉNS A TODOS');
+    root._rows = [ROW1, ROW2].map((row, ri) => {
+        const wrap = el('div','rowwrap',root);
+        wrap.style.top = (420 + ri*370) + 'px';
+        const r = el('div','ornrow',wrap);
+        [...row, ...row].forEach((f,i) => {
+            const o = el('div','orn ' + (i%3===1?'red':i%3===2?'green':''),r);
+            el('img','',o).src = AV + f + '.jpg';
+        });
+        return r;
+    });
+    root._fam = el('div','bigtitle',root,'Família <span>KHC</span>'); root._fam.style.top='1130px'; root._fam.style.fontSize='92px';
+    root._cap = cap(root,'Parabéns a todos os participantes','por mais uma temporada.');
+    root._cap2 = cap(root,'Que as festas sejam de família,','mesa cheia e celular longe');
+    root._cap3 = cap(root,'da escalação.','Pelo menos por uma noite.');
+}, (lt,t,root,wall) => {
+    snowBoost = .8;
+    set(root._k,{o:enter(lt,.1,.4),y:(1-enter(lt,.1,.4))*30});
+    const pf=enter(lt,1.1,.5,ease.back); set(root._fam,{o:Math.min(1,pf*2),s:.8+.2*pf,y:Math.sin(wall*1.5)*8});
+    const W2 = 8*240;
+    set(root._rows[0],{x:-((wall*95)%W2)});
+    set(root._rows[1],{x:-W2+((wall*80)%W2)});
+    const show = (c,a,b) => {
+        const p = Math.min(enter(lt,a,.4), 1-prog(lt,b,b+.18));
+        set(c.c,{o:p,y:(1-p)*36});
+    };
+    show(root._cap,.5,2.3); show(root._cap2,2.6,4.3); show(root._cap3,4.6,99);
+});
+
+// ---------------------------------------------------- cenas 3 e 4: rivalidades
+function duelScene(a,b,kicker,left,right,capLines) {
+    KHC.scene(a,b,root => {
+        bg(root);
+        root._k = el('div','kicker',root,kicker);
+        const duel = el('div','duel',root);
+        root._f = [left,right].map((p,i) => {
+            const card = el('div','fighter'+(i?' hot':''),duel);
+            el('img','',card).src = AV + p.img + '.jpg';
+            const who = el('div','',card);
+            el('div','nm',who,p.name);
+            el('div','sb',who,p.sub);
+            if (i===0) root._vs = el('div','vsbig',duel,'×');
+            return card;
+        });
+        root._sparks = [];
+        for (let i=0;i<16;i++) {
+            const s = el('div','spark',root);
+            root._sparks.push({s,x:180+(i*149)%720,y:760+(i*97)%260,ph:i*2.3});
+        }
+        root._s = KHC.stamp(root,'Rivalidade em alta',{top:1235,right:300,rot:-3});
+        root._caps = capLines.map(([l1,l2]) => cap(root,l1,l2));
+    }, (lt,t,root,wall) => {
+        snowBoost = .55;
+        set(root._k,{o:enter(lt,.05,.35)});
+        const p1 = enter(lt,.25,.5,ease.back), p2 = enter(lt,.75,.5,ease.back);
+        set(root._f[0],{o:Math.min(1,p1*2),x:(1-p1)*-260,r:(1-p1)*-3});
+        set(root._f[1],{o:Math.min(1,p2*2),x:(1-p2)*260,r:(1-p2)*3});
+        const pv = enter(lt,1.25,.3,ease.back);
+        set(root._vs,{o:pv,s:.4+.6*pv+Math.sin(wall*5)*.05});
+        for (const sp of root._sparks) {
+            const tw = Math.max(0,Math.sin(wall*4.2+sp.ph));
+            set(sp.s,{o:enter(lt,1.2,.3)*tw,s:.5+tw*1.3,r:wall*90+sp.ph*40,
+                x:sp.x+Math.sin(wall*2+sp.ph)*16,y:sp.y+Math.cos(wall*2.6+sp.ph)*14});
+        }
+        KHC.drawStamp(root._s, lt, 2.5);
+        root._caps.forEach((c,i) => {
+            const start = .9 + i*1.9, end = i<root._caps.length-1 ? start+1.58 : 99;
+            const p = Math.min(enter(lt,start,.4), 1-prog(lt,end,end+.18));
+            set(c.c,{o:p,y:(1-p)*36});
+        });
+    });
+}
+duelScene(10,15.5,'QUE AS RIVALIDADES SÓ AUMENTEM',
+  {img:'serie-c-1125183919432884224',name:'Fernando',sub:'ferpetucco'},
+  {img:'serie-d-1351675581627891712',name:'Rodolfo',sub:'o Vaquito · New England Patriotas'},
+  [['Que em 2027 as rivalidades','só aumentem.'],
+   ['Fernando × Rodolfo,','o Vaquito: o presente de um'],
+   ['é a derrota do outro.','']]);
+duelScene(15.5,21,'QUE AS RIVALIDADES SÓ AUMENTEM',
+  {img:'guilhotina-1004801178061877248',name:'RobsonF90',sub:'o rival histórico'},
+  {img:'elite-1134186504622018560',name:'Khrstxn',sub:'dono da liga · Public Enemy #1 · o Satanás'},
+  [['E Robson × Khrstxn,','o dono da liga: nem o Papai'],
+   ['Noel separa — e o pacto','não vale na ceia.'],
+   ['Que venha mais um ano de','tiro, porrada e bomba.']]);
+
+// ------------------------------------------------ cena 5: presentes dos rebaixados
+KHC.scene(21,27.5,root => {
+    bg(root);
+    root._k = el('div','kicker',root,'E OS PRESENTES DE NATAL?');
+    const gifts = el('div','gifts',root);
+    root._cols = [
+        {img:'serie-a-1134198414360940544',name:'Caipiracicaba',sub:'o Vigarista · caiu da A',letter:'B',cls:'b'},
+        {img:'serie-b-1266770865278693376',name:'Ceará Dolphins',sub:'caiu da B',letter:'C',cls:'c'},
+    ].map(p => {
+        const col = el('div','giftcol',gifts);
+        el('img','logo',col).src = AV + p.img + '.jpg';
+        el('div','nm',col,p.name);
+        el('div','sb',col,p.sub);
+        const bw = el('div','boxwrap',col);
+        const letter = el('div','letter '+p.cls,bw,p.letter);
+        el('div','giftbox',bw);
+        const lid = el('div','giftlid',bw);
+        const tears = [];
+        for (let i=0;i<7;i++) tears.push(el('div','tear',col));
+        return {col,letter,lid,tears};
+    });
+    root._s = KHC.stamp(root,'Presente de grego',{top:1285,right:295,rot:-3});
+    root._caps = [
+        cap(root,'Nem todo presente é bom:','o Vigarista ganhou uma Série B.'),
+        cap(root,'O Ceará Dolphins,','uma Série C.'),
+        cap(root,'Feliz Natal, rapazes.',''),
+    ];
+}, (lt,t,root,wall) => {
+    snowBoost = .45;
+    set(root._k,{o:enter(lt,.05,.35)});
+    root._cols.forEach((c,ci) => {
+        const p = enter(lt,.25+ci*.35,.55,ease.back);
+        set(c.col,{o:Math.min(1,p*2),y:(1-p)*90});
+        // lágrimas caindo dos logos, sem parar
+        c.tears.forEach((tear,i) => {
+            const cycle = ((wall*.75 + i*.19 + ci*.37) % 1);
+            const side = i%2 ? 1 : -1;
+            set(tear,{o:enter(lt,.8,.4)*(cycle>.85?(1-cycle)/.15:1),
+                x:223 + side*(92+(i*17)%34), y:205 + cycle*340, s:.9+cycle*.5});
+        });
+        // a caixa abre e a letra sobe gigante
+        const open = enter(lt,2.1+ci*.45,.65,ease.back);
+        set(c.lid,{x:open*-190,y:open*-150,r:open*-72,o:1-prog(lt,3.1+ci*.45,3.9+ci*.45)});
+        const rise = enter(lt,2.45+ci*.45,.8,ease.back);
+        set(c.letter,{o:Math.min(1,rise*2.2),y:(1-rise)*250,s:.35+.65*rise,
+            r:Math.sin(wall*2.2+ci*2)*2.5});
+    });
+    KHC.drawStamp(root._s, lt, 3.9);
+    root._caps.forEach((c,i) => {
+        const start = [1.0,3.55,5.15][i], end = [3.4,5.0,99][i];
+        const p = Math.min(enter(lt,start,.4), 1-prog(lt,end,end+.18));
+        set(c.c,{o:p,y:(1-p)*36});
+    });
+});
+
+// ---------------------------------------------------------- cena 6: fecho
+KHC.scene(27.5,32.5,root => {
+    bg(root);
+    root._w = wreath(root,270);
+    root._cap = cap(root,'Boas festas, família KHC.','Descansem — porque a Semana 17');
+    root._cap2 = cap(root,'não perdoa ninguém.','');
+    root._s = KHC.stamp(root,'Feliz Natal · KHC',{top:1300,right:320,rot:-3});
+}, (lt,t,root,wall) => {
+    snowBoost = 1.7;
+    const p = enter(lt,.1,.65,ease.back);
+    set(root._w,{o:Math.min(1,p*2),s:.6+.4*p,r:Math.sin(wall*1.6)*2,y:Math.sin(wall*1.3)*12});
+    const show=(c,a,b)=>{const q=Math.min(enter(lt,a,.4),1-prog(lt,b,b+.18));set(c.c,{o:q,y:(1-q)*36});};
+    show(root._cap,.7,2.9); show(root._cap2,3.15,99);
+    KHC.drawStamp(root._s, lt, 2.1);
+});
+
+KHC.fadeOut(31.8,32.5);
+KHC.start(32.5);
+window.loaded = true;
+</script>
+</body>
+</html>
