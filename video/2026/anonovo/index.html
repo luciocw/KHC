@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>KHC Feliz Ano Novo · as finais</title>
+<link rel="stylesheet" href="../../engine.css">
+<style>
+:root { --gold:#F2B705; }
+#stage { background:
+  radial-gradient(1100px 800px at 50% 108%, rgba(242,106,27,.34), transparent 65%),
+  linear-gradient(#070a1c, #0d0b16 55%, #150e0b); }
+#sky { position:absolute; inset:0; }
+.glow { position:absolute; inset:0; background:radial-gradient(900px 620px at 50% 14%, var(--c), transparent 70%); opacity:.3; }
+
+.count { position:absolute; left:0; right:0; top:560px; text-align:center; font-family:Pixel; font-size:520px; line-height:1;
+  color:var(--gold); text-shadow:18px 18px 0 #7a3208; padding-left:40px; }
+.count-k { position:absolute; left:0; right:0; top:400px; text-align:center; font-family:Mono; font-size:44px; letter-spacing:8px; color:var(--text-2); }
+.crest-c { position:absolute; left:50%; top:250px; width:330px; margin-left:-165px; filter:drop-shadow(0 24px 50px rgba(0,0,0,.7)); }
+.happy { position:absolute; left:40px; right:40px; top:640px; text-align:center; font-weight:900; font-size:150px; line-height:.95;
+  letter-spacing:-3px; text-transform:uppercase; text-shadow:0 12px 40px rgba(0,0,0,.8); }
+.year { position:absolute; left:0; right:0; top:985px; text-align:center; font-family:Pixel; font-size:196px; color:var(--gold);
+  text-shadow:10px 10px 0 #7a3208; padding-left:14px; }
+
+.kick { position:absolute; left:40px; right:40px; top:150px; text-align:center; font-family:Mono; font-size:40px; letter-spacing:6px; color:var(--text); }
+.lg { position:absolute; left:0; right:0; top:215px; display:flex; justify-content:center; align-items:center; gap:28px; }
+.lg img { width:180px; height:180px; object-fit:contain; filter:drop-shadow(0 14px 30px rgba(0,0,0,.6)); }
+.lg div { font-weight:900; font-size:132px; line-height:1; letter-spacing:-2px; text-transform:uppercase; color:var(--c); }
+
+.fg { position:absolute; left:54px; right:54px; height:270px; display:flex; align-items:center; gap:36px; padding:0 36px;
+  border-radius:32px; background:rgba(18,16,22,.95); border:5px solid var(--c); box-shadow:0 26px 60px rgba(0,0,0,.55); }
+.fg img { width:196px; height:196px; border-radius:30px; object-fit:cover; flex:none; }
+.fg .n { font-weight:900; font-size:67px; line-height:1; }
+.fg .a { font-family:Mono; font-size:38px; color:var(--gold); margin-top:14px; }
+.x { position:absolute; left:0; right:0; top:755px; text-align:center; font-family:Pixel; font-size:76px; color:var(--gold); text-shadow:6px 6px 0 #000; padding-left:6px; }
+.h2h { position:absolute; left:54px; right:54px; top:1168px; text-align:center; font-family:Mono; font-size:42px; line-height:1.25; color:var(--text); }
+.stamp { font-size:46px; padding:12px 26px; }
+.caption { top:1420px; text-align:center; }
+.cap1, .cap2 { font-size:70px; }
+
+.champ { position:absolute; left:50%; top:470px; width:360px; height:360px; margin-left:-180px; border-radius:54px; object-fit:cover;
+  border:9px solid var(--gold); box-shadow:0 0 90px rgba(242,183,5,.5); }
+.champ-n { position:absolute; left:20px; right:20px; top:865px; text-align:center; font-weight:900; font-size:88px; line-height:1; }
+.champ-s { position:absolute; left:0; right:0; top:972px; text-align:center; font-family:Mono; font-size:42px; color:var(--gold); letter-spacing:4px; }
+.cups { position:absolute; left:40px; right:40px; top:1130px; display:flex; justify-content:space-between; }
+.cups img { width:184px; height:184px; object-fit:contain; }
+
+.g4 { position:absolute; left:54px; right:54px; top:440px; display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+.gc { position:relative; height:420px; border-radius:30px; background:rgba(18,16,22,.95); border:5px solid #B3121B; text-align:center; padding-top:32px; }
+.gc img { width:196px; height:196px; border-radius:30px; object-fit:cover; }
+.gc .n { font-weight:900; font-size:45px; line-height:1.02; margin-top:18px; padding:0 14px; }
+.gc .two { position:absolute; left:50%; top:-24px; transform:translateX(-50%); white-space:nowrap; background:var(--gold); color:#120a05; font-weight:900;
+  font-size:34px; padding:6px 18px; border-radius:8px; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="sky" width="1080" height="1920"></canvas></div>
+<div id="fx"></div>
+<script src="../../engine.js"></script>
+<script>
+(async () => {
+const { el, set, prog, lerp, ease, enter, LEAGUE } = KHC;
+const D = await (await fetch('data.json')).json();
+const G = await (await fetch('guilhotina.json')).json();
+const team = (tier, name) => D.leagues.find(l => l.tier === tier).matchups.flat().find(x => x.name.startsWith(name));
+
+// ------------------------------------------------------ fogos (atrás das cenas)
+const ctx = document.getElementById('sky').getContext('2d');
+const COL = ['#F2B705', '#F26A1B', '#E5383B', '#5EA8FF', '#3DD68C', '#FFFFFF'];
+const rnd = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+const fires = [];
+const add = (a, b, every, y0, y1, k) => { for (let t = a, i = 0; t < b; t += every, i++) {
+    const n = fires.length;
+    fires.push({ t: t + rnd(n) * every * .5, x: 110 + rnd(n + 50) * 860, y: y0 + rnd(n + 90) * (y1 - y0), r: (190 + rnd(n + 7) * 190) * k, c: COL[n % COL.length], k });
+} };
+add(2.4, 5.2, .2, 160, 1300, 1.25);     // meia-noite
+add(5.2, 32, .75, 130, 420, .7);        // ao fundo das finais
+add(32.2, 37.4, .22, 160, 1300, 1.2);   // fecho
+KHC.overlay(t => {
+    ctx.clearRect(0, 0, 1080, 1920);
+    for (let i = 0; i < 70; i++) { ctx.globalAlpha = .25 + .5 * Math.abs(Math.sin(t * 1.3 + i)); ctx.fillStyle = '#fff'; ctx.fillRect(rnd(i) * 1080, rnd(i + 200) * 1500, 4, 4); }
+    for (const f of fires) {
+        const up = prog(t, f.t - .45, f.t), p = prog(t, f.t, f.t + 1.35);
+        if (up > 0 && up < 1) { ctx.globalAlpha = .8; ctx.fillStyle = f.c; const y = lerp(f.y + 620, f.y, ease.out(up)); ctx.fillRect(f.x - 4, y, 8, 46 * (1 - up) + 8); }
+        if (p <= 0 || p >= 1) continue;
+        ctx.fillStyle = f.c;
+        for (let j = 0; j < 44; j++) {
+            const an = j / 44 * 6.283, rr = f.r * (j % 2 ? 1 : .62);
+            for (let q = 0; q < 3; q++) {               // rastro em pixels
+                const e = ease.out(Math.max(0, p - q * .035)), s = (11 - q * 3) * (1 - p * .5);
+                ctx.globalAlpha = (1 - p) * (1 - q * .28) * (f.k < 1 ? .6 : 1);
+                ctx.fillRect(f.x + Math.cos(an) * rr * e - s / 2, f.y + Math.sin(an) * rr * e + 130 * p * p - s / 2, s, s);
+            }
+        }
+    }
+    ctx.globalAlpha = 1;
+});
+const pop = (e, t, a, x = 0, d = .5) => { const p = enter(t, a, d, ease.back); set(e, { o: Math.min(1, enter(t, a, d) * 2), s: x ? 1 : .6 + .4 * p, x: (1 - p) * x }); };
+
+// ---------------------------------------------------------- 0–5: contagem e virada
+KHC.scene(0, 5, r => {
+    r.k = el('div', 'count-k', r, 'KHC · CONTAGEM REGRESSIVA');
+    r.n = ['3', '2', '1'].map(n => el('div', 'count', r, n));
+    r.cr = el('img', 'crest-c', r); r.cr.src = LEAGUE.khc.crest;
+    r.h = el('div', 'happy', r, 'Feliz<br>Ano Novo');
+    r.y = el('div', 'year', r, '2027');
+    r.c = KHC.caption(r, 'Mas antes da virada…', 'tem final pra jogar!');
+}, (t, _, r, wall) => {
+    set(r.k, { o: t < 2.4 ? 1 : 0 });
+    r.n.forEach((e, i) => { const a = i * .8, p = prog(t, a, a + .8); set(e, { o: t >= a && t < a + .8 ? 1 : 0, s: lerp(1.25, .92, ease.out(p)) }); });
+    pop(r.cr, t, 2.4); pop(r.h, t, 2.45);
+    const p = enter(t, 2.7, .5, ease.back); set(r.y, { o: t > 2.7 ? 1 : 0, s: .4 + .6 * p + Math.sin(wall * 6) * .015 });
+    KHC.drawCaption(r.c, t, 3.2, .35);
+});
+
+// ---------------------------------------------------------- 5–9: Elite e o que falta
+KHC.scene(5, 9, r => {
+    el('div', 'glow', r).style.setProperty('--c', LEAGUE.elite.color);
+    r.k = el('div', 'kick', r, 'A ELITE JÁ TEM CAMPEÃO');
+    r.l = el('div', 'lg', r); r.l.style.setProperty('--c', LEAGUE.elite.color);
+    el('img', '', r.l).src = LEAGUE.elite.crest; el('div', '', r.l, 'Elite');
+    r.i = el('img', 'champ', r); r.i.src = 'assets/avatars/elite-1172908891022290944.jpg';
+    r.n = el('div', 'champ-n', r, 'Los Pollos Hermanos');
+    r.s = el('div', 'champ-s', r, 'CAMPEÃO 2026 · 155,84 × 111,74');
+    const c = el('div', 'cups', r);
+    r.cs = ['serie-a', 'serie-b', 'serie-c', 'serie-d', 'guilhotina'].map(k => { const i = el('img', '', c); i.src = LEAGUE[k].crest; return i; });
+    r.c = KHC.caption(r, 'Faltam cinco taças.', 'A decisão começa hoje!');
+}, (t, _, r, wall) => {
+    set(r.k, { o: enter(t, .25) }); pop(r.l, t, .25); pop(r.i, t, .4); pop(r.n, t, .6); set(r.s, { o: enter(t, .8) });
+    r.cs.forEach((e, i) => { pop(e, t, 1.4 + i * .13); });
+    KHC.drawCaption(r.c, t, 1.4, .5);
+});
+
+// ---------------------------------------------------------- 9–27,4: as quatro finais
+function final(a, tier, title, A, B, h2h, selo, l1, l2) {
+    KHC.scene(a, a + 4.6, r => {
+        const c = LEAGUE[tier].color;
+        el('div', 'glow', r).style.setProperty('--c', c); r.style.setProperty('--c', c);
+        r.k = el('div', 'kick', r, 'FINAL · COMEÇA HOJE');
+        r.l = el('div', 'lg', r); el('img', '', r.l).src = LEAGUE[tier].crest; el('div', '', r.l, title);
+        r.f = [A, B].map(([n, sub], i) => {
+            const T = team(tier, n), f = el('div', 'fg', r); f.style.top = (450 + i * 420) + 'px';
+            el('img', '', f).src = T.avatar; const w = el('div', '', f);
+            el('div', 'n', w, KHC.esc(T.name)); el('div', 'a', w, sub); return f;
+        });
+        r.x = el('div', 'x', r, '×');
+        r.h = el('div', 'h2h', r, h2h);
+        r.s = KHC.stamp(r, selo, { top: 1300, rot: -3 }); r.s.style.right = 'auto'; r.s.style.left = '50%';
+        r.c = KHC.caption(r, l1, l2);
+    }, (t, _, r, wall) => {
+        set(r.k, { o: enter(t, .2) }); pop(r.l, t, .25);
+        pop(r.f[0], t, .35, -900); pop(r.f[1], t, .55, 900);
+        const p = enter(t, .85, .3, ease.back); set(r.x, { o: Math.min(1, p), s: .3 + .7 * p + Math.sin(wall * 7) * .05 });
+        set(r.h, { o: enter(t, 1.1) });
+        KHC.drawStamp(r.s, t, 1.55); r.s.style.marginLeft = -r.s.offsetWidth / 2 + 'px';
+        KHC.drawCaption(r.c, t, .9, .6);
+    });
+}
+final(9, 'serie-a', 'Série A', ['Public Enemy', 'o Satanás · 10–4'], ['Imperius', 'o Ditador · 8–6'],
+    'NA TEMPORADA: 1 A 1', 'Dono contra dono', 'Brinde com pacto', 'ou com decreto?');
+final(13.6, 'serie-b', 'Série B', ['Siara', 'campanha 8–6'], ['Quack', 'campanha 9–5'],
+    'NA TEMPORADA: 1 A 1', 'Tira-teima', 'Os dois derrubaram', 'os favoritos.');
+final(18.2, 'serie-c', 'Série C', ['joaoW7', 'campanha 11–3'], ['Mangue', 'campanha 8–6'],
+    'NA TEMPORADA: joaoW7 175,18 × 127,40', 'Hora da revanche', 'O joaoW7 atropelou.', 'O Mangue quer o troco.');
+final(22.8, 'serie-d', 'Série D', ['New England', 'o Vaquito · 11–3'], ['Green', 'campanha 9–5'],
+    'NA TEMPORADA: Vaquito 138,98 × 134,02', 'Decidido por 5 pontos', 'O Vaquito quer abrir', '2027 de taça na mão.');
+
+// ---------------------------------------------------------- 27,4–32,2: Guilhotina
+KHC.scene(27.4, 32.2, r => {
+    const c = '#E5383B'; r.style.setProperty('--c', c); el('div', 'glow', r);
+    r.k = el('div', 'kick', r, 'FINAL · COMEÇA HOJE');
+    r.l = el('div', 'lg', r); r.l.style.gap = '16px'; el('img', '', r.l).src = LEAGUE.guilhotina.crest; el('div', '', r.l, 'Guilhotina').style.fontSize = '116px';
+    const g = el('div', 'g4', r);
+    r.g = [['RobsonF90'], ['Gumagol971'], ['New England', 1], ['Mangue', 1]].map(([n, two]) => {
+        const T = G.teams.find(x => x.name.startsWith(n)), e = el('div', 'gc', g);
+        el('img', '', e).src = T.avatar; el('div', 'n', e, KHC.esc(T.name)); if (two) el('div', 'two', e, 'EM DUAS FINAIS!'); return e;
+    });
+    r.c = KHC.caption(r, 'Quatro cabeças, uma taça.', 'Quem pontuar mais, leva!');
+}, (t, _, r) => {
+    set(r.k, { o: enter(t, .2) }); pop(r.l, t, .25);
+    r.g.forEach((e, i) => pop(e, t, .5 + i * .2));
+    KHC.drawCaption(r.c, t, 1.3, .6);
+});
+
+// ---------------------------------------------------------- 32,2–37,5: fecho
+KHC.scene(32.2, 37.5, r => {
+    r.cr = el('img', 'crest-c', r); r.cr.src = LEAGUE.khc.crest;
+    r.h = el('div', 'happy', r, 'Feliz<br>Ano Novo'); r.y = el('div', 'year', r, '2027');
+    r.c = KHC.caption(r, 'Muitas vitórias pra todos.', 'E nenhum decreto novo!');
+    r.s = KHC.stamp(r, 'Boas finais · KHC', { top: 1265, rot: -3 }); r.s.style.right = 'auto'; r.s.style.left = '50%';
+}, (t, _, r, wall) => {
+    pop(r.cr, t, .2); pop(r.h, t, .3);
+    const p = enter(t, .55, .5, ease.back); set(r.y, { o: t > .55 ? 1 : 0, s: .4 + .6 * p + Math.sin(wall * 6) * .015 });
+    KHC.drawCaption(r.c, t, 1.1, .7);
+    KHC.drawStamp(r.s, t, 2.6); r.s.style.marginLeft = -r.s.offsetWidth / 2 + 'px';
+});
+
+KHC.wipe(5, 'elite'); KHC.wipe(9, 'serie-a'); KHC.wipe(13.6, 'serie-b'); KHC.wipe(18.2, 'serie-c');
+KHC.wipe(22.8, 'serie-d'); KHC.wipe(27.4, 'guilhotina'); KHC.wipe(32.2, 'khc');
+KHC.fadeOut(37.0, 37.5);
+KHC.start(37.5);
+window.loaded = true;
+})();
+</script>
+</body>
+</html>
