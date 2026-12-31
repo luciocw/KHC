@@ -44,7 +44,9 @@ const _guillotine = {};   // `${leagueId}|${lastUpdated}` → { status, data }
 async function loadGuillotine(league) {
     const id = league.info.id;
     const st = await fetchLeagueSettings(id);
-    const chopped = st.lastChopped;
+    // o Sleeper não atualiza last_chopped_leg quando o corte é manual: vale a
+    // última semana encerrada antes da atual
+    const chopped = Math.max(st.lastChopped, Math.min(st.lastScored, st.leg - 1));
     const weeks = Array.from({ length: chopped }, (_, i) => i + 1);
     const [done, live] = await Promise.all([
         Promise.all(weeks.map(w => fetchWeekScores(id, w))),

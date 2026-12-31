@@ -83,13 +83,14 @@ function hubSlides() {
         const tier = l.info.tier;
         const meta = SERIES_META[tier];
         const leader = l.teams[0];
+        const final = closedLeagueTeams(l);   // já encerrada no Sleeper
         slides.push({
             key: tier, tier, league: meta.league, crest: meta.crest,
-            eyebrow: tier === 'elite' ? 'Só os classificados' : `${l.teams.length} times · ${label}`,
+            eyebrow: final ? `Encerrada · Temporada ${appState.season}` : tier === 'elite' ? 'Só os classificados' : `${l.teams.length} times · ${label}`,
             title: meta.short,
-            text: leader ? `Líder: ${leader.teamName}, ${leader.wins}–${leader.losses} e ${fmtPts(leader.fpts)} pts.` : '',
-            cta: { text: 'Ver a tabela', href: hashFor('ligas', appState.season, tier) },
-            card: { title: meta.short, sub: leader ? `${leader.teamName} · ${leader.wins}–${leader.losses}` : '' }
+            text: final ? `Campeão: ${final[0].teamName}. Vice: ${final[1].teamName}. 3º: ${final[2].teamName}.` : leader ? `Líder: ${leader.teamName}, ${leader.wins}–${leader.losses} e ${fmtPts(leader.fpts)} pts.` : '',
+            cta: { text: final ? 'Ver os playoffs' : 'Ver a tabela', href: hashFor('ligas', appState.season, tier) },
+            card: { title: meta.short, sub: final ? `Campeão: ${final[0].teamName}` : leader ? `${leader.teamName} · ${leader.wins}–${leader.losses}` : '' }
         });
     });
     // Champions KHC (a Copa no formato Champions)

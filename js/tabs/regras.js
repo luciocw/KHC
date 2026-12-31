@@ -38,6 +38,7 @@ const RULES = [
             '6 classificados em cada série, semanas 15 a 17.',
             'O chaveamento é o do Sleeper. Encerrada a semana, o placar final define quem avança.',
             'Pódio final recebe medalha: ouro, prata e bronze. O 4º lugar não tem medalha, mas soma Pontos KHC.',
+            'A medalha entra no perfil assim que o Sleeper encerra a liga (a Elite termina na semana 16). Os Pontos KHC entram nas Lendas só com a temporada toda fechada.',
         ]
     },
     {

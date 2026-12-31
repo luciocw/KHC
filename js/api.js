@@ -332,12 +332,34 @@ function leagueAvatarOf(user) {
     return typeof url === 'string' && VALIDATION.LEAGUE_AVATAR_PATTERN.test(url) ? url : null;
 }
 
+/**
+ * Chaveamento de uma liga que o Sleeper já encerrou (status "complete"), ou
+ * null (em andamento, Guilhotina ou falha: não impede a liga de carregar).
+ * @param {Object} leagueInfo
+ * @returns {Promise<Array<Object>|null>}
+ */
+async function fetchClosedBracket(leagueInfo) {
+    if (isGuillotine(leagueInfo.tier)) return null;
+    try {
+        const url = `https://api.sleeper.app/v1/league/${leagueInfo.id}`;
+        const res = await fetchWithRetry(url);
+        const league = res.ok ? await res.json() : null;
+        if (!league || league.status !== 'complete') return null;
+        const br = await fetchWithRetry(`${url}/winners_bracket`);
+        const games = br.ok ? await br.json() : null;
+        return Array.isArray(games) ? games : null;
+    } catch (e) {
+        return null;
+    }
+}
+
 async function fetchLeagueData(leagueInfo) {
     const baseUrl = 'https://api.sleeper.app/v1/league';
 
-    const [rostersRes, usersRes] = await Promise.all([
+    const [rostersRes, usersRes, closedBracket] = await Promise.all([
         fetchWithRetry(`${baseUrl}/${leagueInfo.id}/rosters`),
-        fetchWithRetry(`${baseUrl}/${leagueInfo.id}/users`)
+        fetchWithRetry(`${baseUrl}/${leagueInfo.id}/users`),
+        fetchClosedBracket(leagueInfo)
     ]);
 
     // Trata erros HTTP específicos
@@ -427,6 +449,8 @@ async function fetchLeagueData(leagueInfo) {
             name: sanitizeString(leagueInfo.name, VALIDATION.MAX_LEAGUE_NAME_LENGTH, 'Liga'),
             tier: sanitizeTier(leagueInfo.tier)
         },
-        teams: enrichedRosters
+        teams: enrichedRosters,
+        // liga encerrada no Sleeper: rosterIds do campeão ao último (senão null)
+        finalOrder: closedBracket ? finalOrderOf(enrichedRosters.map(t => t.teamId), closedBracket) : null
     };
 }

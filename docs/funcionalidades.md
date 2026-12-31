@@ -26,6 +26,10 @@ Cada tela, com o endereço e o arquivo onde ela está. A Champions KHC tem pági
 - **Perfil do jogador** (`ui/drawer.js`): lateral no desktop, bottom sheet no celular. No topo, **Situação em <ano>** (`ui/situacao.js`): posição, V–D e zona em cada divisão (com as chances de playoffs e queda), Elite, Guilhotina (vivo/cortado), Champions KHC (posição na fase de liga ou fase do mata-mata, adversário e placar) e o lugar no Hall da Fama. Em **Conquistas**: ouro, prata, bronze e **rebaixamentos** (de fato: a divisão do ano seguinte é mais baixa; sem ano seguinte, vale o rebaixamento gravado no fechamento); no histórico, a temporada em que caiu aparece como "7º · caiu". Conta em `seriesMovements` (`js/derivations.js`). O Voltar do navegador fecha o perfil sem sair da tela; usuário inexistente na URL mostra "Jogador não encontrado". Botão "Lembrar: este sou eu" guarda o usuário no aparelho (`localStorage` `khc_me`).
 - **Busca "Como estou na KHC?"** (`ui/situacao.js`, topo de Ligas): usuário do Sleeper ou nome do time, sem diferenciar maiúsculas e acentos (inclui quem só está no histórico); Enter abre o primeiro resultado. Com usuário lembrado, aparece o atalho **Minha situação**.
 
+## Liga encerrada com a temporada aberta
+
+Quando o Sleeper encerra uma liga (`status: complete`), o site troca líder por campeão sem esperar o fechamento da temporada: Início, Ligas, Temporadas (pódio), situação e perfil (colocação final e medalha). A Elite termina na semana 16; as divisões, na 17. A ordem final sai de `finalOrderOf` (`js/derivations.js`). Os Pontos KHC e as Lendas esperam o `data/<ano>.json`.
+
 ## Início (`#/hub`, página principal)
 
 `tabs/inicio.js`: a primeira página que abre (endereço vazio também cai nela). Não tem item no menu: volta-se a ela tocando no logo da KHC no topo, à esquerda.

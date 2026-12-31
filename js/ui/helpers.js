@@ -92,6 +92,19 @@ function fmtPts(n) {
     return (Number(n) || 0).toFixed(1).replace('.', ',');
 }
 
+/**
+ * Times de uma liga já encerrada no Sleeper, do campeão ao último, ou null
+ * se ela ainda está em andamento. A temporada pode seguir aberta: a Elite
+ * termina na semana 16, uma antes das divisões.
+ * @param {Object} league
+ * @returns {Array<Object>|null}
+ */
+function closedLeagueTeams(league) {
+    if (!league || !Array.isArray(league.finalOrder)) return null;
+    const teams = league.finalOrder.map(id => league.teams.find(t => t.teamId === id)).filter(Boolean);
+    return teams.length >= 4 ? teams : null;
+}
+
 /** Nome da série a partir do SeriesId do data model ('A', 'Elite'…). */
 function seriesNameById(id) {
     const meta = SERIES_META[seriesIdToTier(id)];

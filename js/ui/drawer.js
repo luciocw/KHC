@@ -43,13 +43,14 @@
     /**
      * Linhas do histórico vindas das temporadas em andamento já carregadas.
      * @param {string} username
-     * @returns {Array<{season:number, serie:string, team:string, w:number, l:number, pts:number, active:true, avatar:string}>}
+     * @returns {Array<{season:number, serie:string, team:string, w:number, l:number, pts:number, active:boolean, rank?:number, avatar:string}>}
      */
     function activeRowsFor(username) {
         const out = [];
         const ids = playerIdsFor(username);
         activeYearsLoaded().forEach(year => {
             (appState.leaguesBySeason[year] || []).forEach(league => {
+                const final = closedLeagueTeams(league);   // já encerrada no Sleeper
                 league.teams.filter(t => t.ownerName === username || (t.ownerId && ids.includes(t.ownerId))).forEach(t => {
                     out.push({
                         season: Number(year),
@@ -58,7 +59,8 @@
                         w: t.wins,
                         l: t.losses,
                         pts: t.fpts,
-                        active: true,
+                        active: !final,
+                        rank: final ? final.indexOf(t) + 1 : undefined,
                         avatar: t.avatar,
                         // guilhotina: sem V–D; mostra se segue vivo
                         guillotine: isGuillotine(league.info.tier),
@@ -188,11 +190,14 @@
         const history = moves.history;
         const stats = statsFromHistory(history);
         const games = stats.wins + stats.losses;
+        // liga encerrada antes do fechamento da temporada: a medalha já conta
+        const trophies = { ...career.trophies };
+        activeRows.forEach(r => { const k = ['gold', 'silver', 'bronze', 'fourth'][r.rank - 1]; if (k) trophies[k]++; });
         return {
             username: sanitizeString(username, 64, 'Jogador'),
             avatarId: findAvatarId(username, activeRows),
             current: TIER_ORDER.filter(t => activeRows.some(r => r.serie === SERIES_META[t].id)),
-            trophies: career.trophies,
+            trophies,
             relegations: moves.relegations,
             stats,
             winRate: games > 0 ? Math.round((stats.wins / games) * 100) + '%' : '—',

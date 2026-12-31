@@ -14,7 +14,7 @@ const ctx = vm.createContext({ console });
 vm.runInContext(
     (await readFile(resolve(ROOT, 'js/config.js'), 'utf8')) + '\n' +
     (await readFile(resolve(ROOT, 'js/derivations.js'), 'utf8')) +
-    '\n;globalThis.__t = { archivedCopaScores, archivedLeague, archivedRound, archivedBracket, archivedSettings, drawUclLeague, resolveUcl, uclTable, KHC_POINTS, pointsFor, pointsKindOf, drawCup, cupPhases, resolveCup, legendsAggregator, careerForUser, seriesMovements, relegatedRosters, fillBracketWinners, guillotineCuts, guillotineRanking, simulateOdds, seedFrom, buildOddsInput, KHC_CONFIG, zonesForTest: null };',
+    '\n;globalThis.__t = { archivedCopaScores, archivedLeague, archivedRound, archivedBracket, archivedSettings, drawUclLeague, resolveUcl, uclTable, KHC_POINTS, pointsFor, pointsKindOf, drawCup, cupPhases, resolveCup, legendsAggregator, careerForUser, seriesMovements, relegatedRosters, fillBracketWinners, finalOrderOf, guillotineCuts, guillotineRanking, simulateOdds, seedFrom, buildOddsInput, KHC_CONFIG, zonesForTest: null };',
     ctx
 );
 const T = ctx.__t;
@@ -392,4 +392,18 @@ test('Guilhotina 2026: 8 vivos depois da rodada 14 viram 4 finalistas na semana 
     let alive = 8;
     for (let w = 15; w < rule.finalWeek; w++) alive -= T.guillotineCuts(rule, w);
     assert.equal(alive, 4);
+});
+
+test('Liga encerrada no Sleeper: ordem final do campeão ao último', () => {
+    // Elite 2026 real: LucioWagner (1) campeão sobre o 2, 3º lugar do 5 sobre o 8
+    const games = [{ m: 1, r: 1, w: 2, l: 8 }, { m: 2, r: 1, w: 1, l: 5 }, { m: 3, r: 2, p: 1, w: 1, l: 2 }, { m: 4, r: 2, p: 3, w: 5, l: 8 }];
+    assert.deepEqual(plain(T.finalOrderOf([8, 1, 5, 2, 7, 3, 4, 6], games)), [1, 2, 5, 8, 7, 3, 4, 6]);
+    assert.equal(T.finalOrderOf([8, 1, 5, 2], games.slice(0, 3)), null, 'sem o 3º lugar decidido');
+    assert.equal(T.finalOrderOf([1, 2], null), null);
+    // 2025 (com disputa do 5º lugar): igual ao arquivo do fechamento
+    const season = JSON.parse(readFileSync(resolve(ROOT, 'data/2025.json'), 'utf8'));
+    season.series.forEach(s => {
+        const table = s.teams.slice().sort((a, b) => (b.w - a.w) || (b.pts - a.pts)).map(t => t.rosterId);
+        assert.deepEqual(plain(T.finalOrderOf(table, season.rounds[{ A: 'serie-a', B: 'serie-b' }[s.id]].bracket)), s.teams.map(t => t.rosterId));
+    });
 });
