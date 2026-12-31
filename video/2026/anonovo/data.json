@@ -1,0 +1,147 @@
+{
+ "season": "2026",
+ "week": 17,
+ "leagues": [
+  {
+   "tier": "elite",
+   "label": "Elite",
+   "matchups": []
+  },
+  {
+   "tier": "serie-a",
+   "label": "Série A",
+   "matchups": [
+    [
+     {
+      "name": "Imperius Rex FC",
+      "record": "8-6",
+      "points": 0,
+      "avatar": "assets/avatars/serie-a-1133956049855578112.jpg"
+     },
+     {
+      "name": "Public Enemy #1",
+      "record": "10-4",
+      "points": 0,
+      "avatar": "assets/avatars/serie-a-1134186504622018560.jpg"
+     }
+    ],
+    [
+     {
+      "name": "VoliBEARS",
+      "record": "10-4",
+      "points": 0,
+      "avatar": "assets/avatars/serie-a-871897050596487168.jpg"
+     },
+     {
+      "name": "Fofura e Fé",
+      "record": "7-7",
+      "points": 0,
+      "avatar": "assets/avatars/serie-a-1004801178061877248.jpg"
+     }
+    ]
+   ]
+  },
+  {
+   "tier": "serie-b",
+   "label": "Série B",
+   "matchups": [
+    [
+     {
+      "name": "Quack Attack",
+      "record": "9-5",
+      "points": 0,
+      "avatar": "assets/avatars/serie-b-1132703483456651264.jpg"
+     },
+     {
+      "name": "SiaraBigheads",
+      "record": "8-6",
+      "points": 0,
+      "avatar": "assets/avatars/serie-b-1216557076579356672.jpg"
+     }
+    ],
+    [
+     {
+      "name": "Regis Carrara",
+      "record": "12-2",
+      "points": 0,
+      "avatar": "assets/avatars/serie-b-1136697134088196096.jpg"
+     },
+     {
+      "name": "GORDINHAS AJEITADAS",
+      "record": "9-5",
+      "points": 0,
+      "avatar": "assets/avatars/serie-b-464634604888780800.jpg"
+     }
+    ]
+   ]
+  },
+  {
+   "tier": "serie-c",
+   "label": "Série C",
+   "matchups": [
+    [
+     {
+      "name": "Mangue Chiefs 🦀",
+      "record": "8-6",
+      "points": 0,
+      "avatar": "assets/avatars/serie-c-1257002122994532352.jpg"
+     },
+     {
+      "name": "joaoW7",
+      "record": "11-3",
+      "points": 0,
+      "avatar": "assets/avatars/serie-c-1259716461769789440.jpg"
+     }
+    ],
+    [
+     {
+      "name": "San Andreas Chiefs",
+      "record": "11-3",
+      "points": 0,
+      "avatar": "assets/avatars/serie-c-1125183919432884224.jpg"
+     },
+     {
+      "name": "DMK Steel Curtain",
+      "record": "8-6",
+      "points": 0,
+      "avatar": "assets/avatars/serie-c-1251976799294853120.jpg"
+     }
+    ]
+   ]
+  },
+  {
+   "tier": "serie-d",
+   "label": "Série D",
+   "matchups": [
+    [
+     {
+      "name": "New England Patriotas",
+      "record": "11-3",
+      "points": 0,
+      "avatar": "assets/avatars/serie-d-1351675581627891712.jpg"
+     },
+     {
+      "name": "Green N Gold",
+      "record": "9-5",
+      "points": 0,
+      "avatar": "assets/avatars/serie-d-463033785022148608.jpg"
+     }
+    ],
+    [
+     {
+      "name": "VitorM05",
+      "record": "10-4",
+      "points": 0,
+      "avatar": "assets/avatars/serie-d-695043304307359744.jpg"
+     },
+     {
+      "name": "Elieser",
+      "record": "6-8",
+      "points": 0,
+      "avatar": "assets/avatars/serie-d-339070586716180480.jpg"
+     }
+    ]
+   ]
+  }
+ ]
+}

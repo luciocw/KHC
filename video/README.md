@@ -54,6 +54,7 @@ As pastas abaixo ficam em `video/2026/`. Cada uma tem as cenas (`index.html`) e 
 | 23/12 | `previa16/` | KHC Prévia · Semana 16: semifinais de A, B, C e D (subida e Elite 2027 em jogo), campanha dos finalistas e card Rivais 5-5, primeira final da Elite, Guilhotina, NBA e Cocoricó | `BRIEFING.md` | `previa16.py` |
 | 24/12 | `natal/` | Especial de Natal (37,7s): parabéns a todos e festas de família, rivalidades Fernando × Vaquito e Robson × Khrstxn, Vigarista e Ceará Dolphins chorando abrindo o presente com a letra da nova série (B e C) | `BRIEFING.md` | `natal.py` |
 | 29/12 | `awards16/` | KHC Awards · Semana 16 (2min45): capa AWARDS 2026 com grade de logos, tabelas da Cocoricó e da NBA, título da Elite, final da Série A sob investigação (plantão policial), finalistas de B, C e D, Guilhotina com 4 finalistas e o mapa das finais da Semana 17; legenda em bloco a 20 cps | `BRIEFING.md` | `awards16.py` |
+| 31/12 | `anonovo/` | Feliz Ano Novo (37,5s): contagem regressiva com fogos, campeão da Elite, as finais de A, B, C e D e os 4 finalistas da Guilhotina | `BRIEFING.md` | `anonovo.py` |
 
 Os vídeos sem `BRIEFING.md` foram combinados direto na conversa. A ideia de cada cena está no `index.html` e nas mensagens de commit (`git log -- video/<pasta>`, sem o ano: até 22/12/2026 as pastas ficavam direto em `video/`). Daqui em diante, salve o roteiro em `video/<ano>/<pasta>/BRIEFING.md` junto com o vídeo e acrescente uma linha nesta tabela.
 
