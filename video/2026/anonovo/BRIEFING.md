@@ -5,7 +5,7 @@ Pedido do dono: vídeo de Feliz Ano Novo da KHC com os finalistas da rodada que 
 ## Dados (Sleeper, 31/12/2026)
 
 - `data.json`: finais e disputas de 3º lugar da Semana 17. `guilhotina.json`: a Guilhotina.
-- A Elite acabou na Semana 16 e não tem jogo na 17. Para baixar o logo do campeão, use também `fetch_rodada.py 16`.
+- A Elite acabou na Semana 16 e não tem jogo na 17. O logo novo do Los Pollos Hermanos (com a estrela de campeão) está em `logo-los-pollos.jpg`, porque a liga da KHC no Sleeper ainda mostra o antigo.
 - Confrontos na temporada: A 1 a 1 (166,94 × 152,30 Imperius; 226,18 × 129,40 Public Enemy); B 1 a 1; C joaoW7 175,18 × 127,40; D New England Patriotas 138,98 × 134,02.
 - Guilhotina: os 4 finalistas são os do Awards 16 (o `fetch_guilhotina.py` conta 7 vivos, mas 3 estão com o elenco vazio).
 
