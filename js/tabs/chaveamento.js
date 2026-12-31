@@ -223,7 +223,7 @@ function bracketModel(league, data) {
     if (fin && third) podium.push({ pos: 3, team: byRoster[third.w] });
 
     const anyLive = rounds.some(r => r.status === 'live');
-    const champion = podium.length ? 'campeão definido' : null;
+    const champion = podium.length ? `campeão: ${(podium[0].team || {}).teamName || ''}` : null;
     const subtitle = !data.official
         ? `Projeção · se a temporada regular terminasse hoje`
         : `Playoffs · ${champion || (anyLive ? 'em andamento' : `semanas ${settings.playoffStart}–${lastWeekOf(settings)}`)}`;

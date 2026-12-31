@@ -258,12 +258,13 @@ function buildZoneLegend(z, finalized) {
 function buildLeaderLink(league, finalized, finalIdx) {
     const meta = SERIES_META[league.info.tier];
     const seriesIdx = finalized ? finalIdx[league.info.name] : undefined;
-    const first = sortByFinalStandings(league.teams, seriesIdx)[0];
+    const closed = closedLeagueTeams(league);
+    const first = closed ? closed[0] : sortByFinalStandings(league.teams, seriesIdx)[0];
     if (!meta || !first) return '';
     return `<a class="leader card" data-league="${meta.league}" href="${hashFor('ligas', appState.season, league.info.tier)}">
         ${crestHTML(league.info.tier, 40)}
         <span class="grow">
-            <span class="eyebrow eyebrow--accent">${escapeHtml(meta.name)}</span>
+            <span class="eyebrow eyebrow--accent">${escapeHtml(meta.name)}${closed ? ' · campeão' : ''}</span>
             <span class="team__name" dir="auto">${escapeHtml(first.teamName)}</span>
         </span>
         <span class="num leader__rec">${first.wins}–${first.losses}</span>
@@ -291,7 +292,10 @@ function standingsModel(league) {
     const view = want === 'chaveamento' ? 'chaveamento' : chancesAvailable && want === 'chances' ? 'chances' : 'tabela';
     const seriesIdx = finalized ? getFinalStandingsIndex()[league.info.name] : undefined;
     const teams = sortByFinalStandings(league.teams, seriesIdx);
-    const subtitle = finalized
+    const closed = finalized ? null : closedLeagueTeams(league);
+    const subtitle = closed
+        ? `${teams.length} times · Encerrada · campeão: ${closed[0].teamName}`
+        : finalized
         ? `${teams.length} times · classificação final ${appState.season}`
         : `${teams.length} times · ${weekLabel() || (isSeasonOver() ? 'Temporada encerrada' : 'Temporada em andamento')} · PPR`;
     const z = zonesFor(tier, finalized);

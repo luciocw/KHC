@@ -779,6 +779,26 @@ function fillBracketWinners(games, scores, settings) {
 }
 
 /**
+ * Classificação final de uma liga com os playoffs encerrados: 1º–4º pela
+ * final e disputa do 3º, 5º e 6º pela disputa do 5º (se houver), o resto na
+ * ordem da tabela. Mesma regra do fechamento (scripts/derive-season.mjs).
+ * @param {number[]} tableOrder  rosterIds na ordem da temporada regular
+ * @param {Array<Object>} games  winners_bracket do Sleeper
+ * @returns {number[]|null} rosterIds do 1º ao último; null sem final decidida
+ */
+function finalOrderOf(tableOrder, games) {
+    const pair = p => {
+        const g = (games || []).find(x => x && x.p === p);
+        return g && Number.isInteger(g.w) && Number.isInteger(g.l) ? [g.w, g.l] : [];
+    };
+    const fin = pair(1), third = pair(3);
+    if (!fin.length || !third.length) return null;
+    const placed = [...fin, ...third, ...pair(5)];
+    if (placed.some(r => !tableOrder.includes(r))) return null;
+    return [...placed, ...tableOrder.filter(r => !placed.includes(r))];
+}
+
+/**
  * Quantos times a Guilhotina corta numa semana (`guillotine` da liga em
  * KHC_CONFIG): 1; 2 a partir de `doubleFrom`; nenhum na final.
  * @param {{doubleFrom?: number, finalWeek?: number}} [rule]

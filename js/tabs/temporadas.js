@@ -114,16 +114,17 @@ function renderActiveSeason(year) {
 
     const cols = tiers.map(tier => {
         const league = loaded.find(l => l.info.tier === tier);
-        const leaders = league ? league.teams.slice(0, 2) : [];
+        const final = closedLeagueTeams(league);   // já encerrada no Sleeper
+        const leaders = final ? final.slice(0, 3) : league ? league.teams.slice(0, 2) : [];
         const body = leaders.length
             ? leaders.map((t, i) => seasonRow({
                 user: t.ownerName, team: t.teamName,
-                badge: `<span class="medal medal--plain">${i + 1}</span>`,
+                badge: final ? medalHTML(i + 1) : `<span class="medal medal--plain">${i + 1}</span>`,
                 main: `${t.wins}–${t.losses}`,
                 sub: `${fmtPts(t.fpts)} pts`
             })).join('')
             : '<p class="season-col__empty">Em disputa</p>';
-        return `<div class="season-col">${seasonColHead(tier, 'Líderes')}${body}</div>`;
+        return `<div class="season-col">${seasonColHead(tier, final ? 'Pódio final' : 'Líderes')}${body}</div>`;
     }).join('');
 
     const week = weekLabel(year);

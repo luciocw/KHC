@@ -146,6 +146,16 @@ function situationRows(username, ids) {
             rows.push({ tier, title: 'Guilhotina', main: cut ? `Cortado${t.eliminated ? ` na rodada ${t.eliminated}` : ''}` : 'Vivo', tone: cut ? 'out' : 'up', href: '#/guilhotina' });
             return;
         }
+        const final = closedLeagueTeams(league);
+        if (final) {
+            const pos = final.indexOf(t);
+            rows.push({
+                tier, title: SERIES_META[tier].short,
+                main: `${pos === 0 ? 'Campeão!' : pos === 1 ? 'Vice-campeão' : `${pos + 1}º lugar`} · ${t.wins}–${t.losses} · ${fmtPts(t.fpts)} pts`,
+                sub: 'Liga encerrada', tone: pos < 3 ? 'up' : '', href: hashFor('ligas', year, tier)
+            });
+            return;
+        }
         let zoneText = '', tone = '';
         if (liveSeason && !isSeasonOver(year)) {
             const z = zonesFor(tier, false);
